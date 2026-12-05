@@ -1,1 +1,139 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EmTech Portfolio | les yeux de sof</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Georgia,serif;color:#fff;background:#000;overflow-x:hidden}
+a{text-decoration:none;color:#fff}
+button{cursor:pointer}
 
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:16px 20px;background:linear-gradient(to bottom, rgba(0,0,0,.9), transparent);font-family:Arial,sans-serif}
+nav .logo{font-size:20px}
+nav .links{display:flex;gap:14px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+nav .links a{font-size:11px;letter-spacing:1px;color:#ddd}
+nav .links a:hover{color:#fff}
+nav .contact{background:#c67c4a;padding:8px 14px;border-radius:20px;color:#fff !important;font-weight:bold}
+
+/* HERO - MOVEABLE BG */
+.hero{position:relative;min-height:58vh;display:flex;flex-direction:column;justify-content:flex-end;padding:110px 20px 30px;overflow:hidden}
+.hero-bg{position:absolute;inset:0;z-index:0;background-image:linear-gradient(to bottom, rgba(0,0,0,.3), rgba(0,0,0,.92)), url('sof-bg.jpg');background-size:cover;background-position:center;transition:opacity .6s;animation:pan 22s ease-in-out infinite alternate}
+@keyframes pan{from{background-position:20% center}to{background-position:80% center}}
+.hero-content{position:relative;z-index:2;animation:fadeUp 1s ease both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.hero h1{font-size:54px;line-height:.9}
+.hero h1 i{color:#d78a4a}
+.hero p{font-family:Arial,sans-serif;color:#ddd;line-height:1.6;max-width:520px;margin:12px 0;font-size:14px}
+.tag{display:inline-block;font-family:Arial;font-size:11px;letter-spacing:2px;border:1px solid rgba(255,255,255,.4);padding:8px 12px;border-radius:20px;background:rgba(255,255,255,.1);backdrop-filter:blur(5px)}
+
+/* NEW TABS - HINDI NA PLAIN */
+.tabs{display:flex;gap:10px;flex-wrap:wrap;padding:18px 20px;max-width:1000px;margin:0 auto}
+.tab{font-family:Arial;font-size:12px;letter-spacing:1px;padding:11px 18px;border-radius:30px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);backdrop-filter:blur(10px);color:#fff;transition:.3s}
+.tab.active{background:linear-gradient(135deg,#e8a06a,#c67c4a);border-color:transparent;box-shadow:0 8px 20px rgba(198,124,74,.45);font-weight:bold}
+.tab:hover{transform:translateY(-2px);background:rgba(255,255,255,.18)}
+
+/* PROJECT CARDS */
+.wrap{max-width:1000px;margin:0 auto;padding:0 20px 170px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:6px}
+.card{background:#111;border:1px solid #222;border-radius:18px;overflow:hidden;transition:.35s;animation:fadeUp .8s ease both}
+.card:hover{transform:translateY(-5px);border-color:#c67c4a;box-shadow:0 15px 30px rgba(0,0,0,.6)}
+.card img{width:100%;height:180px;object-fit:cover;display:block}
+.card-body{padding:16px}
+.card-body h3{font-size:18px;margin-bottom:6px}
+.card-body p{font-family:Arial;font-size:13px;color:#bbb;line-height:1.6}
+.pill{display:inline-block;font-family:Arial;font-size:10px;letter-spacing:1px;background:#222;padding:6px 10px;border-radius:20px;margin-top:10px;color:#e8a06a}
+
+/* FLOATING SLIDES - BG CHANGER */
+.float-wrap{position:fixed;bottom:0;left:0;right:0;z-index:15;padding:12px 14px;background:linear-gradient(to top, rgba(0,0,0,.95), transparent)}
+.float-label{font-family:Arial;font-size:10px;letter-spacing:2px;color:#bbb;margin:0 0 8px 4px}
+.float-row{display:flex;gap:12px;overflow-x:auto;scrollbar-width:none}
+.float-row::-webkit-scrollbar{display:none}
+.slide{flex:0 0 auto;width:118px;height:74px;border-radius:16px;position:relative;overflow:hidden;box-shadow:0 10px 25px rgba(0,0,0,.6);transition:.35s;border:none;padding:0}
+.slide img{width:100%;height:100%;object-fit:cover;display:block}
+.slide span{position:absolute;inset:0;display:flex;align-items:flex-end;padding:8px;font-family:Arial;font-size:10px;letter-spacing:1px;background:linear-gradient(to top, rgba(0,0,0,.8), transparent);text-align:left}
+.slide.active{transform:translateY(-8px) scale(1.05);outline:2px solid #e8a06a;outline-offset:2px}
+
+/* LENS TRANSITION */
+#lens{position:fixed;inset:0;z-index:100;pointer-events:none;display:flex;align-items:center;justify-content:center;opacity:0}
+#lens::before{content:'';width:20px;height:20px;border-radius:50%;background:#000;transition:.7s cubic-bezier(.7,0,.3,1)}
+#lens.show{opacity:1}
+#lens.show::before{width:250vmax;height:250vmax}
+#lens .lens-text{position:absolute;font-family:Georgia,serif;font-size:14px;letter-spacing:3px;color:#c67c4a;opacity:0}
+#lens.show .lens-text{opacity:1}
+
+@media(max-width:600px){
+.hero h1{font-size:40px}
+.grid{grid-template-columns:1fr}
+nav .links a:not(.contact){display:none}
+.slide{width:104px;height:68px}
+}
+</style></head>
+<body>
+
+<nav>
+<div class="logo">📷</div>
+<div class="links">
+<a href="index.html" class="page-link">HOME</a>
+<a href="about.html" class="page-link">ABOUT ME</a>
+<a href="mil.html" class="page-link">MIL PORTFOLIO</a>
+<a href="community.html" class="page-link">COMMUNITY</a>
+<a href="contact.html" class="page-link contact">CONTACT ME</a>
+</div>
+</nav>
+
+<div class="hero">
+<div class="hero-bg" id="heroBg"></div>
+<div class="hero-content">
+<span class="tag">EMTECH • EMPOWERMENT TECHNOLOGIES</span>
+<h1>EMTECH<br><i>PORTFOLIO</i></h1>
+<p>Where I learned to turn ideas into digital stories - editing, designing, and creating with purpose. Every project here is a piece of how I see the world through technology.</p>
+</div>
+</div>
+
+<div class="tabs">
+<button class="tab active" onclick="filterTab(this,'all')">ALL WORKS</button>
+<button class="tab" onclick="filterTab(this,'design')">DESIGN</button>
+<button class="tab" onclick="filterTab(this,'video')">VIDEO</button>
+<button class="tab" onclick="filterTab(this,'web')">WEB / DIGITAL</button>
+</div>
+
+<div class="wrap">
+<div class="grid" id="grid">
+<div class="card" data-cat="design"><img src="sof-bg.jpg"><div class="card-body"><h3>Digital Poster - Through Her Lens</h3><p>A poster that captures nostalgia, film grain, and the softness of memories. Designed in Canva with cinematic tones.</p><span class="pill">DESIGN • CANVA</span></div></div>
+<div class="card" data-cat="video"><img src="capture1.jpg"><div class="card-body"><h3>Cinematic Vlog - A Day With Sof</h3><p>A short vlog edited with slow transitions and film-style color grading. The story of a simple day, told cinematically.</p><span class="pill">VIDEO • EDITING</span></div></div>
+<div class="card" data-cat="web"><img src="capture2.jpg"><div class="card-body"><h3>This Portfolio Website</h3><p>Built from scratch - from UI design to code. A personal space where my MIL and EmTech works live together.</p><span class="pill">WEB • HTML / CSS</span></div></div>
+<div class="card" data-cat="design"><img src="capture3.jpg"><div class="card-body"><h3>Infographic - Digital Citizenship</h3><p>An infographic about being responsible, kind, and safe online. Designed to be easy to read and shareable.</p><span class="pill">DESIGN • INFOGRAPHIC</span></div></div>
+</div>
+<p style="font-family:Arial;font-size:12px;color:#777;text-align:center;margin-top:20px">Palitan mo lang yung titles at descriptions dito ng totoong EmTech outputs ni Sof. Yung pics, palitan mo ng capture1.jpg / capture2.jpg etc.</p>
+</div>
+
+<div class="float-wrap">
+<div class="float-label">THROUGH HER LENS — TAP TO CHANGE THE VIEW ↺</div>
+<div class="float-row">
+<button class="slide active" onclick="changeBg('sof-bg.jpg', this)"><img src="sof-bg.jpg"><span>MAIN • SOF</span></button>
+<button class="slide" onclick="changeBg('capture1.jpg', this)"><img src="capture1.jpg"><span>FILM STILLS</span></button>
+<button class="slide" onclick="changeBg('capture2.jpg', this)"><img src="capture2.jpg"><span>STREETS</span></button>
+<button class="slide" onclick="changeBg('capture3.jpg', this)"><img src="capture3.jpg"><span>LIVED STORIES</span></button>
+<button class="slide" onclick="changeBg('capture4.jpg', this)"><img src="capture4.jpg"><span>ARCHIVE</span></button>
+</div>
+</div>
+
+<div id="lens"><div class="lens-text">LES YEUX DE SOF</div></div>
+
+<script>
+function changeBg(src, el){
+  var bg=document.getElementById('heroBg');
+  bg.style.opacity=0;
+  setTimeout(function(){bg.style.backgroundImage="linear-gradient(to bottom, rgba(0,0,0,.3), rgba(0,0,0,.92)), url('"+src+"')";bg.style.opacity=1;},300);
+  document.querySelectorAll('.slide').forEach(function(s){s.classList.remove('active')});
+  el.classList.add('active');
+}
+function filterTab(btn, cat){
+  document.querySelectorAll('.tab').forEach(function(t){t.classList.remove('active')});
+  btn.classList.add('active');
+  document.querySelectorAll('.card').forEach(function(c){
+    if(cat==='all' || c.getAttribute('data-cat')===cat){c.style.display='block'} else {c.style.display='none'}
+  });
+}
+document.querySelectorAll('.page-link').forEach(function(link){
+  link.addEventListener('click',

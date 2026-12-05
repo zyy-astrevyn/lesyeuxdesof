@@ -9,13 +9,13 @@
     body { font-family: Georgia, serif; color: #fff; background: #000; overflow-x: hidden; }
     a { text-decoration: none; color: #fff; }
     nav { position: fixed; top: 0; left: 0; right: 0; z-index: 30; display: flex; justify-content: space-between; align-items: center; padding: 16px 20px; background: linear-gradient(to bottom, rgba(0,0,0,.85), transparent); font-family: Arial, sans-serif; }
-    nav .logo { font-size: 20px; }
+    nav .logo { font-size: 20px; flex-shrink: 0; }
     nav .links { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; justify-content: flex-end; }
-    nav .links a { font-size: 11px; letter-spacing: 1px; color: #ddd; border: 1px solid rgba(255,255,255,.2); background: rgba(255,255,255,.08); padding: 8px 12px; border-radius: 20px; }
+    nav .links a { font-size: 11px; letter-spacing: 1px; color: #ddd; border: 1px solid rgba(255,255,255,.2); background: rgba(255,255,255,.08); padding: 8px 12px; border-radius: 20px; white-space: nowrap; }
     nav .links a:hover { background: #c1121f; border-color: #c1121f; }
     nav .contact { background: #c1121f !important; border-color: #c1121f !important; font-weight: bold; }
-    .hero { position: relative; min-height: 100vh; display: flex; flex-direction: column; justify-content: flex-end; padding: 90px 32px 120px 32px; overflow: hidden; cursor: crosshair; }
-    .hero-media { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity .7s ease, filter .6s ease; }
+    .hero { position: relative; min-height: 100vh; display: flex; flex-direction: column; justify-content: flex-end; padding: 90px 32px 130px 32px; overflow: hidden; cursor: crosshair; }
+    .hero-media { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity .7s ease, filter .6s ease; background: #000; }
     .hero-media.focusing { filter: blur(10px) brightness(1.2); opacity: .6; }
     .hero-overlay { position: absolute; inset: 0; z-index: 0; background: linear-gradient(to right, rgba(0,0,0,.88) 0%, rgba(0,0,0,.45) 45%, rgba(0,0,0,.15) 100%); pointer-events: none; }
     .grain { position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: .12; background-image: url('https://grainy-gradients.vercel.app/noise.svg'); background-size: 180px 180px; animation: grainMove .9s steps(4) infinite; }
@@ -30,7 +30,6 @@
     .iso { position: absolute; top: 10px; right: 46px; font-family: Arial; font-size: 10px; letter-spacing: 1px; color: rgba(255,255,255,.8); }
     .focus-box { position: absolute; width: 76px; height: 76px; border: 1.5px solid rgba(255,255,255,.9); display: flex; align-items: center; justify-content: center; transform: translate(-50%,-50%); transition: top .35s, left .35s, opacity .5s; z-index: 2; pointer-events: none; }
     .focus-box::after { content: ''; width: 6px; height: 6px; background: #c1121f; border-radius: 50%; }
-    /* FOCUS - ISANG PULSE NA LANG */
     .focus-box.pulsing { animation: focusPulse .6s ease 1; }
     @keyframes focusPulse { 0% { transform: translate(-50%,-50%) scale(1.35); opacity: .3; } 100% { transform: translate(-50%,-50%) scale(1); opacity: 1; } }
     .focus-box.hidden { opacity: 0; }
@@ -43,7 +42,8 @@
     .bg-caption { font-family: Arial; font-size: 11px; letter-spacing: 2px; color: #fff; background: rgba(0,0,0,.55); border: 1px solid rgba(255,255,255,.3); display: inline-flex; align-items: center; gap: 8px; padding: 9px 14px; border-radius: 30px; backdrop-filter: blur(8px); max-width: 90%; line-height: 1.4; }
     .bg-caption .dot { width: 7px; height: 7px; background: #ff4d5a; border-radius: 50%; flex-shrink: 0; }
     .bg-count { font-family: Arial; font-size: 10px; letter-spacing: 2px; color: rgba(255,255,255,.6); white-space: nowrap; padding-bottom: 4px; }
-    .copyright { position: relative; z-index: 3; font-family: Arial; font-size: 10px; letter-spacing: 1px; color: rgba(255,255,255,.65); padding: 12px 28px 0 28px; margin-left: 18px; }
+    .copyright-bar { position: fixed; bottom: 36px; left: 0; right: 0; z-index: 25; text-align: center; pointer-events: none; }
+    .copyright-bar span { font-family: Arial; font-size: 10px; letter-spacing: 1px; color: #fff; background: rgba(0,0,0,.65); border: 1px solid rgba(255,255,255,.25); padding: 7px 14px; border-radius: 20px; backdrop-filter: blur(6px); display: inline-block; }
     .drawer { position: fixed; bottom: 0; left: 0; right: 0; z-index: 20; background: linear-gradient(to top, rgba(0,0,0,.95), rgba(0,0,0,.6)); padding: 8px 16px 16px 16px; transform: translateY(calc(100% - 32px)); transition: transform .45s cubic-bezier(.2,.8,.2,1); }
     .drawer.open { transform: translateY(0); }
     .drawer-handle { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 4px; background: transparent; border: none; cursor: pointer; padding: 2px 0 10px 0; color: #fff; }
@@ -60,7 +60,62 @@
     #lens::before { content: ''; width: 20px; height: 20px; border-radius: 50%; background: #000; transition: .7s; }
     #lens.show { opacity: 1; } #lens.show::before { width: 250vmax; height: 250vmax; }
     #lens .lens-text { position: absolute; font-size: 14px; letter-spacing: 3px; color: #ff4d5a; opacity: 0; } #lens.show .lens-text { opacity: 1; }
-    @media (max-width: 600px) { .hero { padding: 80px 16px 110px 16px; } .hero h1 { font-size: 44px; } nav .links a:not(.contact) { display: none; } .viewfinder { inset: 12px 12px 110px 12px; } .hero-content { margin-left: 0; padding: 0 10px 14px 10px; } .copyright { margin-left: 0; padding: 12px 10px 0 10px; } .slide-item { width: 108px; } .slide-item button { height: 70px; } .bg-caption-wrap { margin-left: 0; padding: 0 10px; } .bg-count { display: none; } }
+
+    /* ===== CP FIX - LAHAT DITO ===== */
+    @media (max-width: 700px) {
+      /* NAV - LAHAT KITA, SWIPEABLE, HINDI NAKATAGO */
+      nav { padding: 10px 12px; gap: 10px; }
+      nav .logo { font-size: 18px; }
+      nav .links {
+        flex-wrap: nowrap !important;
+        overflow-x: auto;
+        scrollbar-width: none;
+        justify-content: flex-start !important;
+        max-width: 78vw;
+        padding-bottom: 2px;
+      }
+      nav .links::-webkit-scrollbar { display: none; }
+      nav .links a {
+        flex: 0 0 auto;
+        font-size: 10px !important;
+        padding: 7px 10px !important;
+        white-space: nowrap;
+      }
+
+      /* HERO - HINDI PUTOL, HINDI NAKAKAHILO */
+      .hero { padding: 80px 16px 120px 16px; min-height: 100svh; }
+      .hero h1 { font-size: 42px; line-height: .95; }
+      .hero-content { margin-left: 0; padding: 0 10px 14px 10px; }
+      .hero p { font-size: 13px; line-height: 1.6; }
+      .viewfinder { inset: 12px 12px 110px 12px; }
+
+      /* BG SA CP - BUO YUNG PIC, WALANG PANNING, WALANG BLUR NA MALAKAS */
+      .hero-media {
+        object-fit: contain !important;
+        background: #000;
+      }
+      .hero-media.focusing { filter: blur(4px) brightness(1.1); }
+      .hero-overlay {
+        background: linear-gradient(to bottom, rgba(0,0,0,.35) 0%, rgba(0,0,0,.2) 40%, rgba(0,0,0,.88) 100%) !important;
+      }
+      .grain { opacity: .06; }
+      .leak { display: none; }
+
+      /* CAPTION + COPYRIGHT SA CP */
+      .bg-caption-wrap { margin-left: 0; padding: 0 10px; }
+      .bg-caption { font-size: 10px; padding: 8px 12px; max-width: 78vw; }
+      .bg-count { display: none; }
+      .copyright-bar { bottom: 34px; padding: 0 10px; }
+      .copyright-bar span { font-size: 9px; padding: 6px 10px; line-height: 1.4; }
+
+      /* GALLERY STRIP SA CP */
+      .slide-item { width: 108px; }
+      .slide-item button { height: 70px; }
+      .slide-caption { font-size: 9px; }
+
+      /* FOCUS BOX SA CP - MAS MALIIT, ISANG PULSE PA RIN */
+      .focus-box { width: 58px; height: 58px; }
+    }
   </style>
 </head>
 <body>
@@ -77,7 +132,7 @@
 
   <div class="hero" id="hero">
     <img class="hero-media" id="heroImg" src="Foundation Day1.jpg">
-    <video class="hero-media" id="heroVideo" autoplay muted loop playsinline preload="auto" style="opacity:0; display:none;"><source src="sof-bg.mp4" type="video/mp4"></video>
+    <video class="hero-media" id="heroVideo" autoplay muted loop playsinline preload="auto" style="opacity:0; display:none;"><source src="a.mp4" type="video/mp4"></video>
     <div class="hero-overlay"></div>
     <div class="grain"></div>
     <div class="leak"></div>
@@ -94,9 +149,9 @@
       <div class="bg-caption" id="bgCaption"><span class="dot"></span><span id="bgCaptionText">FOUNDATION DAY</span></div>
       <div class="bg-count" id="bgCount">01 / 14</div>
     </div>
-
-    <div class="copyright">© 2026 LES YEUX DE SOF • PRINCESS SOFHIA M. BADILLO • ALL RIGHTS RESERVED</div>
   </div>
+
+  <div class="copyright-bar"><span>© 2026 LES YEUX DE SOF • PRINCESS SOFHIA M. BADILLO • ALL RIGHTS RESERVED</span></div>
 
   <div class="drawer" id="drawer">
     <button class="drawer-handle" onclick="toggleDrawer()"><div class="bar"></div><span id="drawerLabel">SWIPE UP TO SEE GALLERY ↑</span></button>
@@ -104,22 +159,15 @@
       <div class="slide-item"><button class="active" onclick="changeBg('Foundation Day1.jpg', this)"><img src="Foundation Day1.jpg"></button><div class="slide-caption">FOUNDATION DAY</div></div>
       <div class="slide-item"><button onclick="changeBg('Foundation Day2.jpg', this)"><img src="Foundation Day2.jpg"></button><div class="slide-caption">FOUNDATION DAY</div></div>
       <div class="slide-item"><button onclick="changeBg('Foundation Day3.jpg', this)"><img src="Foundation Day3.jpg"></button><div class="slide-caption">FOUNDATION DAY</div></div>
-
       <div class="slide-item"><button onclick="changeBg('CPAR (Mixed Media) 1.jpg', this)"><img src="CPAR (Mixed Media) 1.jpg"></button><div class="slide-caption">CPAR (MIXED MEDIA)</div></div>
       <div class="slide-item"><button onclick="changeBg('CPAR (Mixed Media) 2.jpg', this)"><img src="CPAR (Mixed Media) 2.jpg"></button><div class="slide-caption">CPAR (MIXED MEDIA)</div></div>
       <div class="slide-item"><button onclick="changeBg('CPAR (Mixed Media) 3.jpg', this)"><img src="CPAR (Mixed Media) 3.jpg"></button><div class="slide-caption">CPAR (MIXED MEDIA)</div></div>
       <div class="slide-item"><button onclick="changeBg('CPAR (Mixed Media) 4.jpg', this)"><img src="CPAR (Mixed Media) 4.jpg"></button><div class="slide-caption">CPAR (MIXED MEDIA)</div></div>
-
       <div class="slide-item"><button onclick="changeBg('Title Defense.jpg', this)"><img src="Title Defense.jpg"></button><div class="slide-caption">TITLE DEFENSE</div></div>
       <div class="slide-item"><button onclick="changeBg('Ballroom.jpg', this)"><img src="Ballroom.jpg"></button><div class="slide-caption">BALLROOM</div></div>
-
       <div class="slide-item"><button onclick="changeBg('chap.jpg', this)"><img src="chap.jpg"></button><div class="slide-caption">CHAPTER 1-3 RESEARCH PROPOSAL DEFENSE</div></div>
-
-      <!-- PIC LANG - AYOS NA, .jpg NA -->
       <div class="slide-item"><button onclick="changeBg('CPAR (Photo Vlog).jpg', this)"><img src="CPAR (Photo Vlog).jpg"></button><div class="slide-caption">CPAR (PHOTO VLOG)</div></div>
       <div class="slide-item"><button onclick="changeBg('Hiphop Practice.jpg', this)"><img src="Hiphop Practice.jpg"></button><div class="slide-caption">HIPHOP PRACTICE</div></div>
-
-      <!-- A AT B LANG YUNG MP4 -->
       <div class="slide-item"><button onclick="changeBg('a.mp4', this)"><video src="a.mp4" muted loop playsinline preload="metadata"></video></button><div class="slide-caption">SHORT CLIP A</div></div>
       <div class="slide-item"><button onclick="changeBg('b.mp4', this)"><video src="b.mp4" muted loop playsinline preload="metadata"></video></button><div class="slide-caption">SHORT CLIP B</div></div>
     </div>
@@ -135,7 +183,6 @@
     var vidList = ['Foundation Day1.jpg','Foundation Day2.jpg','Foundation Day3.jpg','CPAR (Mixed Media) 1.jpg','CPAR (Mixed Media) 2.jpg','CPAR (Mixed Media) 3.jpg','CPAR (Mixed Media) 4.jpg','Title Defense.jpg','Ballroom.jpg','chap.jpg','CPAR (Photo Vlog).jpg','Hiphop Practice.jpg','a.mp4','b.mp4'];
     var current = 0;
     var isPlaying = false;
-
     function makeCaption(file) {
       if (file.toLowerCase().startsWith('chap')) return 'CHAPTER 1-3 RESEARCH PROPOSAL DEFENSE';
       if (file === 'a.mp4') return 'SHORT CLIP A';
@@ -144,17 +191,13 @@
       name = name.replace(/\s*\d+\s*$/, '');
       return name.toUpperCase();
     }
-
     function updateCaption(src, idx) {
       bgCaptionText.textContent = makeCaption(src);
       var n = (idx + 1).toString().padStart(2, '0');
       var total = vidList.length.toString().padStart(2, '0');
       bgCount.textContent = n + ' / ' + total;
     }
-
     function saveBg(src) { localStorage.setItem('sof_bg', src); }
-
-    // FOCUS - ISANG PULSE NA LANG LAHAT
     function doFocus(x,y) {
       var box = document.getElementById('focusBox');
       var hero = document.getElementById('hero');
@@ -163,14 +206,13 @@
       box.style.top = ((y-rect.top)/rect.height*100)+'%';
       box.classList.remove('hidden');
       box.classList.remove('pulsing');
-      void box.offsetWidth; // restart animation
+      void box.offsetWidth;
       box.classList.add('pulsing');
       heroImg.classList.add('focusing'); heroVideo.classList.add('focusing');
       setTimeout(function(){ heroImg.classList.remove('focusing'); heroVideo.classList.remove('focusing'); },500);
       clearTimeout(box._t);
       box._t = setTimeout(function(){ box.classList.add('hidden'); },1800);
     }
-
     window.addEventListener('load', function() {
       var box = document.getElementById('focusBox');
       box.classList.add('pulsing');
@@ -182,12 +224,10 @@
         changeBg(saved, slides[vidList.indexOf(saved)]);
       }
     });
-
     document.getElementById('hero').addEventListener('click', function(e) {
       if (e.target.closest('.btn1')) return;
       doFocus(e.clientX, e.clientY);
     });
-
     function changeBg(src, el) {
       var isVideo = src.endsWith('.mp4') || src.endsWith('.mov') || src.endsWith('.webm');
       heroImg.classList.add('focusing'); heroVideo.classList.add('focusing');
@@ -211,7 +251,6 @@
       document.querySelectorAll('.strip button').forEach(function(b){ b.classList.remove('active'); });
       if (el) el.classList.add('active');
     }
-
     var drawer = document.getElementById('drawer');
     var label = document.getElementById('drawerLabel');
     function toggleDrawer() {
@@ -228,7 +267,6 @@
       if (startY-endY>40){ drawer.classList.add('open'); document.querySelectorAll('.strip video').forEach(function(v){ v.play(); }); }
       if (endY-startY>40){ drawer.classList.remove('open'); }
     }, {passive:true});
-
     function playFilm() {
       if (isPlaying) return; isPlaying=true;
       drawer.classList.add('open');
@@ -243,7 +281,6 @@
         if (steps>=vidList.length){ clearInterval(timer); isPlaying=false; btn.textContent='▶ EXPLORE ME'; }
       },3000);
     }
-
     document.querySelectorAll('.page-link').forEach(function(link){
       link.addEventListener('click', function(e){
         e.preventDefault();

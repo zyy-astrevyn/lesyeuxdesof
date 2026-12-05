@@ -1,19 +1,135 @@
-<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Gallery | les yeux de sof</title>
-<style>*{margin:0;padding:0;box-sizing:border-box}body{background:#0a0a0a;color:#f5f5f5;font-family:Georgia,serif}header{padding:25px;text-align:center;border-bottom:1px solid #222}nav{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px}nav a{color:#fff;text-decoration:none;border:1px solid #333;padding:8px 12px;border-radius:20px;font-size:13px;font-family:Arial}.wrap{max-width:900px;margin:auto;padding:25px}.strip{background:#1a1a1a;padding:15px;border-left:10px dotted #000;border-right:10px dotted #000;display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-bottom:20px}@media(max-width:600px){.strip{grid-template-columns:1fr}}.strip figure{text-align:center}.strip img{width:100%;height:220px;object-fit:cover;filter:contrast(1.05)}.strip figcaption{font-family:Arial;font-size:12px;color:#bbb;margin-top:8px;font-style:italic}footer{text-align:center;padding:30px;font-size:12px;color:#888;font-family:Arial}</style></head><body>
-<header>SCENE 04 — PHOTO GALLERY<nav><a href="index.html">Home</a><a href="about.html">About</a><a href="mil.html">MIL</a><a href="emtech.html">EmTech</a><a href="gallery.html">Gallery</a><a href="community.html">Community</a><a href="contact.html">Contact</a></nav></header>
-<div class="wrap"><p style="font-family:Arial;text-align:center;color:#aaa;margin-bottom:20px">Every photo has its own scene. — Sof</p>
-<div class="strip">
-<!-- PALITAN: GALLERY PICS + CAPTIONS DITO -->
-<figure><img src="https://via.placeholder.com/400"><figcaption>[CAPTION 1 - PALITAN]</figcaption></figure>
-<figure><img src="https://via.placeholder.com/400"><figcaption>[CAPTION 2]</figcaption></figure>
-<figure><img src="https://via.placeholder.com/400"><figcaption>[CAPTION 3]</figcaption></figure>
-<figure><img src="https://via.placeholder.com/400"><figcaption>[CAPTION 4]</figcaption></figure>
-<figure><img src="https://via.placeholder.com/400"><figcaption>[CAPTION 5]</figcaption></figure>
-<figure><img src="https://via.placeholder.com/400"><figcaption>[CAPTION 6]</figcaption></figure>
-<figure><img src="https://via.placeholder.com/400"><figcaption>[CAPTION 7]</figcaption></figure>
-<figure><img src="https://via.placeholder.com/400"><figcaption>[CAPTION 8]</figcaption></figure>
-</div>
-<p style="font-family:Arial;font-size:12px;color:#888;text-align:center">+ Add more photos by copying one &lt;figure&gt; block. To be followed yung ibang pics ni Sof.</p>
-</div>
-<footer>© 2026 Princess Sofhia M. Badillo. All Rights Reserved.</footer></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gallery | les yeux de sof</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: Georgia, serif; color: #fff; background: #000; overflow-x: hidden; }
+    a { text-decoration: none; color: #fff; }
+    button { cursor: pointer; }
+
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 20;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 16px 20px;
+      background: linear-gradient(to bottom, rgba(0,0,0,.9), transparent);
+      font-family: Arial, sans-serif;
+    }
+    nav .links { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+    nav .links a { font-size: 11px; letter-spacing: 1px; color: #ddd; }
+    nav .contact { background: #c67c4a; padding: 8px 14px; border-radius: 20px; font-weight: bold; }
+
+    .hero { position: relative; min-height: 45vh; display: flex; flex-direction: column; justify-content: flex-end; padding: 100px 20px 24px; overflow: hidden; }
+    .hero-bg {
+      position: absolute; inset: 0; z-index: 0;
+      background-image: linear-gradient(to bottom, rgba(0,0,0,.3), rgba(0,0,0,.92)), url('capture1.jpg');
+      background-size: cover; background-position: center;
+      animation: pan 22s ease-in-out infinite alternate;
+    }
+    @keyframes pan { from { background-position: 20% center; } to { background-position: 80% center; } }
+    .hero-content { position: relative; z-index: 2; }
+    .hero h1 { font-size: 48px; line-height: .9; }
+    .hero h1 i { color: #d78a4a; }
+    .hero p { font-family: Arial; font-size: 14px; color: #ddd; max-width: 520px; line-height: 1.6; margin-top: 10px; }
+
+    .wrap { max-width: 1000px; margin: 0 auto; padding: 20px 20px 170px; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+    .grid img { width: 100%; height: 220px; object-fit: cover; border-radius: 14px; transition: .35s; cursor: pointer; }
+    .grid img:hover { transform: scale(1.03); }
+
+    .float-wrap { position: fixed; bottom: 0; left: 0; right: 0; z-index: 15; padding: 12px 14px; background: linear-gradient(to top, rgba(0,0,0,.95), transparent); }
+    .float-label { font-family: Arial; font-size: 10px; letter-spacing: 2px; color: #bbb; margin-bottom: 8px; }
+    .float-row { display: flex; gap: 12px; overflow-x: auto; }
+    .slide { flex: 0 0 auto; width: 118px; height: 74px; border-radius: 16px; position: relative; overflow: hidden; border: none; padding: 0; }
+    .slide img { width: 100%; height: 100%; object-fit: cover; }
+    .slide span { position: absolute; inset: 0; display: flex; align-items: flex-end; padding: 8px; font-family: Arial; font-size: 10px; background: linear-gradient(to top, rgba(0,0,0,.8), transparent); }
+    .slide.active { transform: translateY(-8px) scale(1.05); outline: 2px solid #e8a06a; outline-offset: 2px; }
+
+    #lens { position: fixed; inset: 0; z-index: 100; pointer-events: none; display: flex; align-items: center; justify-content: center; opacity: 0; }
+    #lens::before { content: ''; width: 20px; height: 20px; border-radius: 50%; background: #000; transition: .7s; }
+    #lens.show { opacity: 1; }
+    #lens.show::before { width: 250vmax; height: 250vmax; }
+    #lens .lens-text { position: absolute; font-size: 14px; letter-spacing: 3px; color: #c67c4a; opacity: 0; }
+    #lens.show .lens-text { opacity: 1; }
+
+    @media (max-width: 600px) {
+      .hero h1 { font-size: 38px; }
+      .grid { grid-template-columns: 1fr 1fr; }
+      .grid img { height: 160px; }
+      nav .links a:not(.contact) { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="logo">📷</div>
+    <div class="links">
+      <a href="index.html" class="page-link">HOME</a>
+      <a href="about.html" class="page-link">ABOUT ME</a>
+      <a href="mil.html" class="page-link">MIL PORTFOLIO</a>
+      <a href="emtech.html" class="page-link">EMTECH PORTFOLIO</a>
+      <a href="contact.html" class="page-link contact">CONTACT ME</a>
+    </div>
+  </nav>
+
+  <div class="hero">
+    <div class="hero-bg" id="heroBg"></div>
+    <div class="hero-content">
+      <h1>GALLERY<br><i>FILM STILLS</i></h1>
+      <p>Some of her captures - a flex of her photography. Tap a photo below to make it the background.</p>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="grid">
+      <img src="sof-bg.jpg" onclick="changeBg('sof-bg.jpg', document.querySelector('.slide'))">
+      <img src="capture1.jpg" onclick="changeBg('capture1.jpg', document.querySelector('.slide'))">
+      <img src="capture2.jpg" onclick="changeBg('capture2.jpg', document.querySelector('.slide'))">
+      <img src="capture3.jpg" onclick="changeBg('capture3.jpg', document.querySelector('.slide'))">
+      <img src="capture4.jpg" onclick="changeBg('capture4.jpg', document.querySelector('.slide'))">
+      <img src="sof-bg.jpg" onclick="changeBg('sof-bg.jpg', document.querySelector('.slide'))">
+    </div>
+    <p style="font-family: Arial; font-size: 12px; color: #777; text-align: center; margin-top: 16px;">Palitan mo lang yung mga pics ng totoong captures ni Sof.</p>
+  </div>
+
+  <div class="float-wrap">
+    <div class="float-label">THROUGH HER LENS — TAP TO CHANGE THE VIEW ↺</div>
+    <div class="float-row">
+      <button class="slide active" onclick="changeBg('capture1.jpg', this)"><img src="capture1.jpg"><span>FILM STILLS</span></button>
+      <button class="slide" onclick="changeBg('sof-bg.jpg', this)"><img src="sof-bg.jpg"><span>MAIN • SOF</span></button>
+      <button class="slide" onclick="changeBg('capture2.jpg', this)"><img src="capture2.jpg"><span>STREETS</span></button>
+      <button class="slide" onclick="changeBg('capture3.jpg', this)"><img src="capture3.jpg"><span>LIVED STORIES</span></button>
+      <button class="slide" onclick="changeBg('capture4.jpg', this)"><img src="capture4.jpg"><span>ARCHIVE</span></button>
+    </div>
+  </div>
+
+  <div id="lens"><div class="lens-text">LES YEUX DE SOF</div></div>
+
+  <script>
+    function changeBg(src, el) {
+      var bg = document.getElementById('heroBg');
+      bg.style.opacity = 0;
+      setTimeout(function() {
+        bg.style.backgroundImage = "linear-gradient(to bottom, rgba(0,0,0,.3), rgba(0,0,0,.92)), url('" + src + "')";
+        bg.style.opacity = 1;
+      }, 300);
+      document.querySelectorAll('.slide').forEach(function(s) { s.classList.remove('active'); });
+      if (el) el.classList.add('active');
+    }
+
+    document.querySelectorAll('.page-link').forEach(function(link) {
+      link.addEventListener('click', function(e) {
+        e.preventDefault();
+        var href = this.getAttribute('href');
+        var lens = document.getElementById('lens');
+        lens.classList.add('show');
+        setTimeout(function() { window.location.href = href; }, 700);
+      });
+    });
+  </script>
+
+</body>
+        </html>

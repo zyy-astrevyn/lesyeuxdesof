@@ -9,9 +9,9 @@
     body { font-family: Georgia, serif; color: #fff; background: #000; overflow-x: hidden; }
     a { text-decoration: none; color: #fff; }
 
-    /* TOP NAV - SAME NG DATI */
+    /* NAV */
     nav {
-      position: fixed; top: 0; left: 0; right: 0; z-index: 20;
+      position: fixed; top: 0; left: 0; right: 0; z-index: 30;
       display: flex; justify-content: space-between; align-items: center;
       padding: 16px 20px;
       background: linear-gradient(to bottom, rgba(0,0,0,.85), transparent);
@@ -20,55 +20,102 @@
     nav .logo { font-size: 20px; }
     nav .links { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; justify-content: flex-end; }
     nav .links a { font-size: 11px; letter-spacing: 1px; color: #ddd; }
-    nav .links a:hover { color: #fff; }
     nav .contact { background: #c67c4a; padding: 8px 14px; border-radius: 20px; color: #fff !important; font-weight: bold; }
 
-    /* HERO - SAME NG DATI, PERO MOVEABLE NA */
+    /* HERO */
     .hero {
       position: relative; min-height: 100vh;
       display: flex; flex-direction: column; justify-content: flex-end;
-      padding: 90px 20px 150px; overflow: hidden;
+      padding: 90px 20px 155px; overflow: hidden;
     }
     .hero-bg {
       position: absolute; inset: 0; z-index: 0;
       background-image: linear-gradient(to right, rgba(0,0,0,.88) 0%, rgba(0,0,0,.45) 45%, rgba(0,0,0,.15) 100%), url('sof-bg.jpg');
       background-size: cover; background-position: center;
-      transition: opacity .6s;
-      animation: pan 22s ease-in-out infinite alternate;
+      transition: opacity .5s, filter .6s;
+      animation: pan 24s ease-in-out infinite alternate;
     }
     @keyframes pan { from { background-position: 20% center; } to { background-position: 80% center; } }
+    .hero-bg.focusing { filter: blur(10px) brightness(1.2); }
 
-    .hero-content { position: relative; z-index: 2; }
-    .hero h1 { font-size: 64px; line-height: 0.9; font-weight: 400; letter-spacing: -1px; }
-    .hero h1 i { color: #d78a4a; font-family: Georgia, serif; }
+    /* FILM GRAIN + LIGHT LEAK */
+    .grain {
+      position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: .12;
+      background-image: url('https://grainy-gradients.vercel.app/noise.svg');
+      background-size: 180px 180px;
+      animation: grainMove 0.9s steps(4) infinite;
+    }
+    @keyframes grainMove {
+      0% { transform: translate(0,0); }
+      25% { transform: translate(-10px,5px); }
+      50% { transform: translate(8px,-8px); }
+      75% { transform: translate(-5px,-5px); }
+      100% { transform: translate(0,0); }
+    }
+    .leak {
+      position: absolute; inset: 0; z-index: 1; pointer-events: none;
+      background: radial-gradient(circle at 85% 15%, rgba(255,140,60,.35), transparent 45%);
+      animation: leakMove 8s ease-in-out infinite alternate;
+    }
+    @keyframes leakMove {
+      from { opacity: .2; transform: translateX(0); }
+      to { opacity: .6; transform: translateX(-30px); }
+    }
+
+    /* VIEWFINDER */
+    .viewfinder { position: absolute; inset: 70px 18px 145px; z-index: 2; pointer-events: none; }
+    .corner { position: absolute; width: 28px; height: 28px; border-color: rgba(255,255,255,.7); border-style: solid; }
+    .c1 { top: 0; left: 0; border-width: 2px 0 0 2px; }
+    .c2 { top: 0; right: 0; border-width: 2px 2px 0 0; }
+    .c3 { bottom: 0; left: 0; border-width: 0 0 2px 2px; }
+    .c4 { bottom: 0; right: 0; border-width: 0 2px 2px 0; }
+    .rec {
+      position: absolute; top: 8px; left: 10px;
+      font-family: Arial; font-size: 11px; letter-spacing: 2px; color: #ff5a5a;
+      animation: blink 1.2s infinite;
+    }
+    @keyframes blink { 0%,100% { opacity: 1; } 50% { opacity: .2; } }
+    .iso {
+      position: absolute; top: 8px; right: 10px;
+      font-family: Arial; font-size: 10px; letter-spacing: 1px; color: rgba(255,255,255,.8);
+    }
+    .focus-box {
+      position: absolute; top: 50%; left: 50%; width: 80px; height: 80px;
+      transform: translate(-50%,-50%);
+      border: 1px solid rgba(255,255,255,.6);
+      display: flex; align-items: center; justify-content: center;
+      animation: focusPulse 2.5s ease-in-out infinite;
+    }
+    .focus-box::after { content: ''; width: 6px; height: 6px; background: #e8a06a; border-radius: 50%; }
+    @keyframes focusPulse {
+      0%,100% { transform: translate(-50%,-50%) scale(1); opacity: .8; }
+      50% { transform: translate(-50%,-50%) scale(1.15); opacity: .4; }
+    }
+
+    .hero-content { position: relative; z-index: 3; }
+    .hero h1 { font-size: 64px; line-height: .9; font-weight: 400; letter-spacing: -1px; }
+    .hero h1 i { color: #d78a4a; }
     .hero p { font-family: Arial, sans-serif; color: #ddd; line-height: 1.6; max-width: 400px; margin: 16px 0; font-size: 14px; }
 
-    /* BUTTONS - BALIK SA DATI, 2 LANG */
-    .btns { display: flex; gap: 10px; flex-wrap: wrap; }
-    .btn1 { background: #c67c4a; color: #fff; border: none; padding: 11px 20px; border-radius: 20px; font-weight: bold; cursor: pointer; font-family: Arial; }
-    .btn2 { background: rgba(0,0,0,.5); border: 1px solid #888; color: #fff; padding: 11px 18px; border-radius: 20px; cursor: pointer; font-family: Arial; }
+    /* ISANG BUTTON LANG */
+    .btns { display: flex; gap: 10px; }
+    .btn1 { background: #c67c4a; color: #fff; border: none; padding: 12px 24px; border-radius: 20px; font-weight: bold; cursor: pointer; font-family: Arial; font-size: 13px; }
 
-    /* FILM STRIPS - BALIK, PERO FLOATING PICS + MAY TEXT */
+    /* SLIDES - PLAIN PIC LANG, WALANG TEXT */
     .strip {
-      position: fixed; bottom: 0; left: 0; right: 0; z-index: 15;
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 20;
       display: flex; gap: 10px; padding: 12px 14px;
       background: linear-gradient(to top, rgba(0,0,0,.9), transparent);
       overflow-x: auto;
     }
     .strip button {
       flex: 1; min-width: 118px; height: 74px;
-      border: none; border-radius: 16px;
-      position: relative; overflow: hidden; cursor: pointer; padding: 0;
+      border: none; border-radius: 16px; overflow: hidden;
+      cursor: pointer; padding: 0;
       box-shadow: 0 10px 25px rgba(0,0,0,.6);
-      transition: .35s;
+      transition: .35s; background: #111;
     }
     .strip button img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .strip button span {
-      position: absolute; inset: 0;
-      display: flex; align-items: center; justify-content: center;
-      font-family: Arial; font-size: 11px; letter-spacing: 1px; font-weight: bold;
-      background: rgba(0,0,0,.45); text-align: center; padding: 8px;
-    }
     .strip button.active { transform: translateY(-8px) scale(1.05); outline: 2px solid #e8a06a; outline-offset: 2px; }
     .strip button:hover { transform: translateY(-4px); }
 
@@ -84,6 +131,7 @@
       .hero { padding: 80px 16px 160px; }
       .hero h1 { font-size: 44px; }
       nav .links a:not(.contact) { display: none; }
+      .viewfinder { inset: 70px 14px 155px; }
       .strip button { min-width: 104px; height: 68px; }
     }
   </style>
@@ -103,24 +151,35 @@
 
   <div class="hero">
     <div class="hero-bg" id="heroBg"></div>
+    <div class="grain"></div>
+    <div class="leak"></div>
+
+    <div class="viewfinder">
+      <div class="corner c1"></div>
+      <div class="corner c2"></div>
+      <div class="corner c3"></div>
+      <div class="corner c4"></div>
+      <div class="rec">● REC</div>
+      <div class="iso">ISO 400 • f/1.8</div>
+      <div class="focus-box"></div>
+    </div>
+
     <div class="hero-content">
       <h1>LES YEUX<br>DE <i>SOF</i></h1>
       <p>Through the lens of time, turning little moments into stories worth a lifetime.<br><br>Hi, I'm <b>Princess Sofhia M. Badillo</b> - creative, cinematic, nostalgic. Welcome to my world, through my lens.</p>
       <div class="btns">
-        <a href="about.html" class="page-link"><button class="btn1">EXPLORE STORIES →</button></a>
-        <a href="gallery.html" class="page-link"><button class="btn2">VIEW WORKS</button></a>
+        <a href="about.html" class="page-link"><button class="btn1">EXPLORE ME →</button></a>
       </div>
     </div>
   </div>
 
-  <!-- FILM STRIPS - MAY PIC + MAY TEXT NA ULIT -->
   <div class="strip">
-    <button class="active" onclick="changeBg('sof-bg.jpg', this)"><img src="sof-bg.jpg"><span>MAIN • SOF</span></button>
-    <button onclick="changeBg('capture1.jpg', this)"><img src="capture1.jpg"><span>FILM STILLS</span></button>
-    <button onclick="changeBg('capture2.jpg', this)"><img src="capture2.jpg"><span>STREETS</span></button>
-    <button onclick="changeBg('capture3.jpg', this)"><img src="capture3.jpg"><span>LIVED STORIES</span></button>
-    <button onclick="changeBg('capture4.jpg', this)"><img src="capture4.jpg"><span>ARCHIVE</span></button>
-    <button onclick="changeBg('capture1.jpg', this)"><img src="capture1.jpg"><span>COMMUNITY</span></button>
+    <button class="active" onclick="changeBg('sof-bg.jpg', this)"><img src="sof-bg.jpg"></button>
+    <button onclick="changeBg('capture1.jpg', this)"><img src="capture1.jpg"></button>
+    <button onclick="changeBg('capture2.jpg', this)"><img src="capture2.jpg"></button>
+    <button onclick="changeBg('capture3.jpg', this)"><img src="capture3.jpg"></button>
+    <button onclick="changeBg('capture4.jpg', this)"><img src="capture4.jpg"></button>
+    <button onclick="changeBg('capture1.jpg', this)"><img src="capture1.jpg"></button>
   </div>
 
   <div id="lens"><div class="lens-text">LES YEUX DE SOF</div></div>
@@ -128,11 +187,15 @@
   <script>
     function changeBg(src, el) {
       var bg = document.getElementById('heroBg');
-      bg.style.opacity = 0;
+      bg.classList.add('focusing');
+      bg.style.opacity = 0.3;
       setTimeout(function() {
         bg.style.backgroundImage = "linear-gradient(to right, rgba(0,0,0,.88) 0%, rgba(0,0,0,.45) 45%, rgba(0,0,0,.15) 100%), url('" + src + "')";
         bg.style.opacity = 1;
-      }, 300);
+        setTimeout(function() {
+          bg.classList.remove('focusing');
+        }, 400);
+      }, 350);
       document.querySelectorAll('.strip button').forEach(function(b) { b.classList.remove('active'); });
       el.classList.add('active');
     }
@@ -149,4 +212,4 @@
   </script>
 
 </body>
-                                                                                              </html>
+</html>

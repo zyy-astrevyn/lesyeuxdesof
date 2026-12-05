@@ -7,11 +7,153 @@
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
     body { background: #0a0a0a; color: #f5f5f5; font-family: Georgia, serif; overflow-x: hidden; }
-    .bg-wrap { position: fixed; inset: 0; z-index: -2; overflow: hidden; background: #000; }
+
+    /* BG - MAY FALLBACK, HINDI NA BLACK */
+    .bg-wrap { position: fixed; inset: 0; z-index: -2; overflow: hidden; background: #111; }
     .bg-wrap img, .bg-wrap video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .6s; }
     .bg-wrap img.show, .bg-wrap video.show { opacity: 1; }
     .bg-wrap img.panning { animation: pan 18s ease-in-out infinite alternate; }
     @keyframes pan { from { object-position: 20% center; } to { object-position: 80% center; } }
     .bg-overlay { position: fixed; inset: 0; z-index: -1; background: rgba(0,0,0,.78); }
+
     .back { display: inline-block; margin: 18px 0 0 25px; font-family: Arial; font-size: 12px; color: #fff; text-decoration: none; border: 1px solid rgba(255,255,255,.3); background: rgba(255,255,255,.08); padding: 8px 14px; border-radius: 20px; }
-    .back:hover { background: #c1121f; border-color: #c112
+    .back:hover { background: #c1121f; border-color: #c1121f; }
+
+    header { padding: 12px 25px 25px; text-align: center; border-bottom: 1px solid #222; background: rgba(0,0,0,.55); backdrop-filter: blur(8px); position: relative; z-index: 2; }
+    header .scene { font-size: 22px; letter-spacing: 2px; }
+    nav { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-top: 14px; }
+    nav a { color: #fff; text-decoration: none; border: 1px solid rgba(255,255,255,.25); background: rgba(255,255,255,.08); padding: 9px 15px; border-radius: 20px; font-size: 13px; font-family: Arial; transition: .3s; }
+    nav a:hover, nav a.active { background: #c1121f; border-color: #c1121f; }
+
+    .wrap { max-width: 850px; margin: auto; padding: 25px; position: relative; z-index: 2; }
+    .intro { font-family: Arial; color: #aaa; text-align: center; margin-bottom: 20px; font-size: 14px; line-height: 1.6; }
+
+    .card { background: rgba(20,20,20,.88); border: 1px solid #222; padding: 22px; border-radius: 14px; margin-bottom: 22px; }
+    .card.in-view { border-color: #c1121f; box-shadow: 0 10px 30px rgba(193,18,31,.25); }
+    .card h3 { color: #c1121f; font-family: Arial; }
+    .card p { font-family: Arial; line-height: 1.6; color: #ddd; font-size: 14px; }
+
+    .main-pic { width: 100%; height: 280px; object-fit: cover; border-radius: 10px; margin: 12px 0 10px 0; display: block; background: #222; }
+    .strip { display: flex; gap: 10px; overflow-x: auto; padding: 4px 2px 6px 2px; scrollbar-width: none; }
+    .strip::-webkit-scrollbar { display: none; }
+    .strip button { flex: 0 0 auto; width: 92px; height: 62px; border: 2px solid transparent; border-radius: 10px; overflow: hidden; padding: 0; cursor: pointer; background: #000; }
+    .strip button img { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; }
+    .strip button.active { border-color: #c1121f; box-shadow: 0 0 0 2px #c1121f; }
+    .strip-label { font-family: Arial; font-size: 10px; letter-spacing: 2px; color: #888; margin: 2px 0 6px 0; }
+
+    footer { text-align: center; padding: 30px; font-size: 12px; color: #888; font-family: Arial; position: relative; z-index: 2; }
+
+    @media (max-width: 700px) {
+      .wrap { padding: 20px; }
+      .main-pic { height: 200px; }
+      nav a { padding: 8px 11px; font-size: 12px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- BG - MAY DEFAULT IMAGE AGAD, HINDI BLACK -->
+  <div class="bg-wrap">
+    <img id="bgImg" src="sof-bg.jpg" class="show">
+    <video id="bgVideo" autoplay muted loop playsinline></video>
+  </div>
+  <div class="bg-overlay"></div>
+
+  <a class="back" href="index.html">← BACK TO HOME</a>
+
+  <header>
+    <div class="scene">SCENE 03 — EMTECH PORTFOLIO</div>
+    <nav>
+      <a href="about.html">About</a>
+      <a href="mil.html">MIL</a>
+      <a href="emtech.html" class="active">EmTech</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="community.html">Community & Contact</a>
+    </nav>
+  </header>
+
+  <div class="wrap">
+    <p class="intro">Empowerment Technologies — Learning to create, design, and share stories through technology.</p>
+
+    <div class="card" data-bg="https://via.placeholder.com/800x400">
+      <h3>💻 EMTECH ACTIVITY 1: DIGITAL POSTER</h3>
+      <img class="main-pic" src="https://via.placeholder.com/800x400">
+      <div class="strip-label">FILM STRIP — TAP TO VIEW</div>
+      <div class="strip">
+        <button class="active" onclick="changeMain(this, 'https://via.placeholder.com/800x400')"><img src="https://via.placeholder.com/800x400"></button>
+        <button onclick="changeMain(this, 'https://via.placeholder.com/800x400/333')"><img src="https://via.placeholder.com/800x400/333"></button>
+        <button onclick="changeMain(this, 'https://via.placeholder.com/800x400/555')"><img src="https://via.placeholder.com/800x400/555"></button>
+      </div>
+      <p><b>What I learned:</b><br>I learned how to design a poster that tells a story with color, typography, and layout.</p><br>
+      <p><b>Challenges:</b><br>Choosing the right colors and making it look cinematic took a lot of revisions.</p><br>
+      <p><b>How it helped me understand EmTech:</b><br>It showed me how technology helps us create and share meaningful digital content.</p>
+    </div>
+
+    <div class="card" data-bg="https://via.placeholder.com/800x400">
+      <h3>💻 EMTECH ACTIVITY 2: WEBSITE / VIDEO</h3>
+      <img class="main-pic" src="https://via.placeholder.com/800x400">
+      <div class="strip-label">FILM STRIP — TAP TO VIEW</div>
+      <div class="strip">
+        <button class="active" onclick="changeMain(this, 'https://via.placeholder.com/800x400')"><img src="https://via.placeholder.com/800x400"></button>
+        <button onclick="changeMain(this, 'https://via.placeholder.com/800x400/333')"><img src="https://via.placeholder.com/800x400/333"></button>
+      </div>
+      <p><b>What I learned:</b><br>I learned how to build this portfolio website from idea to code, and how to edit a short video with cinematic transitions.</p><br>
+      <p><b>How it helped me understand EmTech:</b><br>It showed me that technology is not just for using, but for creating stories.</p>
+    </div>
+  </div>
+
+  <footer>© 2026 Princess Sofhia M. Badillo. All Rights Reserved.</footer>
+
+  <script>
+    var bgImg = document.getElementById('bgImg');
+    var bgVideo = document.getElementById('bgVideo');
+    var defaultBg = localStorage.getItem('sof_bg') || 'sof-bg.jpg';
+
+    function setBg(src) {
+      var isVideo = src.endsWith('.mp4') || src.endsWith('.mov') || src.endsWith('.webm');
+      if (isVideo) {
+        bgImg.classList.remove('show');
+        bgVideo.src = src;
+        bgVideo.classList.add('show');
+        bgVideo.play().catch(function() {
+          // Pag hindi nag-play yung video, balik sa image
+          bgVideo.classList.remove('show');
+          bgImg.src = 'sof-bg.jpg';
+          bgImg.classList.add('show');
+        });
+      } else {
+        bgVideo.classList.remove('show');
+        bgVideo.pause();
+        bgImg.src = src;
+        bgImg.classList.add('show');
+        bgImg.classList.add('panning');
+      }
+    }
+
+    // Kung may video file, gamitin. Kung wala, image na lang.
+    setBg(defaultBg);
+
+    function changeMain(btn, src) {
+      var card = btn.closest('.card');
+      card.querySelector('.main-pic').src = src;
+      card.querySelectorAll('.strip button').forEach(function(b){ b.classList.remove('active'); });
+      btn.classList.add('active');
+      setBg(src);
+    }
+
+    var cards = document.querySelectorAll('.card');
+    var observer = new IntersectionObserver(function(entries) {
+      entries.forEach(function(entry) {
+        if (entry.isIntersecting) {
+          cards.forEach(function(c){ c.classList.remove('in-view'); });
+          entry.target.classList.add('in-view');
+          var src = entry.target.getAttribute('data-bg');
+          if (src) setBg(src);
+        }
+      });
+    }, { threshold: 0.35 });
+    cards.forEach(function(c){ observer.observe(c); });
+  </script>
+
+</body>
+</html>

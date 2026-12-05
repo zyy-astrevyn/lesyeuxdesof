@@ -38,8 +38,12 @@
     .hero h1 i { color: #ff4d5a; }
     .hero p { font-family: Arial, sans-serif; color: #ddd; line-height: 1.7; max-width: 420px; margin: 18px 0 20px 0; font-size: 14px; }
     .btn1 { background: #c1121f; color: #fff; border: none; padding: 12px 24px; border-radius: 20px; font-weight: bold; cursor: pointer; font-family: Arial; font-size: 13px; }
-    .bg-caption { position: relative; z-index: 3; font-family: Arial; font-size: 11px; letter-spacing: 2px; color: #fff; background: rgba(0,0,0,.5); border: 1px solid rgba(255,255,255,.25); display: inline-block; padding: 8px 14px; border-radius: 20px; margin: 0 0 14px 28px; backdrop-filter: blur(6px); }
-    .copyright { position: relative; z-index: 3; font-family: Arial; font-size: 10px; letter-spacing: 1px; color: rgba(255,255,255,.65); padding: 18px 28px 0 28px; margin-left: 18px; }
+    /* CAPTION - AYOS NA YUNG PWESTO, HINDI NA NAKADIKIT SA BUTTON */
+    .bg-caption-wrap { position: relative; z-index: 3; display: flex; justify-content: space-between; align-items: flex-end; padding: 0 28px 0 28px; margin-left: 18px; margin-bottom: 10px; }
+    .bg-caption { font-family: Arial; font-size: 11px; letter-spacing: 2px; color: #fff; background: rgba(0,0,0,.55); border: 1px solid rgba(255,255,255,.3); display: inline-flex; align-items: center; gap: 8px; padding: 9px 14px; border-radius: 30px; backdrop-filter: blur(8px); max-width: 90%; line-height: 1.4; }
+    .bg-caption .dot { width: 7px; height: 7px; background: #ff4d5a; border-radius: 50%; flex-shrink: 0; }
+    .bg-count { font-family: Arial; font-size: 10px; letter-spacing: 2px; color: rgba(255,255,255,.6); white-space: nowrap; padding-bottom: 4px; }
+    .copyright { position: relative; z-index: 3; font-family: Arial; font-size: 10px; letter-spacing: 1px; color: rgba(255,255,255,.65); padding: 12px 28px 0 28px; margin-left: 18px; }
     .drawer { position: fixed; bottom: 0; left: 0; right: 0; z-index: 20; background: linear-gradient(to top, rgba(0,0,0,.95), rgba(0,0,0,.6)); padding: 8px 16px 16px 16px; transform: translateY(calc(100% - 32px)); transition: transform .45s cubic-bezier(.2,.8,.2,1); }
     .drawer.open { transform: translateY(0); }
     .drawer-handle { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 4px; background: transparent; border: none; cursor: pointer; padding: 2px 0 10px 0; color: #fff; }
@@ -56,7 +60,7 @@
     #lens::before { content: ''; width: 20px; height: 20px; border-radius: 50%; background: #000; transition: .7s; }
     #lens.show { opacity: 1; } #lens.show::before { width: 250vmax; height: 250vmax; }
     #lens .lens-text { position: absolute; font-size: 14px; letter-spacing: 3px; color: #ff4d5a; opacity: 0; } #lens.show .lens-text { opacity: 1; }
-    @media (max-width: 600px) { .hero { padding: 80px 16px 110px 16px; } .hero h1 { font-size: 44px; } nav .links a:not(.contact) { display: none; } .viewfinder { inset: 12px 12px 110px 12px; } .hero-content { margin-left: 0; padding: 0 10px 14px 10px; } .copyright { margin-left: 0; padding: 14px 10px 0 10px; } .slide-item { width: 108px; } .slide-item button { height: 70px; } .bg-caption { margin-left: 10px; } }
+    @media (max-width: 600px) { .hero { padding: 80px 16px 110px 16px; } .hero h1 { font-size: 44px; } nav .links a:not(.contact) { display: none; } .viewfinder { inset: 12px 12px 110px 12px; } .hero-content { margin-left: 0; padding: 0 10px 14px 10px; } .copyright { margin-left: 0; padding: 12px 10px 0 10px; } .slide-item { width: 108px; } .slide-item button { height: 70px; } .bg-caption-wrap { margin-left: 0; padding: 0 10px; } .bg-count { display: none; } }
   </style>
 </head>
 <body>
@@ -79,20 +83,25 @@
     <div class="leak"></div>
     <div class="viewfinder"><div class="corner c1"></div><div class="corner c2"></div><div class="corner c3"></div><div class="corner c4"></div><div class="rec">● REC</div><div class="iso">ISO 400 • f/1.8</div></div>
     <div class="focus-box" id="focusBox" style="top: 32%; left: 50%;"></div>
+
     <div class="hero-content">
       <h1>LES YEUX<br>DE <i>SOF</i></h1>
       <p>Through the lens of time, turning little moments into stories worth a lifetime.<br><br>Hi, I'm <b>Princess Sofhia M. Badillo</b> - creative, cinematic, nostalgic. Welcome to my world, through my lens.</p>
-      <div class="bg-caption" id="bgCaption">📍 FOUNDATION DAY</div><br>
       <div><button class="btn1" onclick="playFilm()">▶ EXPLORE ME</button></div>
     </div>
+
+    <!-- CAPTION - NASA BABA NA, HIWALAY SA BUTTON -->
+    <div class="bg-caption-wrap">
+      <div class="bg-caption" id="bgCaption"><span class="dot"></span><span id="bgCaptionText">FOUNDATION DAY</span></div>
+      <div class="bg-count" id="bgCount">01 / 14</div>
+    </div>
+
     <div class="copyright">© 2026 LES YEUX DE SOF • PRINCESS SOFHIA M. BADILLO • ALL RIGHTS RESERVED</div>
   </div>
 
-  <!-- GALLERY NA RIN YUNG BG SELECTOR -->
   <div class="drawer" id="drawer">
     <button class="drawer-handle" onclick="toggleDrawer()"><div class="bar"></div><span id="drawerLabel">SWIPE UP TO SEE GALLERY ↑</span></button>
     <div class="strip" id="strip">
-      <!-- FILE NAME = CAPTION, PERO WALANG NUMBER SA DULO -->
       <div class="slide-item"><button class="active" onclick="changeBg('Foundation Day1.jpg', this)"><img src="Foundation Day1.jpg"></button><div class="slide-caption">FOUNDATION DAY</div></div>
       <div class="slide-item"><button onclick="changeBg('Foundation Day2.jpg', this)"><img src="Foundation Day2.jpg"></button><div class="slide-caption">FOUNDATION DAY</div></div>
       <div class="slide-item"><button onclick="changeBg('Foundation Day3.jpg', this)"><img src="Foundation Day3.jpg"></button><div class="slide-caption">FOUNDATION DAY</div></div>
@@ -104,9 +113,17 @@
 
       <div class="slide-item"><button onclick="changeBg('Title Defense.jpg', this)"><img src="Title Defense.jpg"></button><div class="slide-caption">TITLE DEFENSE</div></div>
       <div class="slide-item"><button onclick="changeBg('Ballroom.jpg', this)"><img src="Ballroom.jpg"></button><div class="slide-caption">BALLROOM</div></div>
-      <div class="slide-item"><button onclick="changeBg('Chapter 1-3 Research Proposal Defense.jpg', this)"><img src="Chapter 1-3 Research Proposal Defense.jpg"></button><div class="slide-caption">CHAPTER 1-3 RESEARCH PROPOSAL DEFENSE</div></div>
-      <div class="slide-item"><button onclick="changeBg('CPAR (Photo Vlog).jpg', this)"><video src="CPAR (Photo Vlog).mp4" muted loop playsinline preload="metadata"></video></button><div class="slide-caption">CPAR (PHOTO VLOG)</div></div>
-      <div class="slide-item"><button onclick="changeBg('Hiphop Practice.jpg', this)"><video src="Hiphop Practice.mp4" muted loop playsinline preload="metadata"></video></button><div class="slide-caption">HIPHOP PRACTICE</div></div>
+
+      <!-- CHAP - RENAMED, PERO SAME CAPTION -->
+      <div class="slide-item"><button onclick="changeBg('chap.jpg', this)"><img src="chap.jpg"></button><div class="slide-caption">CHAPTER 1-3 RESEARCH PROPOSAL DEFENSE</div></div>
+
+      <!-- FIXED: .mp4 NA TALAGA, HINDI .jpg -->
+      <div class="slide-item"><button onclick="changeBg('CPAR (Photo Vlog).mp4', this)"><video src="CPAR (Photo Vlog).mp4" muted loop playsinline preload="metadata"></video></button><div class="slide-caption">CPAR (PHOTO VLOG)</div></div>
+      <div class="slide-item"><button onclick="changeBg('Hiphop Practice.mp4', this)"><video src="Hiphop Practice.mp4" muted loop playsinline preload="metadata"></video></button><div class="slide-caption">HIPHOP PRACTICE</div></div>
+
+      <!-- DAGDAG: A AT B AS BG -->
+      <div class="slide-item"><button onclick="changeBg('a.mp4', this)"><video src="a.mp4" muted loop playsinline preload="metadata"></video></button><div class="slide-caption">SHORT CLIP A</div></div>
+      <div class="slide-item"><button onclick="changeBg('b.mp4', this)"><video src="b.mp4" muted loop playsinline preload="metadata"></video></button><div class="slide-caption">SHORT CLIP B</div></div>
     </div>
   </div>
 
@@ -115,17 +132,27 @@
   <script>
     var heroImg = document.getElementById('heroImg');
     var heroVideo = document.getElementById('heroVideo');
-    var bgCaption = document.getElementById('bgCaption');
-    var vidList = ['Foundation Day1.jpg','Foundation Day2.jpg','Foundation Day3.jpg','CPAR (Mixed Media) 1.jpg','CPAR (Mixed Media) 2.jpg','CPAR (Mixed Media) 3.jpg','CPAR (Mixed Media) 4.jpg','Title Defense.jpg','Ballroom.jpg','Chapter 1-3 Research Proposal Defense.jpg','CPAR (Photo Vlog).mp4','Hiphop Practice.mp4'];
+    var bgCaptionText = document.getElementById('bgCaptionText');
+    var bgCount = document.getElementById('bgCount');
+    var vidList = ['Foundation Day1.jpg','Foundation Day2.jpg','Foundation Day3.jpg','CPAR (Mixed Media) 1.jpg','CPAR (Mixed Media) 2.jpg','CPAR (Mixed Media) 3.jpg','CPAR (Mixed Media) 4.jpg','Title Defense.jpg','Ballroom.jpg','chap.jpg','CPAR (Photo Vlog).mp4','Hiphop Practice.mp4','a.mp4','b.mp4'];
     var current = 0;
     var isPlaying = false;
 
-    // CAPTION = FILE NAME, PERO TANGGAL YUNG NUMBER SA DULO
     function makeCaption(file) {
+      // SPECIAL: chap.jpg = Chapter 1-3 Research Proposal Defense
+      if (file.toLowerCase().startsWith('chap')) return 'CHAPTER 1-3 RESEARCH PROPOSAL DEFENSE';
+      if (file === 'a.mp4') return 'SHORT CLIP A';
+      if (file === 'b.mp4') return 'SHORT CLIP B';
       var name = file.replace(/\.(jpg|jpeg|png|mp4|mov|webm)$/i, '');
-      // Tanggalin yung number sa dulo, hal. "Foundation Day1" -> "Foundation Day", "CPAR (Mixed Media) 1" -> "CPAR (Mixed Media)"
       name = name.replace(/\s*\d+\s*$/, '');
-      return '📍 ' + name.toUpperCase();
+      return name.toUpperCase();
+    }
+
+    function updateCaption(src, idx) {
+      bgCaptionText.textContent = makeCaption(src);
+      var n = (idx + 1).toString().padStart(2, '0');
+      var total = vidList.length.toString().padStart(2, '0');
+      bgCount.textContent = n + ' / ' + total;
     }
 
     function saveBg(src) { localStorage.setItem('sof_bg', src); }
@@ -146,7 +173,13 @@
       var box = document.getElementById('focusBox');
       box.classList.add('pulsing');
       setTimeout(function(){ box.classList.add('hidden'); },2200);
-      bgCaption.textContent = makeCaption(vidList[0]);
+      updateCaption(vidList[0], 0);
+      // Kung galing sa ibang page yung BG, gamitin yun
+      var saved = localStorage.getItem('sof_bg');
+      if (saved && vidList.indexOf(saved) !== -1) {
+        var slides = document.querySelectorAll('.strip button');
+        changeBg(saved, slides[vidList.indexOf(saved)]);
+      }
     });
 
     document.getElementById('hero').addEventListener('click', function(e) {
@@ -158,7 +191,10 @@
       var isVideo = src.endsWith('.mp4') || src.endsWith('.mov') || src.endsWith('.webm');
       heroImg.classList.add('focusing'); heroVideo.classList.add('focusing');
       saveBg(src);
-      bgCaption.textContent = makeCaption(src);
+      var idx = vidList.indexOf(src);
+      if (idx === -1) idx = current;
+      current = idx;
+      updateCaption(src, idx);
       setTimeout(function() {
         if (isVideo) {
           heroImg.style.opacity = 0; heroImg.style.display = 'none';
@@ -173,8 +209,6 @@
       }, 350);
       document.querySelectorAll('.strip button').forEach(function(b){ b.classList.remove('active'); });
       if (el) el.classList.add('active');
-      var idx = vidList.indexOf(src);
-      if (idx !== -1) current = idx;
     }
 
     var drawer = document.getElementById('drawer');

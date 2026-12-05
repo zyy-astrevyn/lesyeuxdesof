@@ -6,8 +6,8 @@
   <title>About | les yeux de sof</title>
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
-    body { background: #0a0a0a; color: #f5f5f5; font-family: Georgia, serif; overflow-x: hidden; }
-    .bg-img { position: fixed; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; }
+    body { background: #1a1a1a; color: #f5f5f5; font-family: Georgia, serif; overflow-x: hidden; }
+    .bg-img { position: fixed; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; background: #222; }
     .bg-overlay { position: fixed; inset: 0; z-index: -1; background: rgba(0,0,0,.78); }
     .back { display: inline-block; margin: 18px 0 0 25px; font-family: Arial; font-size: 12px; letter-spacing: 1px; color: #fff; text-decoration: none; border: 1px solid rgba(255,255,255,.3); background: rgba(255,255,255,.08); padding: 8px 14px; border-radius: 20px; }
     .back:hover { background: #c1121f; border-color: #c1121f; }
@@ -17,7 +17,7 @@
     nav a { color: #fff; text-decoration: none; border: 1px solid rgba(255,255,255,.25); background: rgba(255,255,255,.08); padding: 9px 15px; border-radius: 20px; font-size: 13px; font-family: Arial; transition: .3s; }
     nav a:hover, nav a.active { background: #c1121f; border-color: #c1121f; box-shadow: 0 6px 18px rgba(193,18,31,.5); }
     .wrap { max-width: 850px; margin: auto; padding: 25px; display: grid; grid-template-columns: 1fr 1.3fr; gap: 25px; align-items: start; }
-    .left .pic-frame { width: 100%; height: 420px; overflow: hidden; border: 3px solid #fff; position: relative; background: #222; cursor: zoom-in; }
+    .left .pic-frame { width: 100%; height: 420px; overflow: hidden; border: 3px solid #fff; position: relative; background: #333; cursor: zoom-in; }
     .left .pic-frame img { width: 100%; height: 100%; object-fit: cover; display: block; animation: profilePan 14s ease-in-out infinite alternate; }
     @keyframes profilePan { 0% { object-position: 0% center; transform: scale(1.05); } 100% { object-position: 100% center; transform: scale(1.12); } }
     .left .pic-frame:hover img { animation-play-state: paused; }
@@ -42,7 +42,6 @@
 </head>
 <body>
 
-  <!-- BG - JPG TALAGA, HINDI MP4 -->
   <img class="bg-img" src="sof-bg.jpg">
   <div class="bg-overlay"></div>
 
@@ -61,9 +60,9 @@
 
   <div class="wrap">
     <div class="left">
-      <!-- PROFILE PIC - JPG -->
+      <!-- PROFILE PIC - SOF-BG.JPG NA RIN, KASI YUN YUNG FILE MO -->
       <div class="pic-frame" onclick="openLightbox()">
-        <img src="profile.jpg" id="profilePic">
+        <img src="sof-bg.jpg" id="profilePic">
         <div class="pic-tag">📍 LES YEUX DE SOF • TAP TO VIEW FULL</div>
       </div>
       <p>Princess Sofhia M. Badillo<br>STEM 12 - J. LIMPENGCO</p>
@@ -71,11 +70,11 @@
 
     <div>
       <div class="scroll-panel">
-        <div class="card"><h3>WHO IS PIA?</h3><p>someone who loves capturing moments, appreciating little details, and finding beauty in ordinary things. I enjoy creativity, photography, and anything that allows me to express myself.</p></div>
-        <div class="card"><h3>INTERESTS</h3><p>Photography, films, cinematography, art, music, and exploring creative ideas.</p></div>
-        <div class="card"><h3>HOBBIES</h3><p>Taking pictures, watching movies, listening to music, and collecting memories.</p></div>
-        <div class="card"><h3>SKILLS / TALENTS</h3><p>Creativity, attention to detail, and writing films.</p></div>
-        <div class="card"><h3>MY DREAM — GOALS</h3><p>My number one goal is to become a nurse someday so I can make a genuine difference in other people's lives. If given the chance after that, I'd also love to explore filmmaking, create stories, and capture moments where every little detail feels like its own scene.</p></div>
+        <div class="card"><h3>WHO IS SOF?</h3><p>I'm someone who loves capturing moments, appreciating little details, and finding beauty in ordinary things. I enjoy creativity, photography, and anything that allows me to express myself.</p></div>
+        <div class="card"><h3>INTERESTS</h3><p>photography, films, cinematography, art, music, and exploring creative ideas</p></div>
+        <div class="card"><h3>HOBBIES</h3><p>taking pictures, watching movies, listening to music, and collecting memories</p></div>
+        <div class="card"><h3>SKILLS / TALENTS</h3><p>creativity, attention to detail, writing films</p></div>
+        <div class="card"><h3>MY DREAM — GOALS</h3><p>My number one goal is to become a nurse someday. It's something I genuinely want to pursue, not just for myself but also to make a difference in other people's lives. And if given the chance after that, I'd also love to explore filmmaking, create stories, and capture moments na parang every little detail has its own scene.</p></div>
       </div>
       <div class="scroll-hint">↓ SCROLL FOR MORE ↓</div>
     </div>

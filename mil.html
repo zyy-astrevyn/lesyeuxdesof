@@ -51,7 +51,13 @@
     .lightbox .nav-btn { position: absolute; top: 50%; transform: translateY(-50%); width: 48px; height: 48px; border-radius: 50%; border: 1px solid rgba(255,255,255,.4); background: rgba(255,255,255,.1); color: #fff; font-size: 22px; cursor: pointer; }
     .lightbox .prev { left: 14px; } .lightbox .next { right: 14px; }
     footer { text-align: center; padding: 30px; font-size: 12px; color: #888; font-family: Arial; position: relative; z-index: 2; }
-    @media (max-width: 700px) { .wrap { padding: 20px; } .main-pic { height: 200px; } nav a { padding: 8px 11px; font-size: 12px; } .wo-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 700px) {
+      .wrap { padding: 20px; }
+      .main-pic { height: auto; aspect-ratio: 16/9; object-fit: contain; background: #000; }
+      nav a { padding: 8px 11px; font-size: 12px; }
+      .wo-grid { grid-template-columns: 1fr; }
+      .wo img { height: auto; aspect-ratio: 16/9; object-fit: contain; background: #000; }
+    }
   </style>
 </head>
 <body>
@@ -59,59 +65,68 @@
   <div class="bg-overlay"></div>
   <a class="back" href="index.html">← BACK TO HOME</a>
   <header>
-    <div class="scene">SCENE 02 — MIL EPORTFOLIO</div>
+    <div class="scene">SCENE 02 — MIL PORTFOLIO</div>
     <nav><a href="about.html">About</a><a href="mil.html" class="active">MIL</a><a href="emtech.html">EmTech</a><a href="gallery.html">Gallery</a><a href="community.html">Community & Contact</a></nav>
   </header>
   <div class="wrap">
-    <p class="intro">Media and Information Literacy — Learning to see deeper stories behind images and news.</p>
+    <p class="intro">Media and Information Literacy — Learning to read media critically, create responsibly, and share stories with purpose.</p>
 
-    <!-- GROUP ACTIVITIES -->
+    <!-- GROUP ACTIVITIES - WALANG MEDIA HUNT NA -->
     <div class="section-head">— <b>GROUP ACTIVITIES</b> —</div>
 
-    <div class="card" data-bg="mil-c.jpg">
-      <h3>🎬 FRAMEWORK</h3>
-      <img class="main-pic" src="mil-c.jpg" onclick="openLightbox(this, 0)">
-      <div class="strip-label">FILM STRIP — TAP TO VIEW • TAP MAIN PIC FOR FULLSCREEN</div>
-      <div class="strip"><button class="active" onclick="changeMain(this, 'mil-c.jpg')"><img src="mil-c.jpg"></button></div>
-      <p><b>What you learned from the activity?</b><br>We learned how to distinguish misinformation, malinformation, and disinformation while applying the LANS method to educate and entertain audiences on social media.</p><br>
-      <p><b>What challenges or realizations you experienced?</b><br>Balancing clear facts with an engaging infomercial format took coordination across our group, making us realize how easily false or harmful posts spread when people share without checking.</p><br>
-      <p><b>How the activity helped you understand the concepts and importance of MIL?</b><br>It showed us that in MIL, smart awareness guides what we share, so every story we post stays truthful, mindful, and fair.</p>
-    </div>
-
-    <div class="card" data-bg="https://via.placeholder.com/800x400">
-      <h3>🎬 MEDIA HUNT</h3>
-      <img class="main-pic" src="https://via.placeholder.com/800x400" onclick="openLightbox(this, 0)">
-      <div class="strip-label">FILM STRIP — TAP TO VIEW • TAP MAIN PIC FOR FULLSCREEN</div>
-      <div class="strip"><button class="active" onclick="changeMain(this, 'https://via.placeholder.com/800x400')"><img src="https://via.placeholder.com/800x400"></button></div>
-    </div>
-
-    <div class="card" data-bg="mil-b1.jpg">
-      <h3>🎬 NEWS BROADCAST</h3>
-      <img class="main-pic" src="mil-b1.jpg" onclick="openLightbox(this, 0)">
-      <div class="strip-label">FILM STRIP — TAP TO VIEW • TAP MAIN PIC FOR FULLSCREEN</div>
-      <div class="strip">
-        <button class="active" onclick="changeMain(this, 'mil-b1.jpg')"><img src="mil-b1.jpg"></button>
-        <button onclick="changeMain(this, 'mil-b2.jpg')"><img src="mil-b2.jpg"></button>
-      </div>
-      <p><b>What I learned:</b><br>I learned how teamwork, clear delivery, and simple editing come together to make a news broadcast look professional and engaging.</p><br>
-      <p><b>Challenges / Realizations:</b><br>Staying confident in front of the camera took practice and cooperation.</p><br>
-      <p><b>How it helped me understand MIL:</b><br>It showed me that in MIL, sharing the truth takes skill and care.</p>
-    </div>
-
-    <!-- PERFORMANCE TASK -->
-    <div class="section-head">— <b>PERFORMANCE TASK</b> —</div>
-
     <div class="card" data-bg="mil-a1.jpg">
-      <h3>🎬 PHOTOGRAPHY</h3>
+      <h3>🎬 FILM ANALYSIS</h3>
       <img class="main-pic" src="mil-a1.jpg" onclick="openLightbox(this, 0)">
       <div class="strip-label">FILM STRIP — TAP TO VIEW • TAP MAIN PIC FOR FULLSCREEN</div>
       <div class="strip">
         <button class="active" onclick="changeMain(this, 'mil-a1.jpg')"><img src="mil-a1.jpg"></button>
         <button onclick="changeMain(this, 'mil-a2.jpg')"><img src="mil-a2.jpg"></button>
       </div>
-      <p><b>What I learned:</b><br>I learned how light, shadow, and simple props like fabric can come together to tell a story and show strong emotion in just one photo.</p><br>
-      <p><b>Challenges / Realizations:</b><br>Getting the right lighting and fabric angle took patience and teamwork.</p><br>
-      <p><b>How it helped me understand MIL:</b><br>It helped me understand that in MIL, images are used to share meaningful messages.</p>
+      <p><b>What knowledge or skills you gained from the activity?</b><br>We learned how to analyze a film beyond its story — looking at its message, cinematography, and how media shapes the way we think and feel.</p><br>
+      <p><b>What challenges you encountered and how you addressed them?</b><br>It was hard to put our observations into clear words at first, so we discussed each scene together and connected it to what we learned in MIL.</p><br>
+      <p><b>How the activity helped you develop your digital skills and creativity?</b><br>It helped us think more critically about media while creatively expressing our insights through discussion and presentation.</p>
+    </div>
+
+    <div class="card" data-bg="mil-b1.jpg">
+      <h3>📰 FAKE NEWS ANALYSIS</h3>
+      <img class="main-pic" src="mil-b1.jpg" onclick="openLightbox(this, 0)">
+      <div class="strip-label">FILM STRIP — TAP TO VIEW • TAP MAIN PIC FOR FULLSCREEN</div>
+      <div class="strip">
+        <button class="active" onclick="changeMain(this, 'mil-b1.jpg')"><img src="mil-b1.jpg"></button>
+        <button onclick="changeMain(this, 'mil-b2.jpg')"><img src="mil-b2.jpg"></button>
+      </div>
+      <p><b>What knowledge or skills you gained from the activity?</b><br>We learned how to spot fake news by checking the source, the evidence, and the intent behind the information before sharing it.</p><br>
+      <p><b>What challenges you encountered and how you addressed them?</b><br>Some posts looked very convincing, so we cross-checked them with reliable sources and discussed as a group which ones were misleading.</p><br>
+      <p><b>How the activity helped you develop your digital skills and creativity?</b><br>It sharpened our fact-checking skills and taught us to create and share information more responsibly online.</p>
+    </div>
+
+    <div class="card" data-bg="mil-c1.jpg">
+      <h3>📱 MEDIA CAMPAIGN</h3>
+      <img class="main-pic" src="mil-c1.jpg" onclick="openLightbox(this, 0)">
+      <div class="strip-label">FILM STRIP — TAP TO VIEW • TAP MAIN PIC FOR FULLSCREEN</div>
+      <div class="strip">
+        <button class="active" onclick="changeMain(this, 'mil-c1.jpg')"><img src="mil-c1.jpg"></button>
+        <button onclick="changeMain(this, 'mil-c2.jpg')"><img src="mil-c2.jpg"></button>
+      </div>
+      <p><b>What knowledge or skills you gained from the activity?</b><br>We learned how to plan a media campaign — from choosing a message, to knowing our audience, to picking the right platform to reach them.</p><br>
+      <p><b>What challenges you encountered and how you addressed them?</b><br>Making a message that is both catchy and truthful was challenging, so we kept revising until it was clear, honest, and relatable.</p><br>
+      <p><b>How the activity helped you develop your digital skills and creativity?</b><br>It helped us combine design, writing, and digital tools to creatively spread a meaningful message.</p>
+    </div>
+
+    <!-- PERFORMANCE TASK -->
+    <div class="section-head">— <b>PERFORMANCE TASK</b> —</div>
+
+    <div class="card" data-bg="mil-d1.jpg">
+      <h3>🎥 SHORT FILM / VIDEO PRODUCTION</h3>
+      <img class="main-pic" src="mil-d1.jpg" onclick="openLightbox(this, 0)">
+      <div class="strip-label">FILM STRIP — TAP TO VIEW • TAP MAIN PIC FOR FULLSCREEN</div>
+      <div class="strip">
+        <button class="active" onclick="changeMain(this, 'mil-d1.jpg')"><img src="mil-d1.jpg"></button>
+        <button onclick="changeMain(this, 'mil-d2.jpg')"><img src="mil-d2.jpg"></button>
+      </div>
+      <p><b>What knowledge or skills you gained from the activity?</b><br>We learned the whole process of making a short film — from scripting, shooting, to editing — and how each choice affects the story.</p><br>
+      <p><b>What challenges you encountered and how you addressed them?</b><br>Coordinating schedules, shots, and editing took patience, so we divided tasks and helped each other until the final output was complete.</p><br>
+      <p><b>How the activity helped you develop your digital skills and creativity?</b><br>It let us turn an idea into a real video, improving our filming, editing, and storytelling skills.</p>
     </div>
 
     <!-- WRITTEN OUTPUTS -->
@@ -120,7 +135,7 @@
       <div class="wo"><img src="mil-wo1.jpg" onclick="openLightbox(this, 0)"><b>Diagnostic Test</b><span>WRITTEN OUTPUTS • EXAMS</span></div>
       <div class="wo"><img src="mil-wo2.jpg" onclick="openLightbox(this, 0)"><b>First Summative Test</b><span>WRITTEN OUTPUTS • EXAMS</span></div>
       <div class="wo"><img src="mil-wo3.jpg" onclick="openLightbox(this, 0)"><b>Second Summative Test</b><span>WRITTEN OUTPUTS • EXAMS</span></div>
-      <div class="wo"><img src="mil-wo4.jpg" onclick="openLightbox(this, 0)"><b>First Term Examination</b><span>WRITTEN OUTPUTS • EXAMS</span></div>
+      <div class="wo"><img src="mil-wo4.jpg" onclick="openLightbox(this, 0)"><b>Third Summative Test</b><span>WRITTEN OUTPUTS • EXAMS</span></div>
     </div>
 
     <div class="hint">Tap any photo to view fullscreen • Swipe / use ← → to change photo</div>

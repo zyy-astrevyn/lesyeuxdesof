@@ -1,10 +1,185 @@
-<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MIL | les yeux de sof</title>
-<style>*{margin:0;padding:0;box-sizing:border-box}body{background:#0a0a0a;color:#f5f5f5;font-family:Georgia,serif}header{padding:25px;text-align:center;border-bottom:1px solid #222}nav{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px}nav a{color:#fff;text-decoration:none;border:1px solid #333;padding:8px 12px;border-radius:20px;font-size:13px;font-family:Arial}.wrap{max-width:850px;margin:auto;padding:25px}.card{background:#141414;border:1px solid #222;padding:22px;border-radius:14px;margin-bottom:22px}.card h3{color:#c1121f;font-family:Arial}.card img{width:100%;height:280px;object-fit:cover;border-radius:10px;margin:12px 0}.card p{font-family:Arial;line-height:1.6;color:#ddd;font-size:14px}footer{text-align:center;padding:30px;font-size:12px;color:#888;font-family:Arial}</style></head><body>
-<header>SCENE 02 — MIL EPORTFOLIO<nav><a href="index.html">Home</a><a href="about.html">About</a><a href="mil.html">MIL</a><a href="emtech.html">EmTech</a><a href="gallery.html">Gallery</a><a href="community.html">Community</a><a href="contact.html">Contact</a></nav></header>
-<div class="wrap">
-<p style="font-family:Arial;color:#aaa;text-align:center;margin-bottom:20px">Media and Information Literacy — Learning to see deeper stories behind images and news.</p>
-<div class="card"><h3>🎬 ACTIVITY 1: PHOTOGRAPHY</h3><!-- PALITAN: MIL PHOTO --><img src="https://via.placeholder.com/800x400"><p><b>What I learned:</b><br>I learned how light, shadow, and simple props like fabric can come together to tell a story and show strong emotion in just one photo.</p><br><p><b>Challenges / Realizations:</b><br>Getting the right lighting and fabric angle took patience and teamwork, which made me realize that a great, movie-like shot takes a lot of effort behind the scenes.</p><br><p><b>How it helped me understand MIL:</b><br>It helped me understand that in MIL, images are used to share meaningful messages, and looking closer at a photo lets us see the deeper story behind it.</p></div>
-<div class="card"><h3>🎬 ACTIVITY 2: NEWS BROADCASTING</h3><!-- PALITAN: MIL PHOTO --><img src="https://via.placeholder.com/800x400"><p><b>What I learned:</b><br>I learned how teamwork, clear delivery, and simple editing come together to make a news broadcast look professional and engaging.</p><br><p><b>Challenges / Realizations:</b><br>Staying confident in front of the camera and putting our clips together took practice and cooperation, making me realize how much preparation goes on behind a real news report.</p><br><p><b>How it helped me understand MIL:</b><br>It showed me that in MIL, sharing the truth takes skill and care, so the facts we report stay clear, honest, and fair.</p></div>
-</div>
-<footer>© 2026 Princess Sofhia M. Badillo. All Rights Reserved.</footer></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MIL Portfolio | les yeux de sof</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: Georgia, serif; color: #fff; background: #000; overflow-x: hidden; }
+    a { text-decoration: none; color: #fff; }
+    button { cursor: pointer; }
+
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 20;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 16px 20px;
+      background: linear-gradient(to bottom, rgba(0,0,0,.9), transparent);
+      font-family: Arial, sans-serif;
+    }
+    nav .links { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+    nav .links a { font-size: 11px; letter-spacing: 1px; color: #ddd; }
+    nav .contact { background: #c67c4a; padding: 8px 14px; border-radius: 20px; font-weight: bold; }
+
+    .hero { position: relative; min-height: 58vh; display: flex; flex-direction: column; justify-content: flex-end; padding: 110px 20px 30px; overflow: hidden; }
+    .hero-bg {
+      position: absolute; inset: 0; z-index: 0;
+      background-image: linear-gradient(to bottom, rgba(0,0,0,.3), rgba(0,0,0,.92)), url('capture2.jpg');
+      background-size: cover; background-position: center;
+      transition: opacity .6s;
+      animation: pan 22s ease-in-out infinite alternate;
+    }
+    @keyframes pan { from { background-position: 20% center; } to { background-position: 80% center; } }
+    .hero-content { position: relative; z-index: 2; }
+    .hero h1 { font-size: 54px; line-height: .9; }
+    .hero h1 i { color: #d78a4a; }
+    .hero p { font-family: Arial, sans-serif; color: #ddd; line-height: 1.6; max-width: 520px; margin: 12px 0; font-size: 14px; }
+
+    .tabs { display: flex; gap: 10px; flex-wrap: wrap; padding: 18px 20px; max-width: 1000px; margin: 0 auto; }
+    .tab { font-family: Arial; font-size: 12px; letter-spacing: 1px; padding: 11px 18px; border-radius: 30px; border: 1px solid rgba(255,255,255,.25); background: rgba(255,255,255,.08); color: #fff; transition: .3s; }
+    .tab.active { background: linear-gradient(135deg,#e8a06a,#c67c4a); font-weight: bold; box-shadow: 0 8px 20px rgba(198,124,74,.45); }
+
+    .wrap { max-width: 1000px; margin: 0 auto; padding: 0 20px 170px; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .card { background: #111; border: 1px solid #222; border-radius: 18px; overflow: hidden; transition: .35s; }
+    .card:hover { transform: translateY(-5px); border-color: #c67c4a; }
+    .card img { width: 100%; height: 180px; object-fit: cover; }
+    .card-body { padding: 16px; }
+    .card-body h3 { font-size: 18px; }
+    .card-body p { font-family: Arial; font-size: 13px; color: #bbb; line-height: 1.6; margin-top: 6px; }
+    .pill { display: inline-block; font-family: Arial; font-size: 10px; background: #222; padding: 6px 10px; border-radius: 20px; margin-top: 10px; color: #e8a06a; }
+
+    .float-wrap { position: fixed; bottom: 0; left: 0; right: 0; z-index: 15; padding: 12px 14px; background: linear-gradient(to top, rgba(0,0,0,.95), transparent); }
+    .float-label { font-family: Arial; font-size: 10px; letter-spacing: 2px; color: #bbb; margin-bottom: 8px; }
+    .float-row { display: flex; gap: 12px; overflow-x: auto; }
+    .slide { flex: 0 0 auto; width: 118px; height: 74px; border-radius: 16px; position: relative; overflow: hidden; border: none; padding: 0; }
+    .slide img { width: 100%; height: 100%; object-fit: cover; }
+    .slide span { position: absolute; inset: 0; display: flex; align-items: flex-end; padding: 8px; font-family: Arial; font-size: 10px; background: linear-gradient(to top, rgba(0,0,0,.8), transparent); }
+    .slide.active { transform: translateY(-8px) scale(1.05); outline: 2px solid #e8a06a; outline-offset: 2px; }
+
+    #lens { position: fixed; inset: 0; z-index: 100; pointer-events: none; display: flex; align-items: center; justify-content: center; opacity: 0; }
+    #lens::before { content: ''; width: 20px; height: 20px; border-radius: 50%; background: #000; transition: .7s; }
+    #lens.show { opacity: 1; }
+    #lens.show::before { width: 250vmax; height: 250vmax; }
+    #lens .lens-text { position: absolute; font-size: 14px; letter-spacing: 3px; color: #c67c4a; opacity: 0; }
+    #lens.show .lens-text { opacity: 1; }
+
+    @media (max-width: 600px) {
+      .hero h1 { font-size: 40px; }
+      .grid { grid-template-columns: 1fr; }
+      nav .links a:not(.contact) { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="logo">📷</div>
+    <div class="links">
+      <a href="index.html" class="page-link">HOME</a>
+      <a href="about.html" class="page-link">ABOUT ME</a>
+      <a href="emtech.html" class="page-link">EMTECH PORTFOLIO</a>
+      <a href="community.html" class="page-link">COMMUNITY</a>
+      <a href="contact.html" class="page-link contact">CONTACT ME</a>
+    </div>
+  </nav>
+
+  <div class="hero">
+    <div class="hero-bg" id="heroBg"></div>
+    <div class="hero-content">
+      <h1>MIL<br><i>PORTFOLIO</i></h1>
+      <p>Media & Information Literacy - learning to see beyond the screen. How media shapes us, and how we can use it responsibly and creatively.</p>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" onclick="filterTab(this,'all')">ALL</button>
+    <button class="tab" onclick="filterTab(this,'analysis')">MEDIA ANALYSIS</button>
+    <button class="tab" onclick="filterTab(this,'project')">PROJECT</button>
+    <button class="tab" onclick="filterTab(this,'reflection')">REFLECTION</button>
+  </div>
+
+  <div class="wrap">
+    <div class="grid">
+      <div class="card" data-cat="analysis">
+        <img src="capture1.jpg">
+        <div class="card-body">
+          <h3>Deconstructing a Film Scene</h3>
+          <p>How camera angles, lighting, and sound create emotion. A breakdown of my favorite scene.</p>
+          <span class="pill">ANALYSIS • FILM</span>
+        </div>
+      </div>
+      <div class="card" data-cat="project">
+        <img src="capture2.jpg">
+        <div class="card-body">
+          <h3>Fake News Awareness Poster</h3>
+          <p>A campaign to spot misinformation and verify before sharing.</p>
+          <span class="pill">PROJECT • ADVOCACY</span>
+        </div>
+      </div>
+      <div class="card" data-cat="reflection">
+        <img src="capture3.jpg">
+        <div class="card-body">
+          <h3>My Media Diary</h3>
+          <p>A week of tracking what I watch and how it affects me.</p>
+          <span class="pill">REFLECTION • DIARY</span>
+        </div>
+      </div>
+      <div class="card" data-cat="project">
+        <img src="capture4.jpg">
+        <div class="card-body">
+          <h3>Photo Essay - Streets of Home</h3>
+          <p>Photos that tell the story of my neighborhood.</p>
+          <span class="pill">PROJECT • PHOTO ESSAY</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="float-wrap">
+    <div class="float-label">THROUGH HER LENS — TAP TO CHANGE THE VIEW ↺</div>
+    <div class="float-row">
+      <button class="slide active" onclick="changeBg('capture2.jpg', this)"><img src="capture2.jpg"><span>STREETS</span></button>
+      <button class="slide" onclick="changeBg('sof-bg.jpg', this)"><img src="sof-bg.jpg"><span>MAIN • SOF</span></button>
+      <button class="slide" onclick="changeBg('capture1.jpg', this)"><img src="capture1.jpg"><span>FILM STILLS</span></button>
+      <button class="slide" onclick="changeBg('capture3.jpg', this)"><img src="capture3.jpg"><span>LIVED STORIES</span></button>
+      <button class="slide" onclick="changeBg('capture4.jpg', this)"><img src="capture4.jpg"><span>ARCHIVE</span></button>
+    </div>
+  </div>
+
+  <div id="lens"><div class="lens-text">LES YEUX DE SOF</div></div>
+
+  <script>
+    function changeBg(src, el) {
+      var bg = document.getElementById('heroBg');
+      bg.style.opacity = 0;
+      setTimeout(function() {
+        bg.style.backgroundImage = "linear-gradient(to bottom, rgba(0,0,0,.3), rgba(0,0,0,.92)), url('" + src + "')";
+        bg.style.opacity = 1;
+      }, 300);
+      document.querySelectorAll('.slide').forEach(function(s) { s.classList.remove('active'); });
+      el.classList.add('active');
+    }
+
+    function filterTab(btn, cat) {
+      document.querySelectorAll('.tab').forEach(function(t) { t.classList.remove('active'); });
+      btn.classList.add('active');
+      document.querySelectorAll('.card').forEach(function(c) {
+        if (cat === 'all' || c.getAttribute('data-cat') === cat) { c.style.display = 'block'; }
+        else { c.style.display = 'none'; }
+      });
+    }
+
+    document.querySelectorAll('.page-link').forEach(function(link) {
+      link.addEventListener('click', function(e) {
+        e.preventDefault();
+        var href = this.getAttribute('href');
+        var lens = document.getElementById('lens');
+        lens.classList.add('show');
+        setTimeout(function() { window.location.href = href; }, 700);
+      });
+    });
+  </script>
+
+</body>
+      </html>

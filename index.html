@@ -5,42 +5,58 @@
 *{margin:0;padding:0;box-sizing:border-box}
 body{font-family:Georgia,serif;color:#fff;background:#000;overflow-x:hidden}
 a{text-decoration:none;color:#fff}
+button{cursor:pointer}
 
-/* TOP NAV - same ng inspo */
-nav{position:fixed;top:0;left:0;right:0;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:16px 20px;background:linear-gradient(to bottom, rgba(0,0,0,.85), transparent);font-family:Arial,sans-serif}
+/* TOP NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:16px 20px;background:linear-gradient(to bottom, rgba(0,0,0,.85), transparent);font-family:Arial,sans-serif}
 nav .logo{font-size:20px}
 nav .links{display:flex;gap:14px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
 nav .links a{font-size:11px;letter-spacing:1px;color:#ddd}
 nav .links a:hover{color:#fff}
 nav .contact{background:#c67c4a;padding:8px 14px;border-radius:20px;color:#fff !important;font-weight:bold}
 
-/* HERO - YUNG PIC ANG BUONG BACKGROUND */
-.hero{
-min-height:100vh;
-display:flex;flex-direction:column;justify-content:flex-end;
-padding:90px 20px 110px;
-position:relative;
-/* PALITAN MO DITO YUNG BACKGROUND PIC NI SOF */
-background-image:linear-gradient(to right, rgba(0,0,0,.88) 0%, rgba(0,0,0,.45) 45%, rgba(0,0,0,.15) 100%), url('sof-bg.jpg');
-background-size:cover;background-position:center;
-}
-.hero h1{font-size:64px;line-height:0.9;font-weight:400;letter-spacing:-1px}
-.hero h1 i{color:#d78a4a;font-family:Georgia,serif}
-.hero p{font-family:Arial,sans-serif;color:#ddd;line-height:1.6;max-width:400px;margin:16px 0;font-size:14px}
-.btns{display:flex;gap:10px;flex-wrap:wrap}
-.btn1{background:#c67c4a;color:#fff;border:none;padding:11px 20px;border-radius:20px;font-weight:bold;cursor:pointer;font-family:Arial}
-.btn2{background:rgba(0,0,0,.5);border:1px solid #888;color:#fff;padding:11px 18px;border-radius:20px;cursor:pointer;font-family:Arial}
-.badge{font-family:Arial;font-size:11px;border:1px solid #777;padding:10px 12px;border-radius:20px;color:#ddd}
+/* HERO - MOVEABLE BG */
+.hero{position:relative;min-height:100vh;display:flex;flex-direction:column;justify-content:flex-end;padding:90px 20px 150px;overflow:hidden}
+.hero-bg{position:absolute;inset:0;z-index:0;background-image:linear-gradient(to right, rgba(0,0,0,.85) 0%, rgba(0,0,0,.4) 45%, rgba(0,0,0,.1) 100%), url('sof-bg.jpg');background-size:cover;background-position:center;transition:opacity .6s ease;animation:pan 22s ease-in-out infinite alternate}
+@keyframes pan{from{background-position:20% center}to{background-position:80% center}}
+.hero-content{position:relative;z-index:2}
+.hero h1{font-size:64px;line-height:.9;font-weight:400;letter-spacing:-1px;animation:fadeUp 1s ease both}
+.hero h1 i{color:#d78a4a}
+.hero p{font-family:Arial,sans-serif;color:#ddd;line-height:1.6;max-width:400px;margin:16px 0;font-size:14px;animation:fadeUp 1s .2s ease both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
 
-/* BOTTOM FILM STRIP - same ng inspo */
-.strip{position:fixed;bottom:0;left:0;right:0;z-index:10;display:flex;gap:8px;padding:10px;background:rgba(0,0,0,.75);backdrop-filter:blur(5px);overflow-x:auto}
-.strip a{flex:1;min-width:110px;text-align:center;font-family:Arial;font-size:11px;letter-spacing:1px;padding:12px 8px;border:1px solid #333;background:#111;border-radius:6px;white-space:nowrap}
-.strip a:hover{border-color:#c67c4a}
+/* NEW EXPLORE BUTTONS - NOT PLAIN ANYMORE */
+.btns{display:flex;gap:10px;flex-wrap:wrap;animation:fadeUp 1s .4s ease both}
+.btn1{background:linear-gradient(135deg,#e8a06a,#c67c4a);color:#fff;border:none;padding:13px 22px;border-radius:30px;font-weight:bold;font-family:Arial;box-shadow:0 8px 25px rgba(198,124,74,.5);transition:.3s}
+.btn1:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(198,124,74,.7)}
+.btn2{background:rgba(255,255,255,.12);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.4);color:#fff;padding:13px 20px;border-radius:30px;font-family:Arial;transition:.3s}
+.btn2:hover{background:rgba(255,255,255,.22);transform:translateY(-2px)}
+.btn3{background:transparent;border:1px dashed rgba(255,255,255,.5);color:#eee;padding:13px 18px;border-radius:30px;font-family:Arial}
+
+/* FLOATING SLIDES - NO BORDER, FLOATING PICS */
+.float-wrap{position:fixed;bottom:0;left:0;right:0;z-index:15;padding:12px 14px 14px;background:linear-gradient(to top, rgba(0,0,0,.9), transparent)}
+.float-label{font-family:Arial;font-size:10px;letter-spacing:2px;color:#bbb;margin:0 0 8px 4px}
+.float-row{display:flex;gap:12px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+.float-row::-webkit-scrollbar{display:none}
+.slide{flex:0 0 auto;width:118px;height:74px;border-radius:16px;position:relative;overflow:hidden;box-shadow:0 10px 25px rgba(0,0,0,.6);transition:.35s;border:none;cursor:pointer;padding:0}
+.slide img{width:100%;height:100%;object-fit:cover;display:block;transition:.5s}
+.slide span{position:absolute;inset:0;display:flex;align-items:flex-end;padding:8px;font-family:Arial;font-size:10px;letter-spacing:1px;background:linear-gradient(to top, rgba(0,0,0,.8), transparent);text-align:left}
+.slide.active{transform:translateY(-8px) scale(1.05);box-shadow:0 15px 30px rgba(232,160,106,.5);outline:2px solid #e8a06a;outline-offset:2px}
+.slide:hover{transform:translateY(-4px)}
+
+/* LENS TRANSITION - POV THROUGH HER LENS */
+#lens{position:fixed;inset:0;z-index:100;pointer-events:none;display:flex;align-items:center;justify-content:center;opacity:0}
+#lens::before{content:'';width:20px;height:20px;border-radius:50%;background:#000;box-shadow:0 0 0 0 #000;transition:.7s cubic-bezier(.7,0,.3,1)}
+#lens.show{opacity:1}
+#lens.show::before{width:250vmax;height:250vmax;box-shadow:0 0 0 20px rgba(198,124,74,.3)}
+#lens .lens-text{position:absolute;font-family:Georgia,serif;font-size:14px;letter-spacing:3px;color:#c67c4a;opacity:0;transition:.3s}
+#lens.show .lens-text{opacity:1}
 
 @media(max-width:600px){
-.hero{padding:80px 16px 110px;background-image:linear-gradient(to top, rgba(0,0,0,.85) 0%, rgba(0,0,0,.3) 60%, rgba(0,0,0,.2) 100%), url('sof-bg.jpg');}
+.hero{padding:80px 16px 170px}
 .hero h1{font-size:44px}
 nav .links a:not(.contact){display:none}
+.slide{width:104px;height:68px}
 }
 </style></head>
 <body>
@@ -48,31 +64,60 @@ nav .links a:not(.contact){display:none}
 <nav>
 <div class="logo">📷</div>
 <div class="links">
-<a href="about.html">ABOUT ME</a>
-<a href="mil.html">MIL PORTFOLIO</a>
-<a href="emtech.html">EMTECH PORTFOLIO</a>
-<a href="community.html">LIMPENGCO'S COMMUNITY</a>
-<a href="contact.html" class="contact">CONTACT ME</a>
+<a href="about.html" class="page-link">ABOUT ME</a>
+<a href="mil.html" class="page-link">MIL PORTFOLIO</a>
+<a href="emtech.html" class="page-link">EMTECH PORTFOLIO</a>
+<a href="community.html" class="page-link">LIMPENGCO'S COMMUNITY</a>
+<a href="contact.html" class="page-link contact">CONTACT ME</a>
 </div>
 </nav>
 
 <div class="hero">
+<div class="hero-bg" id="heroBg"></div>
+<div class="hero-content">
 <h1>LES YEUX<br>DE <i>SOF</i></h1>
 <p>Through the lens of time, turning little moments into stories worth a lifetime.<br><br>Hi, I'm <b>Princess Sofhia M. Badillo</b> - creative, cinematic, nostalgic. Welcome to my world, through my lens.</p>
 <div class="btns">
-<a href="about.html"><button class="btn1">EXPLORE STORIES →</button></a>
-<a href="gallery.html"><button class="btn2">VIEW WORKS</button></a>
-<span class="badge">STEM 12 - J. LIMPENGCO</span>
+<a href="about.html" class="page-link"><button class="btn1">EXPLORE STORIES →</button></a>
+<a href="gallery.html" class="page-link"><button class="btn2">✦ VIEW WORKS</button></a>
+<a href="community.html" class="page-link"><button class="btn3">COMMUNITY ♡</button></a>
+</div>
+</div>
+</div>
+
+<div class="float-wrap">
+<div class="float-label">THROUGH HER LENS — TAP TO CHANGE THE VIEW ↺</div>
+<div class="float-row" id="floatRow">
+<button class="slide active" onclick="changeBg('sof-bg.jpg', this)"><img src="sof-bg.jpg"><span>MAIN • SOF</span></button>
+<button class="slide" onclick="changeBg('capture1.jpg', this)"><img src="capture1.jpg"><span>FILM STILLS</span></button>
+<button class="slide" onclick="changeBg('capture2.jpg', this)"><img src="capture2.jpg"><span>STREETS</span></button>
+<button class="slide" onclick="changeBg('capture3.jpg', this)"><img src="capture3.jpg"><span>LIVED STORIES</span></button>
+<button class="slide" onclick="changeBg('capture4.jpg', this)"><img src="capture4.jpg"><span>ARCHIVE</span></button>
 </div>
 </div>
 
-<div class="strip">
-<a href="gallery.html">FILM STILLS</a>
-<a href="about.html">PORTFOLIO</a>
-<a href="community.html">COMMUNITY</a>
-<a href="mil.html">LIVED STORIES</a>
-<a href="gallery.html">STREETS</a>
-<a href="emtech.html">ARCHIVE</a>
-</div>
+<div id="lens"><div class="lens-text">LES YEUX DE SOF</div></div>
 
+<script>
+function changeBg(src, el){
+  var bg = document.getElementById('heroBg');
+  bg.style.opacity = 0;
+  setTimeout(function(){
+    bg.style.backgroundImage = "linear-gradient(to right, rgba(0,0,0,.85) 0%, rgba(0,0,0,.4) 45%, rgba(0,0,0,.1) 100%), url('" + src + "')";
+    bg.style.opacity = 1;
+  }, 300);
+  document.querySelectorAll('.slide').forEach(function(s){s.classList.remove('active')});
+  el.classList.add('active');
+}
+// POV LENS TRANSITION WHEN CHANGING PAGE
+document.querySelectorAll('.page-link').forEach(function(link){
+  link.addEventListener('click', function(e){
+    e.preventDefault();
+    var href = this.getAttribute('href');
+    var lens = document.getElementById('lens');
+    lens.classList.add('show');
+    setTimeout(function(){ window.location.href = href; }, 700);
+  });
+});
+</script>
 </body></html>

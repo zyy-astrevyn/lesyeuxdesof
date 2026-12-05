@@ -15,8 +15,8 @@
     nav .links a:hover { background: #c1121f; border-color: #c1121f; }
     nav .contact { background: #c1121f !important; border-color: #c1121f !important; font-weight: bold; }
     .hero { position: relative; min-height: 100vh; display: flex; flex-direction: column; justify-content: flex-end; padding: 90px 32px 120px 32px; overflow: hidden; cursor: crosshair; }
-    .hero-video { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity .5s, filter .6s; }
-    .hero-video.focusing { filter: blur(10px) brightness(1.2); }
+    .hero-media { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity .7s ease, filter .6s ease; }
+    .hero-media.focusing { filter: blur(10px) brightness(1.2); opacity: .6; }
     .hero-overlay { position: absolute; inset: 0; z-index: 0; background: linear-gradient(to right, rgba(0,0,0,.88) 0%, rgba(0,0,0,.45) 45%, rgba(0,0,0,.15) 100%); pointer-events: none; }
     .grain { position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: .12; background-image: url('https://grainy-gradients.vercel.app/noise.svg'); background-size: 180px 180px; animation: grainMove .9s steps(4) infinite; }
     @keyframes grainMove { 0% { transform: translate(0,0); } 25% { transform: translate(-10px,5px); } 50% { transform: translate(8px,-8px); } 75% { transform: translate(-5px,-5px); } 100% { transform: translate(0,0); } }
@@ -38,6 +38,7 @@
     .hero h1 i { color: #ff4d5a; }
     .hero p { font-family: Arial, sans-serif; color: #ddd; line-height: 1.7; max-width: 420px; margin: 18px 0 20px 0; font-size: 14px; }
     .btn1 { background: #c1121f; color: #fff; border: none; padding: 12px 24px; border-radius: 20px; font-weight: bold; cursor: pointer; font-family: Arial; font-size: 13px; }
+    .bg-caption { position: relative; z-index: 3; font-family: Arial; font-size: 11px; letter-spacing: 2px; color: #fff; background: rgba(0,0,0,.5); border: 1px solid rgba(255,255,255,.25); display: inline-block; padding: 8px 14px; border-radius: 20px; margin: 0 0 14px 28px; backdrop-filter: blur(6px); }
     .copyright { position: relative; z-index: 3; font-family: Arial; font-size: 10px; letter-spacing: 1px; color: rgba(255,255,255,.65); padding: 18px 28px 0 28px; margin-left: 18px; }
     .drawer { position: fixed; bottom: 0; left: 0; right: 0; z-index: 20; background: linear-gradient(to top, rgba(0,0,0,.95), rgba(0,0,0,.6)); padding: 8px 16px 16px 16px; transform: translateY(calc(100% - 32px)); transition: transform .45s cubic-bezier(.2,.8,.2,1); }
     .drawer.open { transform: translateY(0); }
@@ -47,7 +48,7 @@
     .strip { display: flex; gap: 12px; overflow-x: auto; overflow-y: visible; padding: 4px 2px 10px 2px; scrollbar-width: none; }
     .strip::-webkit-scrollbar { display: none; }
     .slide-item { flex: 0 0 auto; width: 132px; flex-shrink: 0; }
-    .slide-item button { width: 100%; height: 84px; border: 2px solid transparent; border-radius: 16px; overflow: hidden; cursor: pointer; padding: 0; box-shadow: 0 10px 25px rgba(0,0,0,.6); transition: .35s; background: #111; display: block; }
+    .slide-item button { width: 100%; height: 84px; border: 2px solid transparent; border-radius: 16px; overflow: hidden; cursor: pointer; padding: 0; box-shadow: 0 10px 25px rgba(0,0,0,.6); transition: .35s; background: #111; display: block; position: relative; }
     .slide-item button video, .slide-item button img { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; }
     .slide-item button.active { border-color: #ff4d5a; box-shadow: 0 0 0 2px #ff4d5a, 0 15px 30px rgba(193,18,31,.4); transform: translateY(-4px) scale(1.04); }
     .slide-caption { font-family: Arial; font-size: 10px; letter-spacing: 1px; color: rgba(255,255,255,.75); text-align: center; margin-top: 6px; line-height: 1.4; }
@@ -55,7 +56,7 @@
     #lens::before { content: ''; width: 20px; height: 20px; border-radius: 50%; background: #000; transition: .7s; }
     #lens.show { opacity: 1; } #lens.show::before { width: 250vmax; height: 250vmax; }
     #lens .lens-text { position: absolute; font-size: 14px; letter-spacing: 3px; color: #ff4d5a; opacity: 0; } #lens.show .lens-text { opacity: 1; }
-    @media (max-width: 600px) { .hero { padding: 80px 16px 110px 16px; } .hero h1 { font-size: 44px; } nav .links a:not(.contact) { display: none; } .viewfinder { inset: 12px 12px 110px 12px; } .hero-content { margin-left: 0; padding: 0 10px 14px 10px; } .copyright { margin-left: 0; padding: 14px 10px 0 10px; } .slide-item { width: 108px; } .slide-item button { height: 70px; } }
+    @media (max-width: 600px) { .hero { padding: 80px 16px 110px 16px; } .hero h1 { font-size: 44px; } nav .links a:not(.contact) { display: none; } .viewfinder { inset: 12px 12px 110px 12px; } .hero-content { margin-left: 0; padding: 0 10px 14px 10px; } .copyright { margin-left: 0; padding: 14px 10px 0 10px; } .slide-item { width: 108px; } .slide-item button { height: 70px; } .bg-caption { margin-left: 10px; } }
   </style>
 </head>
 <body>
@@ -69,8 +70,10 @@
       <a href="community.html" class="page-link contact">COMMUNITY & CONTACT</a>
     </div>
   </nav>
+
   <div class="hero" id="hero">
-    <video class="hero-video" id="heroVideo" autoplay muted loop playsinline preload="auto" poster="sof-bg.jpg"><source src="sof-bg.mp4" type="video/mp4"></video>
+    <img class="hero-media" id="heroImg" src="Foundation Day1.jpg">
+    <video class="hero-media" id="heroVideo" autoplay muted loop playsinline preload="auto" style="opacity:0; display:none;"><source src="sof-bg.mp4" type="video/mp4"></video>
     <div class="hero-overlay"></div>
     <div class="grain"></div>
     <div class="leak"></div>
@@ -79,37 +82,142 @@
     <div class="hero-content">
       <h1>LES YEUX<br>DE <i>SOF</i></h1>
       <p>Through the lens of time, turning little moments into stories worth a lifetime.<br><br>Hi, I'm <b>Princess Sofhia M. Badillo</b> - creative, cinematic, nostalgic. Welcome to my world, through my lens.</p>
+      <div class="bg-caption" id="bgCaption">📍 FOUNDATION DAY</div><br>
       <div><button class="btn1" onclick="playFilm()">▶ EXPLORE ME</button></div>
     </div>
     <div class="copyright">© 2026 LES YEUX DE SOF • PRINCESS SOFHIA M. BADILLO • ALL RIGHTS RESERVED</div>
   </div>
+
+  <!-- GALLERY NA RIN YUNG BG SELECTOR -->
   <div class="drawer" id="drawer">
     <button class="drawer-handle" onclick="toggleDrawer()"><div class="bar"></div><span id="drawerLabel">SWIPE UP TO SEE GALLERY ↑</span></button>
-    <div class="strip">
-      <div class="slide-item"><button class="active" onclick="changeVideo('sof-bg.mp4', this)"><video src="sof-bg.mp4" muted loop playsinline preload="metadata"></video></button><div class="slide-caption">SOF • MAIN</div></div>
-      <div class="slide-item"><button onclick="changeVideo('clip1.mp4', this)"><video src="clip1.mp4" muted loop playsinline preload="metadata"></video></button><div class="slide-caption">GOLDEN HOUR</div></div>
-      <div class="slide-item"><button onclick="changeVideo('clip2.mp4', this)"><video src="clip2.mp4" muted loop playsinline preload="metadata"></video></button><div class="slide-caption">STREETS</div></div>
-      <div class="slide-item"><button onclick="changeVideo('clip3.mp4', this)"><video src="clip3.mp4" muted loop playsinline preload="metadata"></video></button><div class="slide-caption">LIVED STORIES</div></div>
-      <div class="slide-item"><button onclick="changeVideo('clip4.mp4', this)"><video src="clip4.mp4" muted loop playsinline preload="metadata"></video></button><div class="slide-caption">ARCHIVE</div></div>
+    <div class="strip" id="strip">
+      <!-- FILE NAME = CAPTION, PERO WALANG NUMBER SA DULO -->
+      <div class="slide-item"><button class="active" onclick="changeBg('Foundation Day1.jpg', this)"><img src="Foundation Day1.jpg"></button><div class="slide-caption">FOUNDATION DAY</div></div>
+      <div class="slide-item"><button onclick="changeBg('Foundation Day2.jpg', this)"><img src="Foundation Day2.jpg"></button><div class="slide-caption">FOUNDATION DAY</div></div>
+      <div class="slide-item"><button onclick="changeBg('Foundation Day3.jpg', this)"><img src="Foundation Day3.jpg"></button><div class="slide-caption">FOUNDATION DAY</div></div>
+
+      <div class="slide-item"><button onclick="changeBg('CPAR (Mixed Media) 1.jpg', this)"><img src="CPAR (Mixed Media) 1.jpg"></button><div class="slide-caption">CPAR (MIXED MEDIA)</div></div>
+      <div class="slide-item"><button onclick="changeBg('CPAR (Mixed Media) 2.jpg', this)"><img src="CPAR (Mixed Media) 2.jpg"></button><div class="slide-caption">CPAR (MIXED MEDIA)</div></div>
+      <div class="slide-item"><button onclick="changeBg('CPAR (Mixed Media) 3.jpg', this)"><img src="CPAR (Mixed Media) 3.jpg"></button><div class="slide-caption">CPAR (MIXED MEDIA)</div></div>
+      <div class="slide-item"><button onclick="changeBg('CPAR (Mixed Media) 4.jpg', this)"><img src="CPAR (Mixed Media) 4.jpg"></button><div class="slide-caption">CPAR (MIXED MEDIA)</div></div>
+
+      <div class="slide-item"><button onclick="changeBg('Title Defense.jpg', this)"><img src="Title Defense.jpg"></button><div class="slide-caption">TITLE DEFENSE</div></div>
+      <div class="slide-item"><button onclick="changeBg('Ballroom.jpg', this)"><img src="Ballroom.jpg"></button><div class="slide-caption">BALLROOM</div></div>
+      <div class="slide-item"><button onclick="changeBg('Chapter 1-3 Research Proposal Defense.jpg', this)"><img src="Chapter 1-3 Research Proposal Defense.jpg"></button><div class="slide-caption">CHAPTER 1-3 RESEARCH PROPOSAL DEFENSE</div></div>
+      <div class="slide-item"><button onclick="changeBg('CPAR (Photo Vlog).mp4', this)"><video src="CPAR (Photo Vlog).mp4" muted loop playsinline preload="metadata"></video></button><div class="slide-caption">CPAR (PHOTO VLOG)</div></div>
+      <div class="slide-item"><button onclick="changeBg('Hiphop Practice.mp4', this)"><video src="Hiphop Practice.mp4" muted loop playsinline preload="metadata"></video></button><div class="slide-caption">HIPHOP PRACTICE</div></div>
     </div>
   </div>
+
   <div id="lens"><div class="lens-text">LES YEUX DE SOF</div></div>
+
   <script>
-    var vidList = ['sof-bg.mp4','clip1.mp4','clip2.mp4','clip3.mp4','clip4.mp4'];
-    var current = 0; var isPlaying = false; var heroVideo = document.getElementById('heroVideo');
+    var heroImg = document.getElementById('heroImg');
+    var heroVideo = document.getElementById('heroVideo');
+    var bgCaption = document.getElementById('bgCaption');
+    var vidList = ['Foundation Day1.jpg','Foundation Day2.jpg','Foundation Day3.jpg','CPAR (Mixed Media) 1.jpg','CPAR (Mixed Media) 2.jpg','CPAR (Mixed Media) 3.jpg','CPAR (Mixed Media) 4.jpg','Title Defense.jpg','Ballroom.jpg','Chapter 1-3 Research Proposal Defense.jpg','CPAR (Photo Vlog).mp4','Hiphop Practice.mp4'];
+    var current = 0;
+    var isPlaying = false;
+
+    // CAPTION = FILE NAME, PERO TANGGAL YUNG NUMBER SA DULO
+    function makeCaption(file) {
+      var name = file.replace(/\.(jpg|jpeg|png|mp4|mov|webm)$/i, '');
+      // Tanggalin yung number sa dulo, hal. "Foundation Day1" -> "Foundation Day", "CPAR (Mixed Media) 1" -> "CPAR (Mixed Media)"
+      name = name.replace(/\s*\d+\s*$/, '');
+      return '📍 ' + name.toUpperCase();
+    }
+
     function saveBg(src) { localStorage.setItem('sof_bg', src); }
-    function doFocus(x,y) { var box = document.getElementById('focusBox'); var hero = document.getElementById('hero'); var rect = hero.getBoundingClientRect(); box.style.left = ((x-rect.left)/rect.width*100)+'%'; box.style.top = ((y-rect.top)/rect.height*100)+'%'; box.classList.remove('hidden'); box.classList.remove('pulsing'); void box.offsetWidth; box.classList.add('pulsing'); heroVideo.classList.add('focusing'); setTimeout(function(){ heroVideo.classList.remove('focusing'); },500); clearTimeout(box._t); box._t = setTimeout(function(){ box.classList.add('hidden'); },1800); }
-    window.addEventListener('load', function() { var box = document.getElementById('focusBox'); box.classList.add('pulsing'); setTimeout(function(){ box.classList.add('hidden'); },2200); });
-    document.getElementById('hero').addEventListener('click', function(e) { if (e.target.closest('.btn1')) return; doFocus(e.clientX, e.clientY); });
-    function changeVideo(src, el) { heroVideo.classList.add('focusing'); heroVideo.style.opacity = 0.3; saveBg(src); setTimeout(function() { heroVideo.src = src; heroVideo.play(); heroVideo.style.opacity = 1; setTimeout(function(){ heroVideo.classList.remove('focusing'); },400); },350); document.querySelectorAll('.strip button').forEach(function(b){ b.classList.remove('active'); }); if (el) el.classList.add('active'); }
-    var drawer = document.getElementById('drawer'); var label = document.getElementById('drawerLabel');
-    function toggleDrawer() { drawer.classList.toggle('open'); label.textContent = drawer.classList.contains('open') ? 'TAP TO HIDE ↓' : 'SWIPE UP TO SEE GALLERY ↑'; if (drawer.classList.contains('open')) { document.querySelectorAll('.strip video').forEach(function(v){ v.play(); }); } }
+
+    function doFocus(x,y) {
+      var box = document.getElementById('focusBox');
+      var hero = document.getElementById('hero');
+      var rect = hero.getBoundingClientRect();
+      box.style.left = ((x-rect.left)/rect.width*100)+'%';
+      box.style.top = ((y-rect.top)/rect.height*100)+'%';
+      box.classList.remove('hidden'); box.classList.remove('pulsing'); void box.offsetWidth; box.classList.add('pulsing');
+      heroImg.classList.add('focusing'); heroVideo.classList.add('focusing');
+      setTimeout(function(){ heroImg.classList.remove('focusing'); heroVideo.classList.remove('focusing'); },500);
+      clearTimeout(box._t); box._t = setTimeout(function(){ box.classList.add('hidden'); },1800);
+    }
+
+    window.addEventListener('load', function() {
+      var box = document.getElementById('focusBox');
+      box.classList.add('pulsing');
+      setTimeout(function(){ box.classList.add('hidden'); },2200);
+      bgCaption.textContent = makeCaption(vidList[0]);
+    });
+
+    document.getElementById('hero').addEventListener('click', function(e) {
+      if (e.target.closest('.btn1')) return;
+      doFocus(e.clientX, e.clientY);
+    });
+
+    function changeBg(src, el) {
+      var isVideo = src.endsWith('.mp4') || src.endsWith('.mov') || src.endsWith('.webm');
+      heroImg.classList.add('focusing'); heroVideo.classList.add('focusing');
+      saveBg(src);
+      bgCaption.textContent = makeCaption(src);
+      setTimeout(function() {
+        if (isVideo) {
+          heroImg.style.opacity = 0; heroImg.style.display = 'none';
+          heroVideo.style.display = 'block'; heroVideo.style.opacity = 1;
+          heroVideo.src = src; heroVideo.play();
+        } else {
+          heroVideo.style.opacity = 0; heroVideo.style.display = 'none'; heroVideo.pause();
+          heroImg.style.display = 'block'; heroImg.style.opacity = 1;
+          heroImg.src = src;
+        }
+        setTimeout(function(){ heroImg.classList.remove('focusing'); heroVideo.classList.remove('focusing'); },300);
+      }, 350);
+      document.querySelectorAll('.strip button').forEach(function(b){ b.classList.remove('active'); });
+      if (el) el.classList.add('active');
+      var idx = vidList.indexOf(src);
+      if (idx !== -1) current = idx;
+    }
+
+    var drawer = document.getElementById('drawer');
+    var label = document.getElementById('drawerLabel');
+    function toggleDrawer() {
+      drawer.classList.toggle('open');
+      label.textContent = drawer.classList.contains('open') ? 'TAP TO HIDE ↓' : 'SWIPE UP TO SEE GALLERY ↑';
+      if (drawer.classList.contains('open')) { document.querySelectorAll('.strip video').forEach(function(v){ v.play(); }); }
+    }
     drawer.addEventListener('mouseenter', function(){ drawer.classList.add('open'); label.textContent='TAP TO HIDE ↓'; document.querySelectorAll('.strip video').forEach(function(v){ v.play(); }); });
     drawer.addEventListener('mouseleave', function(){ drawer.classList.remove('open'); label.textContent='SWIPE UP TO SEE GALLERY ↑'; });
-    var startY=0; drawer.addEventListener('touchstart', function(e){ startY=e.touches[0].clientY; }, {passive:true});
-    drawer.addEventListener('touchend', function(e){ var endY=e.changedTouches[0].clientY; if (startY-endY>40){ drawer.classList.add('open'); document.querySelectorAll('.strip video').forEach(function(v){ v.play(); }); } if (endY-startY>40){ drawer.classList.remove('open'); } }, {passive:true});
-    function playFilm() { if (isPlaying) return; isPlaying=true; drawer.classList.add('open'); var btn=document.querySelector('.btn1'); btn.textContent='● PLAYING FILM...'; var steps=0; var slides=document.querySelectorAll('.strip button'); var timer=setInterval(function(){ current=(current+1)%vidList.length; changeVideo(vidList[current], slides[current]); doFocus(window.innerWidth/2, window.innerHeight*0.3); steps++; if (steps>=5){ clearInterval(timer); isPlaying=false; btn.textContent='▶ EXPLORE ME'; } },3000); }
-    document.querySelectorAll('.page-link').forEach(function(link){ link.addEventListener('click', function(e){ e.preventDefault(); var href=this.getAttribute('href'); var lens=document.getElementById('lens'); lens.classList.add('show'); setTimeout(function(){ window.location.href=href; },700); }); });
+    var startY=0;
+    drawer.addEventListener('touchstart', function(e){ startY=e.touches[0].clientY; }, {passive:true});
+    drawer.addEventListener('touchend', function(e){
+      var endY=e.changedTouches[0].clientY;
+      if (startY-endY>40){ drawer.classList.add('open'); document.querySelectorAll('.strip video').forEach(function(v){ v.play(); }); }
+      if (endY-startY>40){ drawer.classList.remove('open'); }
+    }, {passive:true});
+
+    function playFilm() {
+      if (isPlaying) return; isPlaying=true;
+      drawer.classList.add('open');
+      var btn=document.querySelector('.btn1'); btn.textContent='● PLAYING FILM...';
+      var steps=0;
+      var slides=document.querySelectorAll('.strip button');
+      var timer=setInterval(function(){
+        current=(current+1)%vidList.length;
+        changeBg(vidList[current], slides[current]);
+        doFocus(window.innerWidth/2, window.innerHeight*0.3);
+        steps++;
+        if (steps>=vidList.length){ clearInterval(timer); isPlaying=false; btn.textContent='▶ EXPLORE ME'; }
+      },3000);
+    }
+
+    document.querySelectorAll('.page-link').forEach(function(link){
+      link.addEventListener('click', function(e){
+        e.preventDefault();
+        var href=this.getAttribute('href');
+        var lens=document.getElementById('lens');
+        lens.classList.add('show');
+        setTimeout(function(){ window.location.href=href; },700);
+      });
+    });
   </script>
 </body>
 </html>

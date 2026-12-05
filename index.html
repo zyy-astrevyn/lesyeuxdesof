@@ -9,7 +9,6 @@
     body { font-family: Georgia, serif; color: #fff; background: #000; overflow-x: hidden; }
     a { text-decoration: none; color: #fff; }
 
-    /* NAV */
     nav {
       position: fixed; top: 0; left: 0; right: 0; z-index: 30;
       display: flex; justify-content: space-between; align-items: center;
@@ -22,11 +21,11 @@
     nav .links a { font-size: 11px; letter-spacing: 1px; color: #ddd; }
     nav .contact { background: #c67c4a; padding: 8px 14px; border-radius: 20px; color: #fff !important; font-weight: bold; }
 
-    /* HERO */
     .hero {
       position: relative; min-height: 100vh;
       display: flex; flex-direction: column; justify-content: flex-end;
       padding: 90px 20px 155px; overflow: hidden;
+      cursor: crosshair;
     }
     .hero-bg {
       position: absolute; inset: 0; z-index: 0;
@@ -38,7 +37,6 @@
     @keyframes pan { from { background-position: 20% center; } to { background-position: 80% center; } }
     .hero-bg.focusing { filter: blur(10px) brightness(1.2); }
 
-    /* FILM GRAIN + LIGHT LEAK */
     .grain {
       position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: .12;
       background-image: url('https://grainy-gradients.vercel.app/noise.svg');
@@ -57,69 +55,64 @@
       background: radial-gradient(circle at 85% 15%, rgba(255,140,60,.35), transparent 45%);
       animation: leakMove 8s ease-in-out infinite alternate;
     }
-    @keyframes leakMove {
-      from { opacity: .2; transform: translateX(0); }
-      to { opacity: .6; transform: translateX(-30px); }
-    }
+    @keyframes leakMove { from { opacity: .2; transform: translateX(0); } to { opacity: .6; transform: translateX(-30px); } }
 
-    /* VIEWFINDER */
-    .viewfinder { position: absolute; inset: 70px 18px 145px; z-index: 2; pointer-events: none; }
-    .corner { position: absolute; width: 28px; height: 28px; border-color: rgba(255,255,255,.7); border-style: solid; }
+    /* VIEWFINDER - NASA TAAS LANG, HINDI NA TINATAMAAN YUNG TEXT */
+    .viewfinder { position: absolute; top: 70px; left: 18px; right: 18px; height: 38vh; z-index: 2; pointer-events: none; }
+    .corner { position: absolute; width: 28px; height: 28px; border-color: rgba(255,255,255,.65); border-style: solid; }
     .c1 { top: 0; left: 0; border-width: 2px 0 0 2px; }
     .c2 { top: 0; right: 0; border-width: 2px 2px 0 0; }
     .c3 { bottom: 0; left: 0; border-width: 0 0 2px 2px; }
     .c4 { bottom: 0; right: 0; border-width: 0 2px 2px 0; }
-    .rec {
-      position: absolute; top: 8px; left: 10px;
-      font-family: Arial; font-size: 11px; letter-spacing: 2px; color: #ff5a5a;
-      animation: blink 1.2s infinite;
-    }
+    .rec { position: absolute; top: 8px; left: 10px; font-family: Arial; font-size: 11px; letter-spacing: 2px; color: #ff5a5a; animation: blink 1.2s infinite; }
     @keyframes blink { 0%,100% { opacity: 1; } 50% { opacity: .2; } }
-    .iso {
-      position: absolute; top: 8px; right: 10px;
-      font-family: Arial; font-size: 10px; letter-spacing: 1px; color: rgba(255,255,255,.8);
-    }
+    .iso { position: absolute; top: 8px; right: 10px; font-family: Arial; font-size: 10px; letter-spacing: 1px; color: rgba(255,255,255,.8); }
+
+    /* FOCUS BOX - TOUCH SENSITIVE */
     .focus-box {
-      position: absolute; top: 50%; left: 50%; width: 80px; height: 80px;
-      transform: translate(-50%,-50%);
-      border: 1px solid rgba(255,255,255,.6);
+      position: absolute; width: 76px; height: 76px;
+      border: 1.5px solid rgba(255,255,255,.9);
       display: flex; align-items: center; justify-content: center;
-      animation: focusPulse 2.5s ease-in-out infinite;
+      transform: translate(-50%,-50%);
+      transition: top .35s, left .35s, opacity .5s;
+      z-index: 2; pointer-events: none;
     }
     .focus-box::after { content: ''; width: 6px; height: 6px; background: #e8a06a; border-radius: 50%; }
-    @keyframes focusPulse {
-      0%,100% { transform: translate(-50%,-50%) scale(1); opacity: .8; }
-      50% { transform: translate(-50%,-50%) scale(1.15); opacity: .4; }
-    }
+    .focus-box.pulsing { animation: focusPulse .6s ease 3; }
+    @keyframes focusPulse { 0% { transform: translate(-50%,-50%) scale(1.3); opacity: .4; } 100% { transform: translate(-50%,-50%) scale(1); opacity: 1; } }
+    .focus-box.hidden { opacity: 0; }
 
-    .hero-content { position: relative; z-index: 3; }
+    .hero-content { position: relative; z-index: 3; margin-top: 20px; }
     .hero h1 { font-size: 64px; line-height: .9; font-weight: 400; letter-spacing: -1px; }
     .hero h1 i { color: #d78a4a; }
     .hero p { font-family: Arial, sans-serif; color: #ddd; line-height: 1.6; max-width: 400px; margin: 16px 0; font-size: 14px; }
 
-    /* ISANG BUTTON LANG */
     .btns { display: flex; gap: 10px; }
     .btn1 { background: #c67c4a; color: #fff; border: none; padding: 12px 24px; border-radius: 20px; font-weight: bold; cursor: pointer; font-family: Arial; font-size: 13px; }
 
-    /* SLIDES - PLAIN PIC LANG, WALANG TEXT */
+    /* SLIDES - FIXED NA YUNG PUTOL NA BORDER */
     .strip {
       position: fixed; bottom: 0; left: 0; right: 0; z-index: 20;
-      display: flex; gap: 10px; padding: 12px 14px;
-      background: linear-gradient(to top, rgba(0,0,0,.9), transparent);
-      overflow-x: auto;
+      display: flex; gap: 12px;
+      padding: 14px 14px 18px 14px;
+      background: linear-gradient(to top, rgba(0,0,0,.92), transparent);
+      overflow-x: auto; overflow-y: visible;
     }
     .strip button {
-      flex: 1; min-width: 118px; height: 74px;
-      border: none; border-radius: 16px; overflow: hidden;
-      cursor: pointer; padding: 0;
+      flex: 0 0 auto; width: 118px; height: 74px;
+      border: 2px solid transparent; border-radius: 16px; overflow: hidden;
+      cursor: pointer; padding: 0; flex-shrink: 0;
       box-shadow: 0 10px 25px rgba(0,0,0,.6);
       transition: .35s; background: #111;
     }
     .strip button img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .strip button.active { transform: translateY(-8px) scale(1.05); outline: 2px solid #e8a06a; outline-offset: 2px; }
+    .strip button.active {
+      transform: translateY(-6px) scale(1.04);
+      border-color: #e8a06a;
+      box-shadow: 0 0 0 2px #e8a06a, 0 15px 30px rgba(232,160,106,.4);
+    }
     .strip button:hover { transform: translateY(-4px); }
 
-    /* LENS TRANSITION */
     #lens { position: fixed; inset: 0; z-index: 100; pointer-events: none; display: flex; align-items: center; justify-content: center; opacity: 0; }
     #lens::before { content: ''; width: 20px; height: 20px; border-radius: 50%; background: #000; transition: .7s; }
     #lens.show { opacity: 1; }
@@ -131,8 +124,8 @@
       .hero { padding: 80px 16px 160px; }
       .hero h1 { font-size: 44px; }
       nav .links a:not(.contact) { display: none; }
-      .viewfinder { inset: 70px 14px 155px; }
-      .strip button { min-width: 104px; height: 68px; }
+      .viewfinder { top: 68px; left: 14px; right: 14px; height: 34vh; }
+      .strip button { width: 104px; height: 68px; }
     }
   </style>
 </head>
@@ -149,7 +142,7 @@
     </div>
   </nav>
 
-  <div class="hero">
+  <div class="hero" id="hero">
     <div class="hero-bg" id="heroBg"></div>
     <div class="grain"></div>
     <div class="leak"></div>
@@ -161,14 +154,15 @@
       <div class="corner c4"></div>
       <div class="rec">● REC</div>
       <div class="iso">ISO 400 • f/1.8</div>
-      <div class="focus-box"></div>
     </div>
+
+    <div class="focus-box" id="focusBox" style="top: 32%; left: 50%;"></div>
 
     <div class="hero-content">
       <h1>LES YEUX<br>DE <i>SOF</i></h1>
       <p>Through the lens of time, turning little moments into stories worth a lifetime.<br><br>Hi, I'm <b>Princess Sofhia M. Badillo</b> - creative, cinematic, nostalgic. Welcome to my world, through my lens.</p>
       <div class="btns">
-        <a href="about.html" class="page-link"><button class="btn1">EXPLORE ME →</button></a>
+        <button class="btn1" onclick="playFilm()">▶ EXPLORE ME</button>
       </div>
     </div>
   </div>
@@ -185,6 +179,42 @@
   <div id="lens"><div class="lens-text">LES YEUX DE SOF</div></div>
 
   <script>
+    var bgList = ['sof-bg.jpg','capture1.jpg','capture2.jpg','capture3.jpg','capture4.jpg'];
+    var current = 0;
+    var isPlaying = false;
+
+    function doFocus(x, y) {
+      var box = document.getElementById('focusBox');
+      var hero = document.getElementById('hero');
+      var rect = hero.getBoundingClientRect();
+      var px = ((x - rect.left) / rect.width) * 100;
+      var py = ((y - rect.top) / rect.height) * 100;
+      box.style.left = px + '%';
+      box.style.top = py + '%';
+      box.classList.remove('hidden');
+      box.classList.remove('pulsing');
+      void box.offsetWidth;
+      box.classList.add('pulsing');
+      var bg = document.getElementById('heroBg');
+      bg.classList.add('focusing');
+      setTimeout(function() { bg.classList.remove('focusing'); }, 500);
+      clearTimeout(box._t);
+      box._t = setTimeout(function() { box.classList.add('hidden'); }, 1800);
+    }
+
+    // Initial 3 pulses on load, then hide
+    window.addEventListener('load', function() {
+      var box = document.getElementById('focusBox');
+      box.classList.add('pulsing');
+      setTimeout(function() { box.classList.add('hidden'); }, 2200);
+    });
+
+    // Touch sensitive - tap anywhere on hero to refocus
+    document.getElementById('hero').addEventListener('click', function(e) {
+      if (e.target.closest('.btn1')) return;
+      doFocus(e.clientX, e.clientY);
+    });
+
     function changeBg(src, el) {
       var bg = document.getElementById('heroBg');
       bg.classList.add('focusing');
@@ -192,12 +222,31 @@
       setTimeout(function() {
         bg.style.backgroundImage = "linear-gradient(to right, rgba(0,0,0,.88) 0%, rgba(0,0,0,.45) 45%, rgba(0,0,0,.15) 100%), url('" + src + "')";
         bg.style.opacity = 1;
-        setTimeout(function() {
-          bg.classList.remove('focusing');
-        }, 400);
+        setTimeout(function() { bg.classList.remove('focusing'); }, 400);
       }, 350);
       document.querySelectorAll('.strip button').forEach(function(b) { b.classList.remove('active'); });
-      el.classList.add('active');
+      if (el) el.classList.add('active');
+    }
+
+    // EXPLORE ME - hindi na duplicate ng nav, nagpe-play ng film
+    function playFilm() {
+      if (isPlaying) return;
+      isPlaying = true;
+      var btn = document.querySelector('.btn1');
+      btn.textContent = '● PLAYING FILM...';
+      var steps = 0;
+      var slides = document.querySelectorAll('.strip button');
+      var timer = setInterval(function() {
+        current = (current + 1) % bgList.length;
+        changeBg(bgList[current], slides[current]);
+        doFocus(window.innerWidth / 2, window.innerHeight * 0.3);
+        steps++;
+        if (steps >= 5) {
+          clearInterval(timer);
+          isPlaying = false;
+          btn.textContent = '▶ EXPLORE ME';
+        }
+      }, 1200);
     }
 
     document.querySelectorAll('.page-link').forEach(function(link) {

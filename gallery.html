@@ -7,7 +7,7 @@
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
     body { background: #0a0a0a; color: #f5f5f5; font-family: Georgia, serif; overflow-x: hidden; }
-    .bg-video { position: fixed; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; }
+    .bg-img { position: fixed; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; }
     .bg-overlay { position: fixed; inset: 0; z-index: -1; background: rgba(0,0,0,.82); }
     .back { display: inline-block; margin: 18px 0 0 25px; font-family: Arial; font-size: 12px; letter-spacing: 1px; color: #fff; text-decoration: none; border: 1px solid rgba(255,255,255,.3); background: rgba(255,255,255,.08); padding: 8px 14px; border-radius: 20px; }
     .back:hover { background: #c1121f; border-color: #c1121f; }
@@ -17,8 +17,8 @@
     nav { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-top: 14px; }
     nav a { color: #fff; text-decoration: none; border: 1px solid rgba(255,255,255,.25); background: rgba(255,255,255,.08); padding: 9px 15px; border-radius: 20px; font-size: 13px; font-family: Arial; transition: .3s; }
     nav a:hover, nav a.active { background: #c1121f; border-color: #c1121f; box-shadow: 0 6px 18px rgba(193,18,31,.5); }
-    .controls { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; padding: 18px 20px 0; position: relative; z-index: 10; }
-    .controls button { font-family: Arial; font-size: 12px; letter-spacing: 1px; padding: 10px 16px; border-radius: 20px; border: 1px solid rgba(255,255,255,.25); background: rgba(255,255,255,.08); color: #fff; cursor: pointer; }
+    .controls { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; padding: 18px 14px 0; position: relative; z-index: 10; }
+    .controls button { font-family: Arial; font-size: 12px; letter-spacing: 1px; padding: 10px 14px; border-radius: 20px; border: 1px solid rgba(255,255,255,.25); background: rgba(255,255,255,.08); color: #fff; cursor: pointer; }
     .controls button.active { background: #c1121f; border-color: #c1121f; font-weight: bold; }
     .hint { text-align: center; font-family: Arial; font-size: 11px; letter-spacing: 1px; color: #888; padding: 10px 20px 0; position: relative; z-index: 10; }
     .wall { position: relative; width: 100%; height: 1450px; margin: 10px auto 20px; max-width: 1100px; overflow: hidden; touch-action: none; }
@@ -27,25 +27,37 @@
     .photo img, .photo video { width: 100%; height: 170px; object-fit: cover; display: block; background: #000; pointer-events: none; }
     .photo .cap { font-family: Arial; font-size: 12px; text-align: center; padding: 9px 2px 4px; line-height: 1.4; }
     .photo .cap small { display: block; font-size: 10px; color: #888; margin-top: 2px; }
-    .photo .play-badge { position: absolute; top: 55px; left: 50%; transform: translateX(-50%); width: 44px; height: 44px; background: rgba(0,0,0,.6); color: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 18px; pointer-events: none; border: 1px solid rgba(255,255,255,.6); }
+    .photo .play-badge { position: absolute; top: 55px; left: 50%; transform: translateX(-50%); width: 52px; height: 52px; background: rgba(193,18,31,.9); color: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 20px; pointer-events: none; border: 2px solid #fff; box-shadow: 0 4px 15px rgba(0,0,0,.5); z-index: 2; }
     .photo .tape { position: absolute; top: -10px; left: 50%; transform: translateX(-50%) rotate(-3deg); width: 78px; height: 22px; background: rgba(255,235,180,.9); opacity: .9; box-shadow: 0 2px 5px rgba(0,0,0,.3); }
-    /* LIGHTBOX - FULLSCREEN */
     .lightbox { position: fixed; inset: 0; z-index: 100; background: rgba(0,0,0,.92); display: none; align-items: center; justify-content: center; flex-direction: column; padding: 20px; }
     .lightbox.open { display: flex; }
     .lightbox img, .lightbox video { max-width: 92vw; max-height: 78vh; object-fit: contain; border-radius: 10px; }
     .lightbox .cap { font-family: Arial; font-size: 13px; color: #ddd; margin-top: 14px; text-align: center; }
     .lightbox .close { position: absolute; top: 16px; right: 18px; width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(255,255,255,.4); background: rgba(255,255,255,.1); color: #fff; font-size: 20px; cursor: pointer; }
     footer { text-align: center; padding: 20px; font-size: 12px; color: #888; font-family: Arial; }
-    @media (max-width: 700px) { .wall { height: 2600px; } .photo { width: 168px; } .photo img, .photo video { height: 125px; } header { padding: 12px 12px 18px; } nav a { padding: 8px 11px; font-size: 12px; } .back { margin-left: 16px; } }
+    @media (max-width: 700px) {
+      .wall { height: auto !important; min-height: 0 !important; display: grid !important; grid-template-columns: 1fr 1fr; gap: 14px; padding: 14px; overflow: visible !important; touch-action: auto !important; max-width: 100%; }
+      .photo { position: relative !important; left: auto !important; top: auto !important; transform: none !important; width: 100% !important; margin: 0 !important; cursor: pointer !important; touch-action: auto !important; }
+      .photo img, .photo video { height: 130px !important; object-fit: cover; aspect-ratio: 4/3; }
+      .photo .tape { display: none; }
+      .photo .play-badge { width: 44px; height: 44px; font-size: 18px; top: 42px; }
+      .photo .cap { font-size: 11px; }
+      header { padding: 12px 12px 18px; }
+      nav a { padding: 8px 11px; font-size: 12px; }
+      .back { margin-left: 16px; }
+      .controls button { padding: 9px 12px; font-size: 11px; }
+      .hint { font-size: 10px; }
+    }
+    @media (max-width: 360px) { .wall { grid-template-columns: 1fr; } .photo img, .photo video { height: 200px !important; } }
   </style>
 </head>
 <body>
-  <video class="bg-video" autoplay muted loop playsinline poster="sof-bg.jpg"><source src="sof-bg.mp4" type="video/mp4"></video>
+  <img class="bg-img" src="sof-bg.jpg">
   <div class="bg-overlay"></div>
   <a class="back" href="index.html">← BACK TO HOME</a>
   <header>
     <div class="scene">SCENE 04 — GALLERY</div>
-    <p>Draggable Photo Wall — drag me anywhere. Pics + short clips ni Sof.</p>
+    <p id="gallerySub">Draggable Photo Wall</p>
     <nav>
       <a href="about.html">About</a>
       <a href="mil.html">MIL</a>
@@ -55,42 +67,37 @@
     </nav>
   </header>
   <div class="controls">
-    <button class="active" onclick="filterWall('all', this)">ALL</button>
-    <button onclick="filterWall('photo', this)">PHOTOS</button>
-    <button onclick="filterWall('clip', this)">SHORT CLIPS</button>
-    <button onclick="shuffleWall()">↻ SHUFFLE WALL</button>
-    <button onclick="resetWall()">RESET</button>
+    <button class="active" data-filter="all" onclick="filterWall('all', this)">ALL</button>
+    <button data-filter="photo" onclick="filterWall('photo', this)">PHOTOS</button>
+    <button data-filter="clip" onclick="filterWall('clip', this)">SHORT CLIPS</button>
+    <button onclick="shuffleWall()" id="shuffleBtn">↻ SHUFFLE WALL</button>
+    <button onclick="resetWall()" id="resetBtn">RESET</button>
   </div>
-  <div class="hint">✦ DRAG ANY PHOTO / CLIP TO MOVE IT • TAP A PHOTO TO VIEW FULLSCREEN • TAP A CLIP TO PLAY ✦</div>
+  <div class="hint" id="hintText">✦ DRAG ANY PHOTO / CLIP TO MOVE IT • TAP A PHOTO TO VIEW FULLSCREEN • TAP A CLIP TO PLAY ✦</div>
 
   <div class="wall" id="wall">
-    <!-- 19 PICS - 1 HANGGANG 19 -->
-    <div class="photo" data-type="photo" style="left: 2%; top: 20px; transform: rotate(-6deg);"><div class="tape"></div><img src="1.jpg"><div class="cap">LES YEUX DE SOF<small>PHOTO • 01</small></div></div>
-    <div class="photo" data-type="photo" style="left: 24%; top: 90px; transform: rotate(4deg);"><div class="tape"></div><img src="2.jpg"><div class="cap">LES YEUX DE SOF<small>PHOTO • 02</small></div></div>
-    <div class="photo" data-type="photo" style="left: 46%; top: 20px; transform: rotate(-3deg);"><div class="tape"></div><img src="3.jpg"><div class="cap">LES YEUX DE SOF<small>PHOTO • 03</small></div></div>
-    <div class="photo" data-type="photo" style="left: 68%; top: 90px; transform: rotate(5deg);"><div class="tape"></div><img src="4.jpg"><div class="cap">LES YEUX DE SOF<small>PHOTO • 04</small></div></div>
-    <div class="photo" data-type="photo" style="left: 84%; top: 20px; transform: rotate(-5deg);"><div class="tape"></div><img src="5.jpg"><div class="cap">LES YEUX DE SOF<small>PHOTO • 05</small></div></div>
+    <div class="photo" data-type="photo"><img src="1.jpg" loading="lazy"><div class="cap">LES YEUX DE SOF<small>PHOTO • 01</small></div></div>
+    <div class="photo" data-type="photo"><img src="2.jpg" loading="lazy"><div class="cap">LES YEUX DE SOF<small>PHOTO • 02</small></div></div>
+    <div class="photo" data-type="photo"><img src="3.jpg" loading="lazy"><div class="cap">LES YEUX DE SOF<small>PHOTO • 03</small></div></div>
+    <div class="photo" data-type="photo"><img src="4.jpg" loading="lazy"><div class="cap">LES YEUX DE SOF<small>PHOTO • 04</small></div></div>
+    <div class="photo" data-type="photo"><img src="5.jpg" loading="lazy"><div class="cap">LES YEUX DE SOF<small>PHOTO • 05</small></div></div>
+    <div class="photo" data-type="photo"><img src="6.jpg" loading="lazy"><div class="cap">LES YEUX DE SOF<small>PHOTO • 06</small></div></div>
+    <div class="photo" data-type="photo"><img src="7.jpg" loading="lazy"><div class="cap">LES YEUX DE SOF<small>PHOTO • 07</small></div></div>
+    <div class="photo" data-type="photo"><img src="8.jpg" loading="lazy"><div class="cap">LES YEUX DE SOF<small>PHOTO • 08</small></div></div>
+    <div class="photo" data-type="photo"><img src="9.jpg" loading="lazy"><div class="cap">LES YEUX DE SOF<small>PHOTO • 09</small></div></div>
+    <div class="photo" data-type="photo"><img src="10.jpg" loading="lazy"><div class="cap">LES YEUX DE SOF<small>PHOTO • 10</small></div></div>
+    <div class="photo" data-type="photo"><img src="11.jpg" loading="lazy"><div class="cap">LES YEUX DE SOF<small>PHOTO • 11</small></div></div>
+    <div class="photo" data-type="photo"><img src="12.jpg" loading="lazy"><div class="cap">LES YEUX DE SOF<small>PHOTO • 12</small></div></div>
+    <div class="photo" data-type="photo"><img src="13.jpg" loading="lazy"><div class="cap">LES YEUX DE SOF<small>PHOTO • 13</small></div></div>
+    <div class="photo" data-type="photo"><img src="14.jpg" loading="lazy"><div class="cap">LES YEUX DE SOF<small>PHOTO • 14</small></div></div>
+    <div class="photo" data-type="photo"><img src="15.jpg" loading="lazy"><div class="cap">LES YEUX DE SOF<small>PHOTO • 15</small></div></div>
+    <div class="photo" data-type="photo"><img src="16.jpg" loading="lazy"><div class="cap">LES YEUX DE SOF<small>PHOTO • 16</small></div></div>
+    <div class="photo" data-type="photo"><img src="17.jpg" loading="lazy"><div class="cap">LES YEUX DE SOF<small>PHOTO • 17</small></div></div>
+    <div class="photo" data-type="photo"><img src="18.jpg" loading="lazy"><div class="cap">LES YEUX DE SOF<small>PHOTO • 18</small></div></div>
+    <div class="photo" data-type="photo"><img src="19.jpg" loading="lazy"><div class="cap">LES YEUX DE SOF<small>PHOTO • 19</small></div></div>
 
-    <div class="photo" data-type="photo" style="left: 5%; top: 310px; transform: rotate(3deg);"><div class="tape"></div><img src="6.jpg"><div class="cap">LES YEUX DE SOF<small>PHOTO • 06</small></div></div>
-    <div class="photo" data-type="photo" style="left: 27%; top: 380px; transform: rotate(-4deg);"><div class="tape"></div><img src="7.jpg"><div class="cap">LES YEUX DE SOF<small>PHOTO • 07</small></div></div>
-    <div class="photo" data-type="photo" style="left: 49%; top: 310px; transform: rotate(2deg);"><div class="tape"></div><img src="8.jpg"><div class="cap">LES YEUX DE SOF<small>PHOTO • 08</small></div></div>
-    <div class="photo" data-type="photo" style="left: 70%; top: 380px; transform: rotate(-3deg);"><div class="tape"></div><img src="9.jpg"><div class="cap">LES YEUX DE SOF<small>PHOTO • 09</small></div></div>
-    <div class="photo" data-type="photo" style="left: 84%; top: 310px; transform: rotate(4deg);"><div class="tape"></div><img src="10.jpg"><div class="cap">LES YEUX DE SOF<small>PHOTO • 10</small></div></div>
-
-    <div class="photo" data-type="photo" style="left: 2%; top: 610px; transform: rotate(-4deg);"><div class="tape"></div><img src="11.jpg"><div class="cap">LES YEUX DE SOF<small>PHOTO • 11</small></div></div>
-    <div class="photo" data-type="photo" style="left: 24%; top: 680px; transform: rotate(3deg);"><div class="tape"></div><img src="12.jpg"><div class="cap">LES YEUX DE SOF<small>PHOTO • 12</small></div></div>
-    <div class="photo" data-type="photo" style="left: 46%; top: 610px; transform: rotate(-2deg);"><div class="tape"></div><img src="13.jpg"><div class="cap">LES YEUX DE SOF<small>PHOTO • 13</small></div></div>
-    <div class="photo" data-type="photo" style="left: 68%; top: 680px; transform: rotate(4deg);"><div class="tape"></div><img src="14.jpg"><div class="cap">LES YEUX DE SOF<small>PHOTO • 14</small></div></div>
-    <div class="photo" data-type="photo" style="left: 84%; top: 610px; transform: rotate(-3deg);"><div class="tape"></div><img src="15.jpg"><div class="cap">LES YEUX DE SOF<small>PHOTO • 15</small></div></div>
-
-    <div class="photo" data-type="photo" style="left: 10%; top: 910px; transform: rotate(4deg);"><div class="tape"></div><img src="16.jpg"><div class="cap">LES YEUX DE SOF<small>PHOTO • 16</small></div></div>
-    <div class="photo" data-type="photo" style="left: 32%; top: 980px; transform: rotate(-4deg);"><div class="tape"></div><img src="17.jpg"><div class="cap">LES YEUX DE SOF<small>PHOTO • 17</small></div></div>
-    <div class="photo" data-type="photo" style="left: 54%; top: 910px; transform: rotate(3deg);"><div class="tape"></div><img src="18.jpg"><div class="cap">LES YEUX DE SOF<small>PHOTO • 18</small></div></div>
-    <div class="photo" data-type="photo" style="left: 76%; top: 980px; transform: rotate(-3deg);"><div class="tape"></div><img src="19.jpg"><div class="cap">LES YEUX DE SOF<small>PHOTO • 19</small></div></div>
-
-    <!-- 2 CLIPS - A AT B -->
-    <div class="photo" data-type="clip" style="left: 20%; top: 1210px; transform: rotate(-3deg);"><div class="tape"></div><video src="a.mp4" muted loop playsinline preload="metadata"></video><div class="play-badge">▶</div><div class="cap">SHORT CLIP A<small>CLIP • TAP TO PLAY</small></div></div>
-    <div class="photo" data-type="clip" style="left: 55%; top: 1210px; transform: rotate(3deg);"><div class="tape"></div><video src="b.mp4" muted loop playsinline preload="metadata"></video><div class="play-badge">▶</div><div class="cap">SHORT CLIP B<small>CLIP • TAP TO PLAY</small></div></div>
+    <div class="photo" data-type="clip"><video src="a.mp4#t=0.1" muted loop playsinline preload="auto"></video><div class="play-badge">▶</div><div class="cap">SHORT CLIP A<small>CLIP • TAP TO PLAY</small></div></div>
+    <div class="photo" data-type="clip"><video src="b.mp4#t=0.1" muted loop playsinline preload="auto"></video><div class="play-badge">▶</div><div class="cap">SHORT CLIP B<small>CLIP • TAP TO PLAY</small></div></div>
   </div>
 
   <footer>© 2026 Princess Sofhia M. Badillo. All Rights Reserved.</footer>
@@ -106,10 +113,52 @@
     var wall = document.getElementById('wall');
     var z = 10;
     var photos = Array.from(document.querySelectorAll('.photo'));
+    var isMobile = window.innerWidth <= 700;
+
+    if (isMobile) {
+      document.getElementById('gallerySub').textContent = 'Grid Gallery sa CP — lahat kita, swipe down lang.';
+      document.getElementById('hintText').textContent = '✦ TAP A PHOTO TO VIEW FULLSCREEN • TAP A CLIP TO PLAY ✦';
+      document.getElementById('shuffleBtn').style.display = 'none';
+      document.getElementById('resetBtn').style.display = 'none';
+    } else {
+      var desktopPos = [
+        [2,20,-6],[24,90,4],[46,20,-3],[68,90,5],[84,20,-5],
+        [5,310,3],[27,380,-4],[49,310,2],[70,380,-3],[84,310,4],
+        [2,610,-4],[24,680,3],[46,610,-2],[68,680,4],[84,610,-3],
+        [10,910,4],[32,980,-4],[54,910,3],[76,980,-3],
+        [20,1210,-3],[55,1210,3]
+      ];
+      photos.forEach(function(p,i){
+        if (desktopPos[i]) {
+          p.style.left = desktopPos[i][0] + '%';
+          p.style.top = desktopPos[i][1] + 'px';
+          p.style.transform = 'rotate(' + desktopPos[i][2] + 'deg)';
+          if (!p.querySelector('.tape')) { var tape = document.createElement('div'); tape.className = 'tape'; p.prepend(tape); }
+        }
+      });
+    }
     var initial = photos.map(function(p) { return { left: p.style.left, top: p.style.top, rot: p.style.transform }; });
+
+    document.querySelectorAll('.photo video').forEach(function(v){
+      v.load();
+      v.addEventListener('loadeddata', function(){ try { v.currentTime = 0.1; } catch(e){} v.pause(); });
+    });
 
     photos.forEach(function(photo) {
       var startX = 0, startY = 0, origLeft = 0, origTop = 0, dragging = false, moved = false;
+      if (isMobile) {
+        photo.addEventListener('click', function(){
+          var vid = photo.querySelector('video');
+          if (vid) {
+            if (vid.paused) { vid.muted = true; var pr = vid.play(); if (pr) pr.catch(function(){}); photo.querySelector('.play-badge').style.display = 'none'; }
+            else { vid.pause(); photo.querySelector('.play-badge').style.display = 'flex'; }
+          } else {
+            var img = photo.querySelector('img');
+            openLightbox(img.src, photo.querySelector('.cap').textContent);
+          }
+        });
+        return;
+      }
       photo.addEventListener('pointerdown', function(e) {
         dragging = true; moved = false; z++; photo.style.zIndex = z;
         startX = e.clientX; startY = e.clientY;
@@ -130,27 +179,46 @@
         if (!moved) {
           var vid = photo.querySelector('video');
           if (vid) {
-            if (vid.paused) { vid.play(); photo.querySelector('.play-badge').style.display = 'none'; }
+            if (vid.paused) { vid.muted = true; var p = vid.play(); if (p) p.catch(function(){}); photo.querySelector('.play-badge').style.display = 'none'; }
             else { vid.pause(); photo.querySelector('.play-badge').style.display = 'flex'; }
           } else {
-            // PHOTO - FULLSCREEN
             var img = photo.querySelector('img');
             openLightbox(img.src, photo.querySelector('.cap').textContent);
           }
         }
       });
-      photo.addEventListener('dblclick', function() { z++; photo.style.zIndex = z; });
     });
 
+    // FILTER - AYOS NA, HINDI NA NAWAWALA YUNG MP4
     function filterWall(type, btn) {
-      document.querySelectorAll('.controls button').forEach(function(b) { if (b.textContent !== '↻ SHUFFLE WALL' && b.textContent !== 'RESET') b.classList.remove('active'); });
+      // Active button
+      document.querySelectorAll('.controls button[data-filter]').forEach(function(b){ b.classList.remove('active'); });
       if (btn) btn.classList.add('active');
-      photos.forEach(function(p) {
-        if (type === 'all') p.style.display = 'block';
-        else p.style.display = p.getAttribute('data-type') === type ? 'block' : 'none';
+
+      // Ipakita / itago - gamit '' para bumalik sa grid, hindi 'block'
+      photos.forEach(function(p){
+        var show = (type === 'all' || p.getAttribute('data-type') === type);
+        p.style.display = show ? '' : 'none';
+        // Pag clip yung pinakita, i-reload yung video para lumabas yung thumbnail
+        if (show && p.getAttribute('data-type') === 'clip') {
+          var v = p.querySelector('video');
+          if (v) { v.load(); v.pause(); }
+        }
       });
+
+      // Pag clip, i-scroll sa clips para kita agad
+      if (type === 'clip') {
+        setTimeout(function(){
+          var firstClip = document.querySelector('.photo[data-type="clip"]');
+          if (firstClip) firstClip.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }, 80);
+      } else {
+        setTimeout(function(){ window.scrollTo({ top: 0, behavior: 'smooth' }); }, 80);
+      }
     }
+
     function shuffleWall() {
+      if (isMobile) return;
       photos.forEach(function(p) {
         var maxL = wall.clientWidth - p.offsetWidth - 10;
         var maxT = wall.clientHeight - p.offsetHeight - 10;
@@ -162,13 +230,13 @@
       });
     }
     function resetWall() {
+      if (isMobile) return;
       photos.forEach(function(p, i) {
-        p.style.left = initial[i].left; p.style.top = initial[i].top; p.style.transform = initial[i].rot; p.style.display = 'block';
+        p.style.left = initial[i].left; p.style.top = initial[i].top; p.style.transform = initial[i].rot; p.style.display = '';
         var vid = p.querySelector('video');
         if (vid) { vid.pause(); p.querySelector('.play-badge').style.display = 'flex'; }
       });
     }
-    // LIGHTBOX
     function openLightbox(src, cap) {
       var img = document.getElementById('lightImg');
       var vid = document.getElementById('lightVideo');

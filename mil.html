@@ -13,14 +13,16 @@
     .bg-wrap img.panning { animation: pan 18s ease-in-out infinite alternate; }
     @keyframes pan { from { object-position: 20% center; } to { object-position: 80% center; } }
     .bg-overlay { position: fixed; inset: 0; z-index: -1; background: rgba(0,0,0,.78); }
-    header { padding: 25px; text-align: center; border-bottom: 1px solid #222; background: rgba(0,0,0,.55); backdrop-filter: blur(8px); position: relative; z-index: 2; }
+    .back { display: inline-block; margin: 18px 0 0 25px; font-family: Arial; font-size: 12px; color: #fff; text-decoration: none; border: 1px solid rgba(255,255,255,.3); background: rgba(255,255,255,.08); padding: 8px 14px; border-radius: 20px; }
+    .back:hover { background: #c1121f; border-color: #c1121f; }
+    header { padding: 12px 25px 25px; text-align: center; border-bottom: 1px solid #222; background: rgba(0,0,0,.55); backdrop-filter: blur(8px); position: relative; z-index: 2; }
     header .scene { font-size: 22px; letter-spacing: 2px; }
     nav { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-top: 14px; }
     nav a { color: #fff; text-decoration: none; border: 1px solid rgba(255,255,255,.25); background: rgba(255,255,255,.08); padding: 9px 15px; border-radius: 20px; font-size: 13px; font-family: Arial; transition: .3s; }
-    nav a:hover, nav a.active { background: #c1121f; border-color: #c1121f; box-shadow: 0 6px 18px rgba(193,18,31,.5); }
+    nav a:hover, nav a.active { background: #c1121f; border-color: #c1121f; }
     .wrap { max-width: 850px; margin: auto; padding: 25px; position: relative; z-index: 2; }
     .intro { font-family: Arial; color: #aaa; text-align: center; margin-bottom: 20px; font-size: 14px; line-height: 1.6; }
-    .card { background: rgba(20,20,20,.88); border: 1px solid #222; padding: 22px; border-radius: 14px; margin-bottom: 22px; backdrop-filter: blur(6px); }
+    .card { background: rgba(20,20,20,.88); border: 1px solid #222; padding: 22px; border-radius: 14px; margin-bottom: 22px; }
     .card.in-view { border-color: #c1121f; box-shadow: 0 10px 30px rgba(193,18,31,.25); }
     .card h3 { color: #c1121f; font-family: Arial; }
     .card p { font-family: Arial; line-height: 1.6; color: #ddd; font-size: 14px; }
@@ -38,20 +40,13 @@
 <body>
   <div class="bg-wrap"><img id="bgImg" src="sof-bg.jpg"><video id="bgVideo" autoplay muted loop playsinline></video></div>
   <div class="bg-overlay"></div>
+  <a class="back" href="index.html">← BACK TO HOME</a>
   <header>
     <div class="scene">SCENE 02 — MIL EPORTFOLIO</div>
-    <nav>
-      <a href="index.html">Home</a>
-      <a href="about.html">About</a>
-      <a href="mil.html" class="active">MIL</a>
-      <a href="emtech.html">EmTech</a>
-      <a href="community.html">Community</a>
-      <a href="contact.html">Contact</a>
-    </nav>
+    <nav><a href="about.html">About</a><a href="mil.html" class="active">MIL</a><a href="emtech.html">EmTech</a><a href="gallery.html">Gallery</a><a href="community.html">Community & Contact</a></nav>
   </header>
   <div class="wrap">
     <p class="intro">Media and Information Literacy — Learning to see deeper stories behind images and news.</p>
-
     <div class="card" data-bg="https://via.placeholder.com/800x400">
       <h3>🎬 ACTIVITY 1: PHOTOGRAPHY</h3>
       <img class="main-pic" src="https://via.placeholder.com/800x400">
@@ -63,10 +58,9 @@
         <button onclick="changeMain(this, 'https://via.placeholder.com/800x400/777')"><img src="https://via.placeholder.com/800x400/777"></button>
       </div>
       <p><b>What I learned:</b><br>I learned how light, shadow, and simple props like fabric can come together to tell a story and show strong emotion in just one photo.</p><br>
-      <p><b>Challenges / Realizations:</b><br>Getting the right lighting and fabric angle took patience and teamwork, which made me realize that a great, movie-like shot takes a lot of effort behind the scenes.</p><br>
-      <p><b>How it helped me understand MIL:</b><br>It helped me understand that in MIL, images are used to share meaningful messages, and looking closer at a photo lets us see the deeper story behind it.</p>
+      <p><b>Challenges / Realizations:</b><br>Getting the right lighting and fabric angle took patience and teamwork.</p><br>
+      <p><b>How it helped me understand MIL:</b><br>It helped me understand that in MIL, images are used to share meaningful messages.</p>
     </div>
-
     <div class="card" data-bg="https://via.placeholder.com/800x400">
       <h3>🎬 ACTIVITY 2: NEWS BROADCASTING</h3>
       <img class="main-pic" src="https://via.placeholder.com/800x400">
@@ -77,39 +71,18 @@
         <button onclick="changeMain(this, 'https://via.placeholder.com/800x400/555')"><img src="https://via.placeholder.com/800x400/555"></button>
       </div>
       <p><b>What I learned:</b><br>I learned how teamwork, clear delivery, and simple editing come together to make a news broadcast look professional and engaging.</p><br>
-      <p><b>Challenges / Realizations:</b><br>Staying confident in front of the camera and putting our clips together took practice and cooperation, making me realize how much preparation goes on behind a real news report.</p><br>
-      <p><b>How it helped me understand MIL:</b><br>It showed me that in MIL, sharing the truth takes skill and care, so the facts we report stay clear, honest, and fair.</p>
+      <p><b>Challenges / Realizations:</b><br>Staying confident in front of the camera took practice and cooperation.</p><br>
+      <p><b>How it helped me understand MIL:</b><br>It showed me that in MIL, sharing the truth takes skill and care.</p>
     </div>
   </div>
   <footer>© 2026 Princess Sofhia M. Badillo. All Rights Reserved.</footer>
   <script>
-    var bgImg = document.getElementById('bgImg');
-    var bgVideo = document.getElementById('bgVideo');
-    var defaultBg = localStorage.getItem('sof_bg') || 'sof-bg.mp4';
-    function setBg(src) {
-      var isVideo = src.endsWith('.mp4') || src.endsWith('.mov') || src.endsWith('.webm');
-      if (isVideo) { bgImg.classList.remove('show'); bgVideo.src = src; bgVideo.classList.add('show'); bgVideo.play(); }
-      else { bgVideo.classList.remove('show'); bgVideo.pause(); bgImg.src = src; bgImg.classList.add('show'); bgImg.classList.add('panning'); }
-    }
+    var bgImg = document.getElementById('bgImg'); var bgVideo = document.getElementById('bgVideo'); var defaultBg = localStorage.getItem('sof_bg') || 'sof-bg.mp4';
+    function setBg(src) { var isVideo = src.endsWith('.mp4') || src.endsWith('.mov') || src.endsWith('.webm'); if (isVideo) { bgImg.classList.remove('show'); bgVideo.src = src; bgVideo.classList.add('show'); bgVideo.play(); } else { bgVideo.classList.remove('show'); bgVideo.pause(); bgImg.src = src; bgImg.classList.add('show'); bgImg.classList.add('panning'); } }
     setBg(defaultBg);
-    function changeMain(btn, src) {
-      var card = btn.closest('.card');
-      card.querySelector('.main-pic').src = src;
-      card.querySelectorAll('.strip button').forEach(function(b){ b.classList.remove('active'); });
-      btn.classList.add('active');
-      setBg(src);
-    }
+    function changeMain(btn, src) { var card = btn.closest('.card'); card.querySelector('.main-pic').src = src; card.querySelectorAll('.strip button').forEach(function(b){ b.classList.remove('active'); }); btn.classList.add('active'); setBg(src); }
     var cards = document.querySelectorAll('.card');
-    var observer = new IntersectionObserver(function(entries) {
-      entries.forEach(function(entry) {
-        if (entry.isIntersecting) {
-          cards.forEach(function(c){ c.classList.remove('in-view'); });
-          entry.target.classList.add('in-view');
-          var src = entry.target.getAttribute('data-bg');
-          if (src) setBg(src);
-        }
-      });
-    }, { threshold: 0.35 });
+    var observer = new IntersectionObserver(function(entries){ entries.forEach(function(entry){ if (entry.isIntersecting) { cards.forEach(function(c){ c.classList.remove('in-view'); }); entry.target.classList.add('in-view'); var src = entry.target.getAttribute('data-bg'); if (src) setBg(src); } }); }, { threshold: 0.35 });
     cards.forEach(function(c){ observer.observe(c); });
   </script>
 </body>

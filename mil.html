@@ -26,7 +26,7 @@
     .card.in-view { border-color: #c1121f; box-shadow: 0 10px 30px rgba(193,18,31,.25); }
     .card h3 { color: #c1121f; font-family: Arial; }
     .card p { font-family: Arial; line-height: 1.6; color: #ddd; font-size: 14px; }
-    .main-pic { width: 100%; height: 280px; object-fit: cover; border-radius: 10px; margin: 12px 0 10px 0; display: block; }
+    .main-pic { width: 100%; height: 280px; object-fit: cover; border-radius: 10px; margin: 12px 0 10px 0; display: block; background: #222; }
     .strip { display: flex; gap: 10px; overflow-x: auto; padding: 4px 2px 6px 2px; scrollbar-width: none; }
     .strip::-webkit-scrollbar { display: none; }
     .strip button { flex: 0 0 auto; width: 92px; height: 62px; border: 2px solid transparent; border-radius: 10px; overflow: hidden; padding: 0; cursor: pointer; background: #000; }
@@ -38,52 +38,96 @@
   </style>
 </head>
 <body>
-  <div class="bg-wrap"><img id="bgImg" src="sof-bg.jpg"><video id="bgVideo" autoplay muted loop playsinline></video></div>
+
+  <div class="bg-wrap"><img id="bgImg" src="sof-bg.jpg" class="show"><video id="bgVideo" autoplay muted loop playsinline></video></div>
   <div class="bg-overlay"></div>
+
   <a class="back" href="index.html">← BACK TO HOME</a>
+
   <header>
     <div class="scene">SCENE 02 — MIL EPORTFOLIO</div>
     <nav><a href="about.html">About</a><a href="mil.html" class="active">MIL</a><a href="emtech.html">EmTech</a><a href="gallery.html">Gallery</a><a href="community.html">Community & Contact</a></nav>
   </header>
+
   <div class="wrap">
     <p class="intro">Media and Information Literacy — Learning to see deeper stories behind images and news.</p>
-    <div class="card" data-bg="https://via.placeholder.com/800x400">
+
+    <!-- A - ACTIVITY 1 -->
+    <div class="card" data-bg="mil-a1.jpg">
       <h3>🎬 ACTIVITY 1: PHOTOGRAPHY</h3>
-      <img class="main-pic" src="https://via.placeholder.com/800x400">
+      <img class="main-pic" src="mil-a1.jpg">
       <div class="strip-label">FILM STRIP — TAP TO VIEW</div>
       <div class="strip">
-        <button class="active" onclick="changeMain(this, 'https://via.placeholder.com/800x400')"><img src="https://via.placeholder.com/800x400"></button>
-        <button onclick="changeMain(this, 'https://via.placeholder.com/800x400/333')"><img src="https://via.placeholder.com/800x400/333"></button>
-        <button onclick="changeMain(this, 'https://via.placeholder.com/800x400/555')"><img src="https://via.placeholder.com/800x400/555"></button>
-        <button onclick="changeMain(this, 'https://via.placeholder.com/800x400/777')"><img src="https://via.placeholder.com/800x400/777"></button>
+        <button class="active" onclick="changeMain(this, 'mil-a1.jpg')"><img src="mil-a1.jpg"></button>
+        <button onclick="changeMain(this, 'mil-a2.jpg')"><img src="mil-a2.jpg"></button>
       </div>
       <p><b>What I learned:</b><br>I learned how light, shadow, and simple props like fabric can come together to tell a story and show strong emotion in just one photo.</p><br>
       <p><b>Challenges / Realizations:</b><br>Getting the right lighting and fabric angle took patience and teamwork.</p><br>
       <p><b>How it helped me understand MIL:</b><br>It helped me understand that in MIL, images are used to share meaningful messages.</p>
     </div>
-    <div class="card" data-bg="https://via.placeholder.com/800x400">
+
+    <!-- B - ACTIVITY 2 -->
+    <div class="card" data-bg="mil-b1.jpg">
       <h3>🎬 ACTIVITY 2: NEWS BROADCASTING</h3>
-      <img class="main-pic" src="https://via.placeholder.com/800x400">
+      <img class="main-pic" src="mil-b1.jpg">
       <div class="strip-label">FILM STRIP — TAP TO VIEW</div>
       <div class="strip">
-        <button class="active" onclick="changeMain(this, 'https://via.placeholder.com/800x400')"><img src="https://via.placeholder.com/800x400"></button>
-        <button onclick="changeMain(this, 'https://via.placeholder.com/800x400/333')"><img src="https://via.placeholder.com/800x400/333"></button>
-        <button onclick="changeMain(this, 'https://via.placeholder.com/800x400/555')"><img src="https://via.placeholder.com/800x400/555"></button>
+        <button class="active" onclick="changeMain(this, 'mil-b1.jpg')"><img src="mil-b1.jpg"></button>
+        <button onclick="changeMain(this, 'mil-b2.jpg')"><img src="mil-b2.jpg"></button>
       </div>
       <p><b>What I learned:</b><br>I learned how teamwork, clear delivery, and simple editing come together to make a news broadcast look professional and engaging.</p><br>
       <p><b>Challenges / Realizations:</b><br>Staying confident in front of the camera took practice and cooperation.</p><br>
       <p><b>How it helped me understand MIL:</b><br>It showed me that in MIL, sharing the truth takes skill and care.</p>
     </div>
+
   </div>
+
   <footer>© 2026 Princess Sofhia M. Badillo. All Rights Reserved.</footer>
+
   <script>
-    var bgImg = document.getElementById('bgImg'); var bgVideo = document.getElementById('bgVideo'); var defaultBg = localStorage.getItem('sof_bg') || 'sof-bg.mp4';
-    function setBg(src) { var isVideo = src.endsWith('.mp4') || src.endsWith('.mov') || src.endsWith('.webm'); if (isVideo) { bgImg.classList.remove('show'); bgVideo.src = src; bgVideo.classList.add('show'); bgVideo.play(); } else { bgVideo.classList.remove('show'); bgVideo.pause(); bgImg.src = src; bgImg.classList.add('show'); bgImg.classList.add('panning'); } }
+    var bgImg = document.getElementById('bgImg');
+    var bgVideo = document.getElementById('bgVideo');
+    var defaultBg = localStorage.getItem('sof_bg') || 'sof-bg.jpg';
+    function setBg(src) {
+      var isVideo = src.endsWith('.mp4') || src.endsWith('.mov') || src.endsWith('.webm');
+      if (isVideo) {
+        bgImg.classList.remove('show');
+        bgVideo.src = src;
+        bgVideo.classList.add('show');
+        bgVideo.play().catch(function() {
+          bgVideo.classList.remove('show');
+          bgImg.src = 'sof-bg.jpg';
+          bgImg.classList.add('show');
+        });
+      } else {
+        bgVideo.classList.remove('show');
+        bgVideo.pause();
+        bgImg.src = src;
+        bgImg.classList.add('show');
+        bgImg.classList.add('panning');
+      }
+    }
     setBg(defaultBg);
-    function changeMain(btn, src) { var card = btn.closest('.card'); card.querySelector('.main-pic').src = src; card.querySelectorAll('.strip button').forEach(function(b){ b.classList.remove('active'); }); btn.classList.add('active'); setBg(src); }
+    function changeMain(btn, src) {
+      var card = btn.closest('.card');
+      card.querySelector('.main-pic').src = src;
+      card.querySelectorAll('.strip button').forEach(function(b){ b.classList.remove('active'); });
+      btn.classList.add('active');
+      setBg(src);
+    }
     var cards = document.querySelectorAll('.card');
-    var observer = new IntersectionObserver(function(entries){ entries.forEach(function(entry){ if (entry.isIntersecting) { cards.forEach(function(c){ c.classList.remove('in-view'); }); entry.target.classList.add('in-view'); var src = entry.target.getAttribute('data-bg'); if (src) setBg(src); } }); }, { threshold: 0.35 });
+    var observer = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if (entry.isIntersecting) {
+          cards.forEach(function(c){ c.classList.remove('in-view'); });
+          entry.target.classList.add('in-view');
+          var src = entry.target.getAttribute('data-bg');
+          if (src) setBg(src);
+        }
+      });
+    }, { threshold: 0.35 });
     cards.forEach(function(c){ observer.observe(c); });
   </script>
+
 </body>
 </html>

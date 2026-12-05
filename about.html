@@ -1,90 +1,15 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>About Me | les yeux de sof</title>
-  <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    body { font-family: Georgia, serif; color: #fff; background: #000; }
-    a { text-decoration: none; color: #fff; }
-
-    nav {
-      position: fixed; top: 0; left: 0; right: 0; z-index: 20;
-      display: flex; justify-content: space-between; align-items: center;
-      padding: 16px 20px;
-      background: linear-gradient(to bottom, rgba(0,0,0,.85), transparent);
-      font-family: Arial, sans-serif;
-    }
-    nav .links { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
-    nav .links a { font-size: 11px; letter-spacing: 1px; color: #ddd; }
-    nav .contact { background: #c67c4a; padding: 8px 14px; border-radius: 20px; font-weight: bold; }
-
-    /* COVER - SAME NG HOMEPAGE */
-    .cover { position: relative; height: 55vh; overflow: hidden; }
-    .cover video, .cover img { width: 100%; height: 100%; object-fit: cover; }
-    .cover::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(0,0,0,.2), rgba(0,0,0,.9)); }
-    .cover-text { position: absolute; bottom: 24px; left: 32px; right: 32px; z-index: 2; }
-    .cover-text h1 { font-size: 48px; line-height: .9; }
-    .cover-text h1 i { color: #d78a4a; }
-    .cover-text p { font-family: Arial; font-size: 13px; color: #ddd; margin-top: 8px; max-width: 500px; line-height: 1.6; }
-
-    .wrap { max-width: 900px; margin: 0 auto; padding: 32px 32px 40px 32px; }
-    .wrap h3 { font-size: 22px; margin-bottom: 10px; }
-    .wrap p { font-family: Arial; font-size: 14px; color: #bbb; line-height: 1.7; }
-    .info { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
-    .info span { font-family: Arial; font-size: 11px; background: #c67c4a; padding: 8px 12px; border-radius: 20px; font-weight: bold; }
-    .info span.o { background: #222; border: 1px solid #333; font-weight: 400; color: #ddd; }
-
-    .footer { text-align: center; font-family: Arial; font-size: 10px; letter-spacing: 1px; color: #888; padding: 20px; border-top: 1px solid #222; }
-
-    @media (max-width: 600px) {
-      .cover { height: 45vh; }
-      .cover-text { left: 24px; right: 24px; }
-      .cover-text h1 { font-size: 36px; }
-      .wrap { padding: 24px 24px 32px 24px; }
-      nav .links a:not(.contact) { display: none; }
-    }
-  </style>
-</head>
-<body>
-
-  <nav>
-    <div class="logo">📷</div>
-    <div class="links">
-      <a href="index.html">HOME</a>
-      <a href="mil.html">MIL PORTFOLIO</a>
-      <a href="emtech.html">EMTECH PORTFOLIO</a>
-      <a href="community.html">COMMUNITY</a>
-      <a href="contact.html" class="contact">CONTACT ME</a>
-    </div>
-  </nav>
-
-  <div class="cover">
-    <video autoplay muted loop playsinline poster="sof-bg.jpg"><source src="sof-bg.mp4" type="video/mp4"></video>
-    <div class="cover-text">
-      <h1>ABOUT<br><i>ME</i></h1>
-      <p>The girl behind the lens.</p>
-    </div>
-  </div>
-
-  <div class="wrap">
-    <h3>Princess Sofhia M. Badillo</h3>
-    <p>Hi, I'm Sof! I love capturing streets, faces, and quiet moments. For me, photography is not just taking pictures - it's keeping memories alive. Through my lens, I want people to feel what I felt in that moment.</p>
-    <div class="info">
-      <span>STEM 12 - J. LIMPENGCO</span>
-      <span class="o">CREATIVE • CINEMATIC</span>
-      <span class="o">NOSTALGIC STORYTELLER</span>
-      <span class="o">PHOTOGRAPHY • FILM</span>
-    </div>
-    <p style="margin-top: 18px;">
-      ✦ Favorite: Golden hour, film grain, candid shots<br>
-      ✦ Currently: Exploring MIL & EmTech storytelling<br>
-      ✦ Dream: To make films that feel like memories
-    </p>
-  </div>
-
-  <div class="footer">© 2026 LES YEUX DE SOF • PRINCESS SOFHIA M. BADILLO • ALL RIGHTS RESERVED</div>
-
-</body>
-</html>
+<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About | les yeux de sof</title>
+<style>*{margin:0;padding:0;box-sizing:border-box}body{background:#0a0a0a;color:#f5f5f5;font-family:Georgia,serif}header{padding:25px;text-align:center;border-bottom:1px solid #222}nav{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px}nav a{color:#fff;text-decoration:none;border:1px solid #333;padding:8px 12px;border-radius:20px;font-size:13px;font-family:Arial}nav a:hover{background:#c1121f}.wrap{max-width:850px;margin:auto;padding:25px;display:grid;grid-template-columns:1fr 1.3fr;gap:25px}@media(max-width:700px){.wrap{grid-template-columns:1fr}}.left img{width:100%;height:420px;object-fit:cover;border:3px solid #fff}.card{border:1px solid #333;padding:20px;border-radius:12px;margin-bottom:18px}.card h3{color:#c1121f;font-family:Arial;margin-bottom:8px} .card p{font-family:Arial;line-height:1.6;color:#ddd;font-size:14px} footer{text-align:center;padding:30px;font-size:12px;color:#888;font-family:Arial}</style></head><body>
+<header>SCENE 01 — ABOUT ME<nav><a href="index.html">Home</a><a href="about.html">About</a><a href="mil.html">MIL</a><a href="emtech.html">EmTech</a><a href="gallery.html">Gallery</a><a href="community.html">Community</a><a href="contact.html">Contact</a></nav></header>
+<div class="wrap">
+<div class="left"><!-- PALITAN: PROFILE PIC --><img src="https://via.placeholder.com/400x500"><p style="text-align:center;font-family:Arial;font-size:12px;color:#aaa;margin-top:10px">Princess Sofhia M. Badillo<br>STEM 12 - J. LIMPENGCO</p></div>
+<div>
+<div class="card"><h3>WHO IS SOF?</h3><p>I'm someone who loves capturing moments, appreciating little details, and finding beauty in ordinary things. I enjoy creativity, photography, and anything that allows me to express myself.</p></div>
+<div class="card"><h3>INTERESTS</h3><p>photography, films, cinematography, art, music, and exploring creative ideas</p></div>
+<div class="card"><h3>HOBBIES</h3><p>taking pictures, watching movies, listening to music, and collecting memories</p></div>
+<div class="card"><h3>SKILLS / TALENTS</h3><p>creativity, attention to detail, writing films</p></div>
+<div class="card"><h3>MY DREAM — GOALS</h3><p>My number one goal is to become a nurse someday. It's something I genuinely want to pursue, not just for myself but also to make a difference in other people's lives. And if given the chance after that, I'd also love to explore filmmaking, create stories, and capture moments na parang every little detail has its own scene.</p></div>
+<div class="card"><h3>WHAT I WANT YOU TO REMEMBER</h3><p>As someone who finds beauty in the simplest things and sees the world in a different perspective. When you open my portfolio, I want you to feel like you're watching a film or looking through someone's memories.</p></div>
+</div></div>
+<footer>© 2026 Princess Sofhia M. Badillo. All Rights Reserved.</footer></body></html>

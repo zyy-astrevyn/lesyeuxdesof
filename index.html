@@ -10,9 +10,10 @@
     a { text-decoration: none; color: #fff; }
     nav { position: fixed; top: 0; left: 0; right: 0; z-index: 30; display: flex; justify-content: space-between; align-items: center; padding: 16px 20px; background: linear-gradient(to bottom, rgba(0,0,0,.85), transparent); font-family: Arial, sans-serif; }
     nav .logo { font-size: 20px; }
-    nav .links { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; justify-content: flex-end; }
-    nav .links a { font-size: 11px; letter-spacing: 1px; color: #ddd; }
-    nav .contact { background: #c1121f; padding: 8px 14px; border-radius: 20px; color: #fff !important; font-weight: bold; }
+    nav .links { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; justify-content: flex-end; }
+    nav .links a { font-size: 11px; letter-spacing: 1px; color: #ddd; border: 1px solid rgba(255,255,255,.2); background: rgba(255,255,255,.08); padding: 8px 12px; border-radius: 20px; }
+    nav .links a:hover { background: #c1121f; border-color: #c1121f; }
+    nav .contact { background: #c1121f !important; border-color: #c1121f !important; font-weight: bold; }
     .hero { position: relative; min-height: 100vh; display: flex; flex-direction: column; justify-content: flex-end; padding: 90px 32px 120px 32px; overflow: hidden; cursor: crosshair; }
     .hero-video { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity .5s, filter .6s; }
     .hero-video.focusing { filter: blur(10px) brightness(1.2); }
@@ -21,13 +22,9 @@
     @keyframes grainMove { 0% { transform: translate(0,0); } 25% { transform: translate(-10px,5px); } 50% { transform: translate(8px,-8px); } 75% { transform: translate(-5px,-5px); } 100% { transform: translate(0,0); } }
     .leak { position: absolute; inset: 0; z-index: 1; pointer-events: none; background: radial-gradient(circle at 85% 15%, rgba(255,140,60,.35), transparent 45%); animation: leakMove 8s ease-in-out infinite alternate; }
     @keyframes leakMove { from { opacity: .2; transform: translateX(0); } to { opacity: .6; transform: translateX(-30px); } }
-    /* VIEWFINDER - FULLSCREEN, PERO MALAYO SA TEXT */
     .viewfinder { position: absolute; inset: 14px 14px 120px 14px; z-index: 2; pointer-events: none; }
     .corner { position: absolute; width: 32px; height: 32px; border-color: rgba(255,255,255,.65); border-style: solid; }
-    .c1 { top: 0; left: 0; border-width: 2px 0 0 2px; }
-    .c2 { top: 0; right: 0; border-width: 2px 2px 0 0; }
-    .c3 { bottom: 0; left: 0; border-width: 0 0 2px 2px; }
-    .c4 { bottom: 0; right: 0; border-width: 0 2px 2px 0; }
+    .c1 { top: 0; left: 0; border-width: 2px 0 0 2px; } .c2 { top: 0; right: 0; border-width: 2px 2px 0 0; } .c3 { bottom: 0; left: 0; border-width: 0 0 2px 2px; } .c4 { bottom: 0; right: 0; border-width: 0 2px 2px 0; }
     .rec { position: absolute; top: 10px; left: 46px; font-family: Arial; font-size: 11px; letter-spacing: 2px; color: #ff5a5a; animation: blink 1.2s infinite; }
     @keyframes blink { 0%,100% { opacity: 1; } 50% { opacity: .2; } }
     .iso { position: absolute; top: 10px; right: 46px; font-family: Arial; font-size: 10px; letter-spacing: 1px; color: rgba(255,255,255,.8); }
@@ -40,10 +37,8 @@
     .hero h1 { font-size: 64px; line-height: .9; font-weight: 400; letter-spacing: -1px; }
     .hero h1 i { color: #ff4d5a; }
     .hero p { font-family: Arial, sans-serif; color: #ddd; line-height: 1.7; max-width: 420px; margin: 18px 0 20px 0; font-size: 14px; }
-    .btns { display: flex; gap: 10px; }
     .btn1 { background: #c1121f; color: #fff; border: none; padding: 12px 24px; border-radius: 20px; font-weight: bold; cursor: pointer; font-family: Arial; font-size: 13px; }
     .copyright { position: relative; z-index: 3; font-family: Arial; font-size: 10px; letter-spacing: 1px; color: rgba(255,255,255,.65); padding: 18px 28px 0 28px; margin-left: 18px; }
-    /* DRAWER - MAY CAPTION NA */
     .drawer { position: fixed; bottom: 0; left: 0; right: 0; z-index: 20; background: linear-gradient(to top, rgba(0,0,0,.95), rgba(0,0,0,.6)); padding: 8px 16px 16px 16px; transform: translateY(calc(100% - 32px)); transition: transform .45s cubic-bezier(.2,.8,.2,1); }
     .drawer.open { transform: translateY(0); }
     .drawer-handle { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 4px; background: transparent; border: none; cursor: pointer; padding: 2px 0 10px 0; color: #fff; }
@@ -58,10 +53,8 @@
     .slide-caption { font-family: Arial; font-size: 10px; letter-spacing: 1px; color: rgba(255,255,255,.75); text-align: center; margin-top: 6px; line-height: 1.4; }
     #lens { position: fixed; inset: 0; z-index: 100; pointer-events: none; display: flex; align-items: center; justify-content: center; opacity: 0; }
     #lens::before { content: ''; width: 20px; height: 20px; border-radius: 50%; background: #000; transition: .7s; }
-    #lens.show { opacity: 1; }
-    #lens.show::before { width: 250vmax; height: 250vmax; }
-    #lens .lens-text { position: absolute; font-size: 14px; letter-spacing: 3px; color: #ff4d5a; opacity: 0; }
-    #lens.show .lens-text { opacity: 1; }
+    #lens.show { opacity: 1; } #lens.show::before { width: 250vmax; height: 250vmax; }
+    #lens .lens-text { position: absolute; font-size: 14px; letter-spacing: 3px; color: #ff4d5a; opacity: 0; } #lens.show .lens-text { opacity: 1; }
     @media (max-width: 600px) { .hero { padding: 80px 16px 110px 16px; } .hero h1 { font-size: 44px; } nav .links a:not(.contact) { display: none; } .viewfinder { inset: 12px 12px 110px 12px; } .hero-content { margin-left: 0; padding: 0 10px 14px 10px; } .copyright { margin-left: 0; padding: 14px 10px 0 10px; } .slide-item { width: 108px; } .slide-item button { height: 70px; } }
   </style>
 </head>
@@ -69,10 +62,11 @@
   <nav>
     <div class="logo">📷</div>
     <div class="links">
-      <a href="about.html" class="page-link">ABOUT ME</a>
-      <a href="mil.html" class="page-link">MIL + EMTECH</a>
-      <a href="community.html" class="page-link">LIMPENGCO'S COMMUNITY</a>
-      <a href="contact.html" class="page-link contact">CONTACT ME</a>
+      <a href="about.html" class="page-link">ABOUT</a>
+      <a href="mil.html" class="page-link">MIL</a>
+      <a href="emtech.html" class="page-link">EMTECH</a>
+      <a href="gallery.html" class="page-link">GALLERY</a>
+      <a href="community.html" class="page-link contact">COMMUNITY & CONTACT</a>
     </div>
   </nav>
   <div class="hero" id="hero">
@@ -80,67 +74,41 @@
     <div class="hero-overlay"></div>
     <div class="grain"></div>
     <div class="leak"></div>
-    <div class="viewfinder">
-      <div class="corner c1"></div><div class="corner c2"></div><div class="corner c3"></div><div class="corner c4"></div>
-      <div class="rec">● REC</div><div class="iso">ISO 400 • f/1.8</div>
-    </div>
+    <div class="viewfinder"><div class="corner c1"></div><div class="corner c2"></div><div class="corner c3"></div><div class="corner c4"></div><div class="rec">● REC</div><div class="iso">ISO 400 • f/1.8</div></div>
     <div class="focus-box" id="focusBox" style="top: 32%; left: 50%;"></div>
     <div class="hero-content">
       <h1>LES YEUX<br>DE <i>SOF</i></h1>
       <p>Through the lens of time, turning little moments into stories worth a lifetime.<br><br>Hi, I'm <b>Princess Sofhia M. Badillo</b> - creative, cinematic, nostalgic. Welcome to my world, through my lens.</p>
-      <div class="btns"><button class="btn1" onclick="playFilm()">▶ EXPLORE ME</button></div>
+      <div><button class="btn1" onclick="playFilm()">▶ EXPLORE ME</button></div>
     </div>
     <div class="copyright">© 2026 LES YEUX DE SOF • PRINCESS SOFHIA M. BADILLO • ALL RIGHTS RESERVED</div>
   </div>
   <div class="drawer" id="drawer">
     <button class="drawer-handle" onclick="toggleDrawer()"><div class="bar"></div><span id="drawerLabel">SWIPE UP TO SEE GALLERY ↑</span></button>
-    <div class="strip" id="strip">
+    <div class="strip">
       <div class="slide-item"><button class="active" onclick="changeVideo('sof-bg.mp4', this)"><video src="sof-bg.mp4" muted loop playsinline preload="metadata"></video></button><div class="slide-caption">SOF • MAIN</div></div>
       <div class="slide-item"><button onclick="changeVideo('clip1.mp4', this)"><video src="clip1.mp4" muted loop playsinline preload="metadata"></video></button><div class="slide-caption">GOLDEN HOUR</div></div>
       <div class="slide-item"><button onclick="changeVideo('clip2.mp4', this)"><video src="clip2.mp4" muted loop playsinline preload="metadata"></video></button><div class="slide-caption">STREETS</div></div>
       <div class="slide-item"><button onclick="changeVideo('clip3.mp4', this)"><video src="clip3.mp4" muted loop playsinline preload="metadata"></video></button><div class="slide-caption">LIVED STORIES</div></div>
       <div class="slide-item"><button onclick="changeVideo('clip4.mp4', this)"><video src="clip4.mp4" muted loop playsinline preload="metadata"></video></button><div class="slide-caption">ARCHIVE</div></div>
-      <div class="slide-item"><button onclick="changeVideo('sof-bg.mp4', this)"><video src="sof-bg.mp4" muted loop playsinline preload="metadata"></video></button><div class="slide-caption">BEHIND THE SCENES</div></div>
-      <div class="slide-item"><button onclick="changeVideo('clip1.mp4', this)"><video src="clip1.mp4" muted loop playsinline preload="metadata"></video></button><div class="slide-caption">CANDID</div></div>
-      <div class="slide-item"><button onclick="changeVideo('clip2.mp4', this)"><video src="clip2.mp4" muted loop playsinline preload="metadata"></video></button><div class="slide-caption">FILM GRAIN</div></div>
-      <div class="slide-item"><button onclick="changeVideo('clip3.mp4', this)"><video src="clip3.mp4" muted loop playsinline preload="metadata"></video></button><div class="slide-caption">QUIET MOMENTS</div></div>
-      <div class="slide-item"><button onclick="changeVideo('clip4.mp4', this)"><video src="clip4.mp4" muted loop playsinline preload="metadata"></video></button><div class="slide-caption">MEMORIES</div></div>
     </div>
   </div>
   <div id="lens"><div class="lens-text">LES YEUX DE SOF</div></div>
   <script>
-    var vidList = ['sof-bg.mp4','clip1.mp4','clip2.mp4','clip3.mp4','clip4.mp4','sof-bg.mp4','clip1.mp4','clip2.mp4','clip3.mp4','clip4.mp4'];
+    var vidList = ['sof-bg.mp4','clip1.mp4','clip2.mp4','clip3.mp4','clip4.mp4'];
     var current = 0; var isPlaying = false; var heroVideo = document.getElementById('heroVideo');
     function saveBg(src) { localStorage.setItem('sof_bg', src); }
-    function doFocus(x,y) {
-      var box = document.getElementById('focusBox'); var hero = document.getElementById('hero'); var rect = hero.getBoundingClientRect();
-      box.style.left = ((x-rect.left)/rect.width*100)+'%'; box.style.top = ((y-rect.top)/rect.height*100)+'%';
-      box.classList.remove('hidden'); box.classList.remove('pulsing'); void box.offsetWidth; box.classList.add('pulsing');
-      heroVideo.classList.add('focusing'); setTimeout(function(){ heroVideo.classList.remove('focusing'); },500);
-      clearTimeout(box._t); box._t = setTimeout(function(){ box.classList.add('hidden'); },1800);
-    }
-    window.addEventListener('load', function() {
-      var box = document.getElementById('focusBox'); box.classList.add('pulsing');
-      setTimeout(function(){ box.classList.add('hidden'); },2200);
-    });
+    function doFocus(x,y) { var box = document.getElementById('focusBox'); var hero = document.getElementById('hero'); var rect = hero.getBoundingClientRect(); box.style.left = ((x-rect.left)/rect.width*100)+'%'; box.style.top = ((y-rect.top)/rect.height*100)+'%'; box.classList.remove('hidden'); box.classList.remove('pulsing'); void box.offsetWidth; box.classList.add('pulsing'); heroVideo.classList.add('focusing'); setTimeout(function(){ heroVideo.classList.remove('focusing'); },500); clearTimeout(box._t); box._t = setTimeout(function(){ box.classList.add('hidden'); },1800); }
+    window.addEventListener('load', function() { var box = document.getElementById('focusBox'); box.classList.add('pulsing'); setTimeout(function(){ box.classList.add('hidden'); },2200); });
     document.getElementById('hero').addEventListener('click', function(e) { if (e.target.closest('.btn1')) return; doFocus(e.clientX, e.clientY); });
-    function changeVideo(src, el) {
-      heroVideo.classList.add('focusing'); heroVideo.style.opacity = 0.3;
-      saveBg(src);
-      setTimeout(function() { heroVideo.src = src; heroVideo.play(); heroVideo.style.opacity = 1; setTimeout(function(){ heroVideo.classList.remove('focusing'); },400); },350);
-      document.querySelectorAll('.strip button').forEach(function(b){ b.classList.remove('active'); }); if (el) el.classList.add('active');
-    }
+    function changeVideo(src, el) { heroVideo.classList.add('focusing'); heroVideo.style.opacity = 0.3; saveBg(src); setTimeout(function() { heroVideo.src = src; heroVideo.play(); heroVideo.style.opacity = 1; setTimeout(function(){ heroVideo.classList.remove('focusing'); },400); },350); document.querySelectorAll('.strip button').forEach(function(b){ b.classList.remove('active'); }); if (el) el.classList.add('active'); }
     var drawer = document.getElementById('drawer'); var label = document.getElementById('drawerLabel');
     function toggleDrawer() { drawer.classList.toggle('open'); label.textContent = drawer.classList.contains('open') ? 'TAP TO HIDE ↓' : 'SWIPE UP TO SEE GALLERY ↑'; if (drawer.classList.contains('open')) { document.querySelectorAll('.strip video').forEach(function(v){ v.play(); }); } }
     drawer.addEventListener('mouseenter', function(){ drawer.classList.add('open'); label.textContent='TAP TO HIDE ↓'; document.querySelectorAll('.strip video').forEach(function(v){ v.play(); }); });
     drawer.addEventListener('mouseleave', function(){ drawer.classList.remove('open'); label.textContent='SWIPE UP TO SEE GALLERY ↑'; });
     var startY=0; drawer.addEventListener('touchstart', function(e){ startY=e.touches[0].clientY; }, {passive:true});
     drawer.addEventListener('touchend', function(e){ var endY=e.changedTouches[0].clientY; if (startY-endY>40){ drawer.classList.add('open'); document.querySelectorAll('.strip video').forEach(function(v){ v.play(); }); } if (endY-startY>40){ drawer.classList.remove('open'); } }, {passive:true});
-    function playFilm() {
-      if (isPlaying) return; isPlaying=true; drawer.classList.add('open');
-      var btn=document.querySelector('.btn1'); btn.textContent='● PLAYING FILM...'; var steps=0; var slides=document.querySelectorAll('.strip button');
-      var timer=setInterval(function(){ current=(current+1)%vidList.length; changeVideo(vidList[current], slides[current]); doFocus(window.innerWidth/2, window.innerHeight*0.3); steps++; if (steps>=5){ clearInterval(timer); isPlaying=false; btn.textContent='▶ EXPLORE ME'; } },3000);
-    }
+    function playFilm() { if (isPlaying) return; isPlaying=true; drawer.classList.add('open'); var btn=document.querySelector('.btn1'); btn.textContent='● PLAYING FILM...'; var steps=0; var slides=document.querySelectorAll('.strip button'); var timer=setInterval(function(){ current=(current+1)%vidList.length; changeVideo(vidList[current], slides[current]); doFocus(window.innerWidth/2, window.innerHeight*0.3); steps++; if (steps>=5){ clearInterval(timer); isPlaying=false; btn.textContent='▶ EXPLORE ME'; } },3000); }
     document.querySelectorAll('.page-link').forEach(function(link){ link.addEventListener('click', function(e){ e.preventDefault(); var href=this.getAttribute('href'); var lens=document.getElementById('lens'); lens.classList.add('show'); setTimeout(function(){ window.location.href=href; },700); }); });
   </script>
 </body>

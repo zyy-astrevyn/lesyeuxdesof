@@ -1,21 +1,18 @@
-<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>EmTech | les yeux de sof</title>
-<style>*{margin:0;padding:0;box-sizing:border-box}body{background:#0a0a0a;color:#f5f5f5;font-family:Georgia,serif}header{padding:25px;text-align:center;border-bottom:1px solid #222}nav{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px}nav a{color:#fff;text-decoration:none;border:1px solid #333;padding:8px 12px;border-radius:20px;font-size:13px;font-family:Arial}.wrap{max-width:850px;margin:auto;padding:25px}.card{background:#141414;border:1px solid #222;padding:22px;border-radius:14px;margin-bottom:20px}.card h3{color:#c1121f;font-family:Arial}.card img{width:100%;height:240px;object-fit:cover;border-radius:10px;margin:12px 0}.card p{font-family:Arial;line-height:1.6;color:#ddd;font-size:14px}footer{text-align:center;padding:30px;font-size:12px;color:#888;font-family:Arial}</style></head><body>
-<header>SCENE 03 — EMTECH EPORTFOLIO<nav><a href="index.html">Home</a><a href="about.html">About</a><a href="mil.html">MIL</a><a href="emtech.html">EmTech</a><a href="gallery.html">Gallery</a><a href="community.html">Community</a><a href="contact.html">Contact</a></nav></header>
-<div class="wrap">
-<p style="font-family:Arial;color:#aaa;text-align:center;margin-bottom:20px">Empowerment Technologies — Digital skills + creativity.</p>
-
-<div class="card"><h3>1. DESIGN YOUR ICT SOLUTION</h3><img src="https://via.placeholder.com/800x400"><p><b>Knowledge / Skills:</b> We learned how to plan an ICT solution from identifying a real learning problem to mapping out how it works, its benefits, possible risks, and responsible use.</p><br><p><b>Challenges:</b> Explaining a technical idea like a JavaScript probability simulation in simple terms was challenging, so we broke each part down step by step and connected it clearly to the problem and solution.</p><br><p><b>Digital Skills & Creativity:</b> It helped us build digital problem-solving skills while creatively turning a probability learning tool into an interactive and engaging concept.</p></div>
-
-<div class="card"><h3>2. GROUP INVESTIGATION (Piktochart)</h3><img src="https://via.placeholder.com/800x400"><p><b>Knowledge / Skills:</b> We learned how to evaluate an online tool by examining what Piktochart is, its main purpose, who uses it, its key features, and risks like privacy and internet dependence.</p><br><p><b>Challenges:</b> Finding accurate facts and fitting all six guide points without crowding the report was tough, so we split the tasks and put each point into clear, simple words.</p><br><p><b>Digital Skills & Creativity:</b> It sharpened our digital research skills and showed us how to creatively organize platform details so they are easy for others to understand.</p></div>
-
-<div class="card"><h3>3. ROLEPLAY (Topic: Research)</h3><img src="https://via.placeholder.com/800x400"><p><b>Knowledge / Skills:</b> We learned how important proper research skills, honest planning, and verifying online information are when coming up with a feasible study title.</p><br><p><b>Challenges:</b> Planning the scenes and showing realistic mistakes like weak sources or shortcuts without making it confusing was challenging, so we mapped out the flow together and kept our message clear and practical.</p><br><p><b>Digital Skills & Creativity:</b> It helped us creatively act out a relatable research situation while building smarter habits for finding and checking reliable online information.</p></div>
-
-<div class="card"><h3>4. MAIL MERGING</h3><img src="https://via.placeholder.com/800x400"><p><b>Knowledge / Skills:</b> We learned how mail merge in word processing automates personalized documents and labels like letters, envelopes, and labels using the Mailings tab and Start Mail Merge options.</p><br><p><b>Challenges:</b> Following the exact steps from Mailings to Start Mail Merge and selecting the right format like Labels without mixing up the options was tricky, so we carefully traced each step and tested the process together.</p><br><p><b>Digital Skills & Creativity:</b> It improved our practical productivity skills in document automation and showed us how to create clean, organized labels and merged layouts efficiently.</p></div>
-
-<div class="card"><h3>5. SHEET / EXCEL FORMULA</h3><img src="https://via.placeholder.com/800x400"><p><b>Knowledge / Skills:</b> We learned how to apply spreadsheet formulas like SUM, AVERAGE, COUNT, and IF during a hands-on activity to compute and analyze data automatically instead of solving everything manually.</p><br><p><b>Challenges:</b> Typing the exact formula syntax and selecting the right cell ranges without getting #ERROR! or #VALUE! results took careful focus, so we checked the formula bar closely and practiced each function step by step.</p><br><p><b>Digital Skills & Creativity:</b> It improved our practical spreadsheet skills for organizing and processing data efficiently while letting us design neat, well-structured tables that are easy to read.</p></div>
-
-<div class="card"><h3>6. WIX WEBSITE</h3><img src="https://via.placeholder.com/800x400"><p><b>Knowledge / Skills:</b> We learned how to build and structure a website on Wix by arranging layouts, sections, text, and visuals to fit a clear purpose and audience.</p><br><p><b>Challenges:</b> Picking the right layout and keeping the page clean without overcrowding it was challenging, especially since the site felt a bit laggy, so we just needed patience and adjusted each section step by step until the design felt balanced.</p><br><p><b>Digital Skills & Creativity:</b> It improved our practical web design skills on Wix while letting us creatively shape how our site looks and communicates ideas online.</p></div>
-
-</div>
-<footer>© 2026 Princess Sofhia M. Badillo. All Rights Reserved.</footer></body></html>
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EmTech | les yeux de sof</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { background: #0a0a0a; color: #f5f5f5; font-family: Georgia, serif; overflow-x: hidden; }
+    .bg-wrap { position: fixed; inset: 0; z-index: -2; overflow: hidden; background: #000; }
+    .bg-wrap img, .bg-wrap video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .6s; }
+    .bg-wrap img.show, .bg-wrap video.show { opacity: 1; }
+    .bg-wrap img.panning { animation: pan 18s ease-in-out infinite alternate; }
+    @keyframes pan { from { object-position: 20% center; } to { object-position: 80% center; } }
+    .bg-overlay { position: fixed; inset: 0; z-index: -1; background: rgba(0,0,0,.78); }
+    header { padding: 25px; text-align: center; border-bottom: 1px solid #222; background: rgba(0,0,0,.55); backdrop-filter: blur(8px); position: relative; z-index: 2; }
+    header .scene { font-size: 22px; letter-spacing: 2px; }
+    nav { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap

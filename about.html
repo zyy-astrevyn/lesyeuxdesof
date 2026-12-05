@@ -1,15 +1,150 @@
-<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>About | les yeux de sof</title>
-<style>*{margin:0;padding:0;box-sizing:border-box}body{background:#0a0a0a;color:#f5f5f5;font-family:Georgia,serif}header{padding:25px;text-align:center;border-bottom:1px solid #222}nav{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px}nav a{color:#fff;text-decoration:none;border:1px solid #333;padding:8px 12px;border-radius:20px;font-size:13px;font-family:Arial}nav a:hover{background:#c1121f}.wrap{max-width:850px;margin:auto;padding:25px;display:grid;grid-template-columns:1fr 1.3fr;gap:25px}@media(max-width:700px){.wrap{grid-template-columns:1fr}}.left img{width:100%;height:420px;object-fit:cover;border:3px solid #fff}.card{border:1px solid #333;padding:20px;border-radius:12px;margin-bottom:18px}.card h3{color:#c1121f;font-family:Arial;margin-bottom:8px} .card p{font-family:Arial;line-height:1.6;color:#ddd;font-size:14px} footer{text-align:center;padding:30px;font-size:12px;color:#888;font-family:Arial}</style></head><body>
-<header>SCENE 01 — ABOUT ME<nav><a href="index.html">Home</a><a href="about.html">About</a><a href="mil.html">MIL</a><a href="emtech.html">EmTech</a><a href="gallery.html">Gallery</a><a href="community.html">Community</a><a href="contact.html">Contact</a></nav></header>
-<div class="wrap">
-<div class="left"><!-- PALITAN: PROFILE PIC --><img src="https://via.placeholder.com/400x500"><p style="text-align:center;font-family:Arial;font-size:12px;color:#aaa;margin-top:10px">Princess Sofhia M. Badillo<br>STEM 12 - J. LIMPENGCO</p></div>
-<div>
-<div class="card"><h3>WHO IS SOF?</h3><p>I'm someone who loves capturing moments, appreciating little details, and finding beauty in ordinary things. I enjoy creativity, photography, and anything that allows me to express myself.</p></div>
-<div class="card"><h3>INTERESTS</h3><p>photography, films, cinematography, art, music, and exploring creative ideas</p></div>
-<div class="card"><h3>HOBBIES</h3><p>taking pictures, watching movies, listening to music, and collecting memories</p></div>
-<div class="card"><h3>SKILLS / TALENTS</h3><p>creativity, attention to detail, writing films</p></div>
-<div class="card"><h3>MY DREAM — GOALS</h3><p>My number one goal is to become a nurse someday. It's something I genuinely want to pursue, not just for myself but also to make a difference in other people's lives. And if given the chance after that, I'd also love to explore filmmaking, create stories, and capture moments na parang every little detail has its own scene.</p></div>
-<div class="card"><h3>WHAT I WANT YOU TO REMEMBER</h3><p>As someone who finds beauty in the simplest things and sees the world in a different perspective. When you open my portfolio, I want you to feel like you're watching a film or looking through someone's memories.</p></div>
-</div></div>
-<footer>© 2026 Princess Sofhia M. Badillo. All Rights Reserved.</footer></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Me | les yeux de sof</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: Georgia, serif; color: #fff; background: #000; overflow-x: hidden; }
+    a { text-decoration: none; color: #fff; }
+    button { cursor: pointer; }
+
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 20;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 16px 20px;
+      background: linear-gradient(to bottom, rgba(0,0,0,.9), transparent);
+      font-family: Arial, sans-serif;
+    }
+    nav .links { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+    nav .links a { font-size: 11px; letter-spacing: 1px; color: #ddd; }
+    nav .contact { background: #c67c4a; padding: 8px 14px; border-radius: 20px; font-weight: bold; }
+
+    .hero { position: relative; min-height: 58vh; display: flex; flex-direction: column; justify-content: flex-end; padding: 110px 20px 30px; overflow: hidden; }
+    .hero-bg {
+      position: absolute; inset: 0; z-index: 0;
+      background-image: linear-gradient(to bottom, rgba(0,0,0,.3), rgba(0,0,0,.92)), url('sof-bg.jpg');
+      background-size: cover; background-position: center;
+      transition: opacity .6s;
+      animation: pan 22s ease-in-out infinite alternate;
+    }
+    @keyframes pan { from { background-position: 20% center; } to { background-position: 80% center; } }
+    .hero-content { position: relative; z-index: 2; }
+    .hero h1 { font-size: 54px; line-height: .9; }
+    .hero h1 i { color: #d78a4a; }
+    .hero p { font-family: Arial, sans-serif; color: #ddd; line-height: 1.6; max-width: 520px; margin: 12px 0; font-size: 14px; }
+
+    .wrap { max-width: 1000px; margin: 0 auto; padding: 24px 20px 170px; }
+    .profile { display: grid; grid-template-columns: 1fr 1.2fr; gap: 16px; }
+    .profile img { width: 100%; height: 420px; object-fit: cover; border-radius: 20px; }
+    .card { background: #111; border: 1px solid #222; border-radius: 18px; padding: 20px; }
+    .card h3 { font-size: 20px; margin-bottom: 8px; }
+    .card p { font-family: Arial; font-size: 13px; color: #bbb; line-height: 1.7; }
+    .info { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    .info span { font-family: Arial; font-size: 11px; letter-spacing: 1px; background: linear-gradient(135deg,#e8a06a,#c67c4a); padding: 8px 12px; border-radius: 20px; font-weight: bold; }
+    .info span.o { background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.3); font-weight: 400; }
+
+    .float-wrap { position: fixed; bottom: 0; left: 0; right: 0; z-index: 15; padding: 12px 14px; background: linear-gradient(to top, rgba(0,0,0,.95), transparent); }
+    .float-label { font-family: Arial; font-size: 10px; letter-spacing: 2px; color: #bbb; margin-bottom: 8px; }
+    .float-row { display: flex; gap: 12px; overflow-x: auto; }
+    .slide { flex: 0 0 auto; width: 118px; height: 74px; border-radius: 16px; position: relative; overflow: hidden; border: none; padding: 0; }
+    .slide img { width: 100%; height: 100%; object-fit: cover; }
+    .slide span { position: absolute; inset: 0; display: flex; align-items: flex-end; padding: 8px; font-family: Arial; font-size: 10px; background: linear-gradient(to top, rgba(0,0,0,.8), transparent); }
+    .slide.active { transform: translateY(-8px) scale(1.05); outline: 2px solid #e8a06a; outline-offset: 2px; }
+
+    #lens { position: fixed; inset: 0; z-index: 100; pointer-events: none; display: flex; align-items: center; justify-content: center; opacity: 0; }
+    #lens::before { content: ''; width: 20px; height: 20px; border-radius: 50%; background: #000; transition: .7s; }
+    #lens.show { opacity: 1; }
+    #lens.show::before { width: 250vmax; height: 250vmax; }
+    #lens .lens-text { position: absolute; font-family: Georgia, serif; font-size: 14px; letter-spacing: 3px; color: #c67c4a; opacity: 0; }
+    #lens.show .lens-text { opacity: 1; }
+
+    @media (max-width: 600px) {
+      .hero h1 { font-size: 40px; }
+      .profile { grid-template-columns: 1fr; }
+      .profile img { height: 320px; }
+      nav .links a:not(.contact) { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="logo">📷</div>
+    <div class="links">
+      <a href="index.html" class="page-link">HOME</a>
+      <a href="mil.html" class="page-link">MIL PORTFOLIO</a>
+      <a href="emtech.html" class="page-link">EMTECH PORTFOLIO</a>
+      <a href="community.html" class="page-link">COMMUNITY</a>
+      <a href="contact.html" class="page-link contact">CONTACT ME</a>
+    </div>
+  </nav>
+
+  <div class="hero">
+    <div class="hero-bg" id="heroBg"></div>
+    <div class="hero-content">
+      <h1>ABOUT<br><i>ME</i></h1>
+      <p>The girl behind the lens. Creative, cinematic, nostalgic - turning little moments into stories worth a lifetime.</p>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="profile">
+      <img src="sof-bg.jpg">
+      <div class="card">
+        <h3>Princess Sofhia M. Badillo</h3>
+        <p>Hi, I'm Sof! I love capturing streets, faces, and quiet moments. For me, photography is not just taking pictures - it's keeping memories alive.</p>
+        <div class="info">
+          <span>STEM 12 - J. LIMPENGCO</span>
+          <span class="o">CREATIVE • CINEMATIC</span>
+          <span class="o">NOSTALGIC STORYTELLER</span>
+          <span class="o">PHOTOGRAPHY • FILM</span>
+        </div>
+        <p style="margin-top: 16px;">
+          ✦ Favorite: Golden hour, film grain, candid shots<br>
+          ✦ Currently: Exploring MIL & EmTech storytelling<br>
+          ✦ Dream: To make films that feel like memories
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div class="float-wrap">
+    <div class="float-label">THROUGH HER LENS — TAP TO CHANGE THE VIEW ↺</div>
+    <div class="float-row">
+      <button class="slide active" onclick="changeBg('sof-bg.jpg', this)"><img src="sof-bg.jpg"><span>MAIN • SOF</span></button>
+      <button class="slide" onclick="changeBg('capture1.jpg', this)"><img src="capture1.jpg"><span>FILM STILLS</span></button>
+      <button class="slide" onclick="changeBg('capture2.jpg', this)"><img src="capture2.jpg"><span>STREETS</span></button>
+      <button class="slide" onclick="changeBg('capture3.jpg', this)"><img src="capture3.jpg"><span>LIVED STORIES</span></button>
+      <button class="slide" onclick="changeBg('capture4.jpg', this)"><img src="capture4.jpg"><span>ARCHIVE</span></button>
+    </div>
+  </div>
+
+  <div id="lens"><div class="lens-text">LES YEUX DE SOF</div></div>
+
+  <script>
+    function changeBg(src, el) {
+      var bg = document.getElementById('heroBg');
+      bg.style.opacity = 0;
+      setTimeout(function() {
+        bg.style.backgroundImage = "linear-gradient(to bottom, rgba(0,0,0,.3), rgba(0,0,0,.92)), url('" + src + "')";
+        bg.style.opacity = 1;
+      }, 300);
+      document.querySelectorAll('.slide').forEach(function(s) { s.classList.remove('active'); });
+      el.classList.add('active');
+    }
+
+    document.querySelectorAll('.page-link').forEach(function(link) {
+      link.addEventListener('click', function(e) {
+        e.preventDefault();
+        var href = this.getAttribute('href');
+        var lens = document.getElementById('lens');
+        lens.classList.add('show');
+        setTimeout(function() { window.location.href = href; }, 700);
+      });
+    });
+  </script>
+
+</body>
+</html>

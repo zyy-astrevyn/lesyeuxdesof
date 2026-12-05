@@ -1,13 +1,176 @@
-<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Community | les yeux de sof</title>
-<style>*{margin:0;padding:0;box-sizing:border-box}body{background:#0a0a0a;color:#f5f5f5;font-family:Georgia,serif}header{padding:25px;text-align:center;border-bottom:1px solid #222}nav{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px}nav a{color:#fff;text-decoration:none;border:1px solid #333;padding:8px 12px;border-radius:20px;font-size:13px;font-family:Arial}.wrap{max-width:750px;margin:auto;padding:25px}.card{background:#141414;border:1px solid #222;padding:22px;border-radius:14px}.card a{display:block;background:#0a0a0a;border:1px solid #333;padding:14px;border-radius:10px;margin:10px 0;text-decoration:none;color:#fff;font-family:Arial;font-weight:700}.card a:hover{border-color:#c1121f}footer{text-align:center;padding:30px;font-size:12px;color:#888;font-family:Arial}</style></head><body>
-<header>SCENE 05 — COMMUNITY<nav><a href="index.html">Home</a><a href="about.html">About</a><a href="mil.html">MIL</a><a href="emtech.html">EmTech</a><a href="gallery.html">Gallery</a><a href="community.html">Community</a><a href="contact.html">Contact</a></nav></header>
-<div class="wrap"><div class="card"><h2 style="color:#c1121f;font-family:Arial">CAST & COMMUNITY</h2><p style="font-family:Arial;color:#aaa;margin:10px 0">Check out my classmates' ePortfolios too!</p>
-<!-- TO BE FOLLOWED: PALITAN PAG NAG-SEND NA SI SOF NG 5 CLASSMATES -->
-<a href="[LINK 1]">🎬 [NAME 1] — Visit their ePortfolio →</a>
-<a href="[LINK 2]">🎬 [NAME 2] — Visit their ePortfolio →</a>
-<a href="[LINK 3]">🎬 [NAME 3] — Visit their ePortfolio →</a>
-<a href="[LINK 4]">🎬 [NAME 4] — Visit their ePortfolio →</a>
-<a href="[LINK 5]">🎬 [NAME 5] — Visit their ePortfolio →</a>
-</div></div>
-<footer>© 2026 Princess Sofhia M. Badillo. All Rights Reserved.</footer></body></html>
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Community & Contact | les yeux de sof</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { background: #0a0a0a; color: #f5f5f5; font-family: Georgia, serif; overflow-x: hidden; }
+
+    .bg-video { position: fixed; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; }
+    .bg-overlay { position: fixed; inset: 0; z-index: -1; background: rgba(0,0,0,.82); }
+
+    .back { display: inline-block; margin: 18px 0 0 25px; font-family: Arial; font-size: 12px; letter-spacing: 1px; color: #fff; text-decoration: none; border: 1px solid rgba(255,255,255,.3); background: rgba(255,255,255,.08); padding: 8px 14px; border-radius: 20px; }
+    .back:hover { background: #c1121f; border-color: #c1121f; }
+
+    header { padding: 12px 25px 20px; text-align: center; border-bottom: 1px solid #222; background: rgba(0,0,0,.55); backdrop-filter: blur(8px); position: relative; z-index: 10; }
+    header .scene { font-size: 22px; letter-spacing: 3px; }
+    header p { font-family: Arial; font-size: 13px; color: #aaa; margin-top: 6px; }
+    nav { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-top: 14px; }
+    nav a { color: #fff; text-decoration: none; border: 1px solid rgba(255,255,255,.25); background: rgba(255,255,255,.08); padding: 9px 15px; border-radius: 20px; font-size: 13px; font-family: Arial; transition: .3s; }
+    nav a:hover, nav a.active { background: #c1121f; border-color: #c1121f; box-shadow: 0 6px 18px rgba(193,18,31,.5); }
+
+    .wrap { max-width: 900px; margin: auto; padding: 25px; position: relative; z-index: 2; }
+
+    /* END CREDITS - OVERDESIGN */
+    .credits { text-align: center; padding: 30px 20px 10px; }
+    .credits .small { font-family: Arial; font-size: 10px; letter-spacing: 4px; color: #c1121f; }
+    .credits h2 { font-size: 48px; line-height: .95; margin: 10px 0; font-weight: 400; }
+    .credits h2 i { color: #ff4d5a; }
+    .credits p { font-family: Arial; font-size: 13px; color: #bbb; line-height: 1.7; max-width: 600px; margin: 0 auto; }
+
+    /* CASTS */
+    .section-title { font-family: Arial; font-size: 11px; letter-spacing: 3px; color: #888; text-align: center; margin: 30px 0 14px; }
+    .casts { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+    .cast { background: rgba(20,20,20,.85); border: 1px solid #222; border-radius: 16px; padding: 18px; text-align: center; backdrop-filter: blur(6px); transition: .3s; }
+    .cast:hover { border-color: #c1121f; transform: translateY(-3px); box-shadow: 0 12px 30px rgba(193,18,31,.3); }
+    .cast .avatar { width: 70px; height: 70px; border-radius: 50%; object-fit: cover; border: 2px solid #c1121f; margin: 0 auto 10px; display: block; background: #333; }
+    .cast h3 { font-size: 16px; }
+    .cast .role { font-family: Arial; font-size: 10px; letter-spacing: 2px; color: #ff4d5a; margin: 6px 0; }
+    .cast p { font-family: Arial; font-size: 12px; color: #bbb; line-height: 1.6; }
+
+    /* COMMUNITY */
+    .community-card { background: rgba(20,20,20,.85); border: 1px solid #222; border-radius: 16px; padding: 22px; margin-top: 8px; }
+    .community-card h3 { color: #c1121f; font-family: Arial; margin-bottom: 8px; }
+    .community-card p { font-family: Arial; font-size: 14px; color: #ddd; line-height: 1.7; }
+    .community-pills { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+    .community-pills span { font-family: Arial; font-size: 11px; background: #222; border: 1px solid #333; padding: 8px 12px; border-radius: 20px; color: #ddd; }
+
+    /* CONTACT - KASAMA NA DITO */
+    .contact-box { background: rgba(193,18,31,.12); border: 1px solid rgba(193,18,31,.5); border-radius: 20px; padding: 26px; margin-top: 30px; text-align: center; }
+    .contact-box h2 { font-size: 32px; line-height: 1; }
+    .contact-box h2 i { color: #ff4d5a; }
+    .contact-box p { font-family: Arial; font-size: 13px; color: #ddd; margin: 10px auto 18px; max-width: 520px; line-height: 1.7; }
+    .contact-form { max-width: 520px; margin: 0 auto; text-align: left; }
+    .contact-form label { font-family: Arial; font-size: 11px; letter-spacing: 2px; color: #bbb; }
+    .contact-form input, .contact-form textarea { width: 100%; margin: 8px 0 14px; background: #000; border: 1px solid #333; border-radius: 12px; padding: 13px; color: #fff; font-family: Arial; font-size: 14px; }
+    .contact-form input:focus, .contact-form textarea:focus { border-color: #c1121f; outline: none; }
+    .btn1 { width: 100%; background: #c1121f; border: none; padding: 14px; border-radius: 30px; color: #fff; font-weight: bold; font-family: Arial; cursor: pointer; }
+    .btn1:hover { background: #ff1e2d; }
+    .socials { display: flex; gap: 10px; justify-content: center; margin-top: 16px; flex-wrap: wrap; }
+    .socials a { font-family: Arial; font-size: 12px; padding: 10px 16px; border-radius: 20px; border: 1px solid #333; background: #111; color: #fff; text-decoration: none; }
+    .socials a:hover { border-color: #c1121f; background: #c1121f; }
+
+    .the-end { text-align: center; padding: 36px 20px 10px; }
+    .the-end .big { font-size: 44px; letter-spacing: 4px; }
+    .the-end p { font-family: Arial; font-size: 12px; color: #888; margin-top: 8px; line-height: 1.7; }
+
+    footer { text-align: center; padding: 20px; font-size: 12px; color: #888; font-family: Arial; }
+
+    @media (max-width: 700px) {
+      .casts { grid-template-columns: 1fr; }
+      .credits h2 { font-size: 34px; }
+      .wrap { padding: 20px; }
+      header { padding: 12px 12px 18px; }
+      nav a { padding: 8px 11px; font-size: 12px; }
+      .back { margin-left: 16px; }
+    }
+  </style>
+</head>
+<body>
+
+  <video class="bg-video" autoplay muted loop playsinline poster="sof-bg.jpg"><source src="sof-bg.mp4" type="video/mp4"></video>
+  <div class="bg-overlay"></div>
+
+  <a class="back" href="index.html">← BACK TO HOME</a>
+
+  <header>
+    <div class="scene">END CREDITS — COMMUNITY & CONTACT</div>
+    <p>Not just classmates — a community. And the story continues with you.</p>
+    <nav>
+      <a href="about.html">About</a>
+      <a href="mil.html">MIL</a>
+      <a href="emtech.html">EmTech</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="community.html" class="active">Community & Contact</a>
+    </nav>
+  </header>
+
+  <div class="wrap">
+
+    <!-- END CREDITS -->
+    <div class="credits">
+      <div class="small">LES YEUX DE SOF PRESENTS</div>
+      <h2>CASTS &<br><i>COMMUNITY</i></h2>
+      <p>Every film needs its people. This one is made of classmates, friends, and a community that made every scene worth remembering.</p>
+    </div>
+
+    <div class="section-title">— STARRING —</div>
+    <div class="casts">
+      <div class="cast">
+        <img class="avatar" src="https://via.placeholder.com/150">
+        <h3>Princess Sofhia M. Badillo</h3>
+        <div class="role">DIRECTOR • SOF</div>
+        <p>Creative, cinematic, nostalgic. The girl behind the lens.</p>
+      </div>
+      <div class="cast">
+        <img class="avatar" src="https://via.placeholder.com/150">
+        <h3>STEM 12 - J. Limpengco</h3>
+        <div class="role">ENSEMBLE CAST</div>
+        <p>Classmates who made every group work, every shoot, feel like a film.</p>
+      </div>
+      <div class="cast">
+        <img class="avatar" src="https://via.placeholder.com/150">
+        <h3>You — The Viewer</h3>
+        <div class="role">SPECIAL APPEARANCE</div>
+        <p>Thank you for watching. This portfolio is for you, too.</p>
+      </div>
+    </div>
+
+    <!-- COMMUNITY -->
+    <div class="section-title">— LIMPENGCO'S COMMUNITY —</div>
+    <div class="community-card">
+      <h3>Our Class Moments</h3>
+      <p>Candid moments from our class — group works, presentations, and the small joys in between. These are the scenes we didn't plan, but we remember the most.</p>
+      <div class="community-pills">
+        <span>📸 CLASS MOMENTS</span>
+        <span>🎬 GROUP PROJECTS</span>
+        <span>💛 COMMUNITY PROJECT</span>
+        <span>✨ MEMORIES</span>
+      </div>
+      <p style="font-size: 12px; color: #888; margin-top: 14px;">Palitan mo ng totoong community pics / kwento ni Sof dito.</p>
+    </div>
+
+    <!-- CONTACT - KASAMA NA -->
+    <div class="contact-box">
+      <h2>CONTACT<br><i>ME</i></h2>
+      <p>Let's keep in touch. Say hi, collaborate, or just share a story through the lens. I'd love to hear from you.</p>
+
+      <div class="contact-form">
+        <label>YOUR NAME</label>
+        <input placeholder="Your name">
+        <label>YOUR MESSAGE</label>
+        <textarea rows="4" placeholder="Hi Sof, I loved your portfolio..."></textarea>
+        <button class="btn1" onclick="alert('Thank you! Message sent through her lens ♡')">SEND MESSAGE →</button>
+      </div>
+
+      <div class="socials">
+        <a href="#">📷 INSTAGRAM</a>
+        <a href="#">🎵 TIKTOK</a>
+        <a href="#">✉️ EMAIL</a>
+      </div>
+      <p style="font-size: 12px; color: #aaa; margin-top: 14px;">Palitan mo yung # ng totoong Instagram / TikTok / Email ni Sof.</p>
+    </div>
+
+    <div class="the-end">
+      <div class="big">THE END ♡</div>
+      <p>Directed by Princess Sofhia M. Badillo<br>Filmed in the eyes of Sof</p>
+    </div>
+
+  </div>
+
+  <footer>© 2026 Princess Sofhia M. Badillo. All Rights Reserved.</footer>
+
+</body>
+</html>

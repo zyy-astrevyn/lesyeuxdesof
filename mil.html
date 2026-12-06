@@ -1,214 +1,206 @@
 <!DOCTYPE html>
 <html>
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>MIL | les yeux de sof</title>
-  <style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MIL | les yeux de sof</title>
+<style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
-    body { background: #0a0a0a; color: #f5f5f5; font-family: Georgia, serif; overflow-x: hidden; }
-    .bg-wrap { position: fixed; inset: 0; z-index: -2; overflow: hidden; background: #111; transition: filter .6s; }
-    .bg-wrap img, .bg-wrap video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .7s ease, filter .6s ease; }
-    .bg-wrap img.show, .bg-wrap video.show { opacity: 1; }
-    .bg-wrap.focusing { filter: blur(12px) brightness(1.15); }
-    .bg-wrap img.panning { animation: pan 18s ease-in-out infinite alternate; }
-    @keyframes pan { from { object-position: 20% center; } to { object-position: 80% center; } }
-    .bg-overlay { position: fixed; inset: 0; z-index: -1; background: rgba(0,0,0,.78); }
-    .back { display: inline-block; margin: 18px 0 0 25px; font-family: Arial; font-size: 12px; color: #fff; text-decoration: none; border: 1px solid rgba(255,255,255,.3); background: rgba(255,255,255,.08); padding: 8px 14px; border-radius: 20px; }
-    .back:hover { background: #c1121f; border-color: #c1121f; }
-    header { padding: 12px 25px 25px; text-align: center; border-bottom: 1px solid #222; background: rgba(0,0,0,.55); backdrop-filter: blur(8px); position: relative; z-index: 2; }
-    header .scene { font-size: 22px; letter-spacing: 2px; }
-    nav { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-top: 14px; }
-    nav a { color: #fff; text-decoration: none; border: 1px solid rgba(255,255,255,.25); background: rgba(255,255,255,.08); padding: 9px 15px; border-radius: 20px; font-size: 13px; font-family: Arial; transition: .3s; }
-    nav a:hover, nav a.active { background: #c1121f; border-color: #c1121f; }
-    .wrap { max-width: 850px; margin: auto; padding: 25px; position: relative; z-index: 2; }
-    .intro { font-family: Arial; color: #aaa; text-align: center; margin-bottom: 20px; font-size: 14px; line-height: 1.6; }
-    .section-head { font-family: Arial; font-size: 11px; letter-spacing: 3px; color: #888; text-align: center; margin: 34px 0 14px; }
-    .section-head:first-of-type { margin-top: 6px; }
-    .section-head b { color: #c1121f; letter-spacing: 3px; }
-    .card { background: rgba(20,20,20,.88); border: 1px solid #222; padding: 22px; border-radius: 14px; margin-bottom: 22px; }
-    .card.in-view { border-color: #c1121f; box-shadow: 0 10px 30px rgba(193,18,31,.25); }
-    .card h3 { color: #c1121f; font-family: Arial; }
-    .card p { font-family: Arial; line-height: 1.6; color: #ddd; font-size: 14px; }
-    .main-pic { width: 100%; height: 280px; object-fit: cover; border-radius: 10px; margin: 12px 0 10px 0; display: block; background: #222; cursor: zoom-in; }
-    .strip { display: flex; gap: 10px; overflow-x: auto; padding: 4px 2px 6px 2px; scrollbar-width: none; }
-    .strip::-webkit-scrollbar { display: none; }
-    .strip button { flex: 0 0 auto; width: 92px; height: 62px; border: 2px solid transparent; border-radius: 10px; overflow: hidden; padding: 0; cursor: pointer; background: #000; }
-    .strip button img { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; }
-    .strip button.active { border-color: #c1121f; box-shadow: 0 0 0 2px #c1121f; }
-    .strip-label { font-family: Arial; font-size: 10px; letter-spacing: 2px; color: #888; margin: 2px 0 6px 0; }
-    .hint { font-family: Arial; font-size: 11px; color: #888; text-align: center; margin-top: 6px; }
-    .wo-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-    .wo { background: rgba(20,20,20,.88); border: 1px solid #222; border-radius: 14px; padding: 14px; text-align: center; }
-    .wo img { width: 100%; height: 180px; object-fit: cover; border-radius: 10px; cursor: zoom-in; background: #222; }
-    .wo b { font-family: Arial; font-size: 13px; display: block; margin-top: 10px; }
-    .wo span { font-family: Arial; font-size: 11px; color: #888; }
-    .lightbox { position: fixed; inset: 0; z-index: 100; background: rgba(0,0,0,.92); display: none; align-items: center; justify-content: center; flex-direction: column; padding: 20px; }
-    .lightbox.open { display: flex; }
-    .lightbox img { max-width: 92vw; max-height: 78vh; object-fit: contain; border-radius: 10px; box-shadow: 0 20px 60px rgba(0,0,0,.8); }
-    .lightbox .cap { font-family: Arial; font-size: 13px; color: #ddd; margin-top: 14px; text-align: center; }
-    .lightbox .close { position: absolute; top: 16px; right: 18px; width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(255,255,255,.4); background: rgba(255,255,255,.1); color: #fff; font-size: 20px; cursor: pointer; }
-    .lightbox .nav-btn { position: absolute; top: 50%; transform: translateY(-50%); width: 48px; height: 48px; border-radius: 50%; border: 1px solid rgba(255,255,255,.4); background: rgba(255,255,255,.1); color: #fff; font-size: 22px; cursor: pointer; }
-    .lightbox .prev { left: 14px; } .lightbox .next { right: 14px; }
-    footer { text-align: center; padding: 30px; font-size: 12px; color: #888; font-family: Arial; position: relative; z-index: 2; }
-    @media (max-width: 700px) {
-      .wrap { padding: 20px; }
-      .main-pic { height: auto; aspect-ratio: 16/9; object-fit: contain; background: #000; }
-      nav a { padding: 8px 11px; font-size: 12px; }
-      .wo-grid { grid-template-columns: 1fr; }
-      .wo img { height: auto; aspect-ratio: 16/9; object-fit: contain; background: #000; }
-    }
-  </style>
+  body { background: #0a0a0a; color: #f5f5f5; font-family: Georgia, serif; overflow-x: hidden; }
+  .bg-wrap { position: fixed; inset: 0; z-index: -2; overflow: hidden; background: #111; transition: filter .6s; }
+  .bg-wrap img, .bg-wrap video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .7s ease, filter .6s ease; }
+  .bg-wrap img.show, .bg-wrap video.show { opacity: 1; }
+  .bg-wrap.focusing { filter: blur(12px) brightness(1.15); }
+  .bg-wrap img.panning { animation: pan 18s ease-in-out infinite alternate; }
+  @keyframes pan { from { object-position: 20% center; } to { object-position: 80% center; } }
+  .bg-overlay { position: fixed; inset: 0; z-index: -1; background: rgba(0,0,0,.78); }
+  .back { display: inline-block; margin: 18px 0 0 25px; font-family: Arial; font-size: 12px; color: #fff; text-decoration: none; border: 1px solid rgba(255,255,255,.3); background: rgba(255,255,255,.08); padding: 8px 14px; border-radius: 20px; }
+  .back:hover { background: #c1121f; border-color: #c1121f; }
+  header { padding: 12px 25px 25px; text-align: center; border-bottom: 1px solid #222; background: rgba(0,0,0,.55); backdrop-filter: blur(8px); position: relative; z-index: 2; }
+  header .scene { font-size: 22px; letter-spacing: 2px; }
+  nav { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-top: 14px; }
+  nav a { color: #fff; text-decoration: none; border: 1px solid rgba(255,255,255,.25); background: rgba(255,255,255,.08); padding: 9px 15px; border-radius: 20px; font-size: 13px; font-family: Arial; transition: .3s; }
+  nav a:hover, nav a.active { background: #c1121f; border-color: #c1121f; }
+  .wrap { max-width: 850px; margin: auto; padding: 25px; position: relative; z-index: 2; }
+  .intro { font-family: Arial; color: #aaa; text-align: center; margin-bottom: 20px; font-size: 14px; line-height: 1.6; }
+  .section-head { font-family: Arial; font-size: 11px; letter-spacing: 3px; color: #888; text-align: center; margin: 34px 0 14px; }
+  .section-head:first-of-type { margin-top: 6px; }
+  .section-head b { color: #c1121f; letter-spacing: 3px; }
+  .card { background: rgba(20,20,20,.88); border: 1px solid #222; padding: 22px; border-radius: 14px; margin-bottom: 22px; }
+  .card.in-view { border-color: #c1121f; box-shadow: 0 10px 30px rgba(193,18,31,.25); }
+  .card h3 { color: #c1121f; font-family: Arial; }
+  .card p { font-family: Arial; line-height: 1.6; color: #ddd; font-size: 14px; }
+  .main-pic { width: 100%; height: 280px; object-fit: cover; border-radius: 10px; margin: 12px 0 10px 0; display: block; background: #222; cursor: zoom-in; }
+  .strip { display: flex; gap: 10px; overflow-x: auto; padding: 4px 2px 6px 2px; scrollbar-width: none; }
+  .strip::-webkit-scrollbar { display: none; }
+  .strip button { flex: 0 0 auto; width: 92px; height: 62px; border: 2px solid transparent; border-radius: 10px; overflow: hidden; padding: 0; cursor: pointer; background: #000; }
+  .strip button img { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; }
+  .strip button.active { border-color: #c1121f; box-shadow: 0 0 0 2px #c1121f; }
+  .strip-label { font-family: Arial; font-size: 10px; letter-spacing: 2px; color: #888; margin: 2px 0 6px 0; }
+  .hint { font-family: Arial; font-size: 11px; color: #888; text-align: center; margin-top: 6px; }
+  .wo-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .wo { background: rgba(20,20,20,.88); border: 1px solid #222; border-radius: 14px; padding: 14px; text-align: center; }
+  .wo img { width: 100%; height: 180px; object-fit: cover; border-radius: 10px; cursor: zoom-in; background: #222; }
+  .wo b { font-family: Arial; font-size: 13px; display: block; margin-top: 10px; }
+  .wo span { font-family: Arial; font-size: 11px; color: #888; }
+  .lightbox { position: fixed; inset: 0; z-index: 100; background: rgba(0,0,0,.92); display: none; align-items: center; justify-content: center; flex-direction: column; padding: 20px; }
+  .lightbox.open { display: flex; }
+  .lightbox img { max-width: 92vw; max-height: 78vh; object-fit: contain; border-radius: 10px; box-shadow: 0 20px 60px rgba(0,0,0,.8); }
+  .lightbox .cap { font-family: Arial; font-size: 13px; color: #ddd; margin-top: 14px; text-align: center; }
+  .lightbox .close { position: absolute; top: 16px; right: 18px; width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(255,255,255,.4); background: rgba(255,255,255,.1); color: #fff; font-size: 20px; cursor: pointer; }
+  .lightbox .nav-btn { position: absolute; top: 50%; transform: translateY(-50%); width: 48px; height: 48px; border-radius: 50%; border: 1px solid rgba(255,255,255,.4); background: rgba(255,255,255,.1); color: #fff; font-size: 22px; cursor: pointer; }
+  .lightbox .prev { left: 14px; }
+  .lightbox .next { right: 14px; }
+  footer { text-align: center; padding: 30px; font-size: 12px; color: #888; font-family: Arial; position: relative; z-index: 2; }
+  @media (max-width: 700px) {
+    .wrap { padding: 20px; }
+    .main-pic { height: auto; aspect-ratio: 16/9; object-fit: contain; background: #000; }
+    nav a { padding: 8px 11px; font-size: 12px; }
+    .wo-grid { grid-template-columns: 1fr; }
+    .wo img { height: auto; aspect-ratio: 16/9; object-fit: contain; background: #000; }
+  }
+</style>
 </head>
 <body>
-  <div class="bg-wrap" id="bgWrap"><img id="bgImg" src="sof-bg.jpg" class="show"><video id="bgVideo" autoplay muted loop playsinline></video></div>
-  <div class="bg-overlay"></div>
-  <a class="back" href="index.html">← BACK TO HOME</a>
-  <header>
-    <div class="scene">SCENE 02 — MIL PORTFOLIO</div>
-    <nav><a href="about.html">About</a><a href="mil.html" class="active">MIL</a><a href="emtech.html">EmTech</a><a href="gallery.html">Gallery</a><a href="community.html">Community & Contact</a></nav>
-  </header>
-  <div class="wrap">
-    <p class="intro">Media and Information Literacy — Learning to read media critically, create responsibly, and share stories with purpose.</p>
+<div class="bg-wrap" id="bgWrap"><img id="bgImg" src="sof-bg.jpg" class="show"><video id="bgVideo" autoplay muted loop playsinline></video></div>
+<div class="bg-overlay"></div>
+<a class="back" href="index.html">← BACK TO HOME</a>
+<header>
+  <div class="scene">SCENE 02 — MIL PORTFOLIO</div>
+  <nav><a href="about.html">About</a><a href="mil.html" class="active">MIL</a><a href="emtech.html">EmTech</a><a href="gallery.html">Gallery</a><a href="community.html">Community & Contact</a></nav>
+</header>
+<div class="wrap">
+  <p class="intro">Media and Information Literacy — Learning to read media critically, create responsibly, and share stories with purpose.</p>
 
-    <!-- GROUP ACTIVITIES - WALANG MEDIA HUNT NA -->
-    <div class="section-head">— <b>GROUP ACTIVITIES</b> —</div>
+  <!-- GROUP ACTIVITIES -->
+  <div class="section-head">— <b>GROUP ACTIVITIES</b> —</div>
 
-    <div class="card" data-bg="mil-a1.jpg">
-      <h3>🎬 FILM ANALYSIS</h3>
-      <img class="main-pic" src="mil-a1.jpg" onclick="openLightbox(this, 0)">
-      <div class="strip-label">FILM STRIP — TAP TO VIEW • TAP MAIN PIC FOR FULLSCREEN</div>
-      <div class="strip">
-        <button class="active" onclick="changeMain(this, 'mil-a1.jpg')"><img src="mil-a1.jpg"></button>
-        <button onclick="changeMain(this, 'mil-a2.jpg')"><img src="mil-a2.jpg"></button>
-      </div>
-      <p><b>What knowledge or skills you gained from the activity?</b><br>We learned how to analyze a film beyond its story — looking at its message, cinematography, and how media shapes the way we think and feel.</p><br>
-      <p><b>What challenges you encountered and how you addressed them?</b><br>It was hard to put our observations into clear words at first, so we discussed each scene together and connected it to what we learned in MIL.</p><br>
-      <p><b>How the activity helped you develop your digital skills and creativity?</b><br>It helped us think more critically about media while creatively expressing our insights through discussion and presentation.</p>
+  <div class="card" data-bg="mil-b1.jpg">
+    <h3>📰 NEWS BROADCAST</h3>
+    <img class="main-pic" src="mil-b1.jpg" onclick="openLightbox(this, 0)">
+    <div class="strip-label">FILM STRIP — TAP TO VIEW • TAP MAIN PIC FOR FULLSCREEN</div>
+    <div class="strip">
+      <button class="active" onclick="changeMain(this, 'mil-b1.jpg')"><img src="mil-b1.jpg"></button>
+      <button onclick="changeMain(this, 'mil-b2.jpg')"><img src="mil-b2.jpg"></button>
     </div>
-
-    <div class="card" data-bg="mil-b1.jpg">
-      <h3>📰 FAKE NEWS ANALYSIS</h3>
-      <img class="main-pic" src="mil-b1.jpg" onclick="openLightbox(this, 0)">
-      <div class="strip-label">FILM STRIP — TAP TO VIEW • TAP MAIN PIC FOR FULLSCREEN</div>
-      <div class="strip">
-        <button class="active" onclick="changeMain(this, 'mil-b1.jpg')"><img src="mil-b1.jpg"></button>
-        <button onclick="changeMain(this, 'mil-b2.jpg')"><img src="mil-b2.jpg"></button>
-      </div>
-      <p><b>What knowledge or skills you gained from the activity?</b><br>We learned how to spot fake news by checking the source, the evidence, and the intent behind the information before sharing it.</p><br>
-      <p><b>What challenges you encountered and how you addressed them?</b><br>Some posts looked very convincing, so we cross-checked them with reliable sources and discussed as a group which ones were misleading.</p><br>
-      <p><b>How the activity helped you develop your digital skills and creativity?</b><br>It sharpened our fact-checking skills and taught us to create and share information more responsibly online.</p>
-    </div>
-
-    <div class="card" data-bg="mil-c1.jpg">
-      <h3>📱 MEDIA CAMPAIGN</h3>
-      <img class="main-pic" src="mil-c1.jpg" onclick="openLightbox(this, 0)">
-      <div class="strip-label">FILM STRIP — TAP TO VIEW • TAP MAIN PIC FOR FULLSCREEN</div>
-      <div class="strip">
-        <button class="active" onclick="changeMain(this, 'mil-c1.jpg')"><img src="mil-c1.jpg"></button>
-        <button onclick="changeMain(this, 'mil-c2.jpg')"><img src="mil-c2.jpg"></button>
-      </div>
-      <p><b>What knowledge or skills you gained from the activity?</b><br>We learned how to plan a media campaign — from choosing a message, to knowing our audience, to picking the right platform to reach them.</p><br>
-      <p><b>What challenges you encountered and how you addressed them?</b><br>Making a message that is both catchy and truthful was challenging, so we kept revising until it was clear, honest, and relatable.</p><br>
-      <p><b>How the activity helped you develop your digital skills and creativity?</b><br>It helped us combine design, writing, and digital tools to creatively spread a meaningful message.</p>
-    </div>
-
-    <!-- PERFORMANCE TASK -->
-    <div class="section-head">— <b>PERFORMANCE TASK</b> —</div>
-
-    <div class="card" data-bg="mil-d1.jpg">
-      <h3>🎥 SHORT FILM / VIDEO PRODUCTION</h3>
-      <img class="main-pic" src="mil-d1.jpg" onclick="openLightbox(this, 0)">
-      <div class="strip-label">FILM STRIP — TAP TO VIEW • TAP MAIN PIC FOR FULLSCREEN</div>
-      <div class="strip">
-        <button class="active" onclick="changeMain(this, 'mil-d1.jpg')"><img src="mil-d1.jpg"></button>
-        <button onclick="changeMain(this, 'mil-d2.jpg')"><img src="mil-d2.jpg"></button>
-      </div>
-      <p><b>What knowledge or skills you gained from the activity?</b><br>We learned the whole process of making a short film — from scripting, shooting, to editing — and how each choice affects the story.</p><br>
-      <p><b>What challenges you encountered and how you addressed them?</b><br>Coordinating schedules, shots, and editing took patience, so we divided tasks and helped each other until the final output was complete.</p><br>
-      <p><b>How the activity helped you develop your digital skills and creativity?</b><br>It let us turn an idea into a real video, improving our filming, editing, and storytelling skills.</p>
-    </div>
-
-    <!-- WRITTEN OUTPUTS -->
-    <div class="section-head">— <b>WRITTEN OUTPUTS</b> —</div>
-    <div class="wo-grid">
-      <div class="wo"><img src="mil-wo1.jpg" onclick="openLightbox(this, 0)"><b>Diagnostic Test</b><span>WRITTEN OUTPUTS • EXAMS</span></div>
-      <div class="wo"><img src="mil-wo2.jpg" onclick="openLightbox(this, 0)"><b>First Summative Test</b><span>WRITTEN OUTPUTS • EXAMS</span></div>
-      <div class="wo"><img src="mil-wo3.jpg" onclick="openLightbox(this, 0)"><b>Second Summative Test</b><span>WRITTEN OUTPUTS • EXAMS</span></div>
-      <div class="wo"><img src="mil-wo4.jpg" onclick="openLightbox(this, 0)"><b>Third Summative Test</b><span>WRITTEN OUTPUTS • EXAMS</span></div>
-    </div>
-
-    <div class="hint">Tap any photo to view fullscreen • Swipe / use ← → to change photo</div>
-  </div>
-  <footer>© 2026 Princess Sofhia M. Badillo. All Rights Reserved.</footer>
-
-  <div class="lightbox" id="lightbox">
-    <button class="close" onclick="closeLightbox()">✕</button>
-    <button class="nav-btn prev" onclick="lightboxNav(-1)">‹</button>
-    <img id="lightImg" src="">
-    <div class="cap" id="lightCap"></div>
-    <button class="nav-btn next" onclick="lightboxNav(1)">›</button>
+    <p><b>What knowledge or skills you gained from the activity?</b><br>We learned how to deliver news clearly and confidently — from writing a script, to speaking on camera, to presenting information that is accurate and easy to understand.</p><br>
+    <p><b>What challenges you encountered and how you addressed them?</b><br>It was hard to stay calm and natural on camera at first, so we practiced our lines together and helped each other with delivery and timing.</p><br>
+    <p><b>How the activity helped you develop your digital skills and creativity?</b><br>It helped us think like real broadcasters while creatively presenting news in a way that is engaging and responsible.</p>
   </div>
 
-  <script>
-    var bgWrap = document.getElementById('bgWrap');
-    var bgImg = document.getElementById('bgImg');
-    var bgVideo = document.getElementById('bgVideo');
-    var defaultBg = localStorage.getItem('sof_bg') || 'sof-bg.jpg';
-    var currentBg = defaultBg;
-    var bgTimer = null;
-    function setBg(src) {
-      if (src === currentBg) return;
-      currentBg = src;
-      bgWrap.classList.add('focusing');
-      clearTimeout(bgTimer);
-      bgTimer = setTimeout(function() {
-        var isVideo = src.endsWith('.mp4') || src.endsWith('.mov') || src.endsWith('.webm');
-        if (isVideo) { bgImg.classList.remove('show'); bgVideo.src = src; bgVideo.classList.add('show'); bgVideo.play().catch(function(){ bgVideo.classList.remove('show'); bgImg.src = 'sof-bg.jpg'; bgImg.classList.add('show'); }); }
-        else { bgVideo.classList.remove('show'); bgVideo.pause(); bgImg.src = src; bgImg.classList.add('show'); bgImg.classList.add('panning'); }
-        setTimeout(function(){ bgWrap.classList.remove('focusing'); }, 250);
-      }, 300);
-    }
-    setBg(defaultBg);
-    function changeMain(btn, src) {
-      var card = btn.closest('.card');
-      card.querySelector('.main-pic').src = src;
-      card.querySelectorAll('.strip button').forEach(function(b){ b.classList.remove('active'); });
-      btn.classList.add('active');
-      setBg(src);
-    }
-    var cards = document.querySelectorAll('.card');
-    var observer = new IntersectionObserver(function(entries){
-      entries.forEach(function(entry){
-        if (entry.isIntersecting) {
-          cards.forEach(function(c){ c.classList.remove('in-view'); });
-          entry.target.classList.add('in-view');
-          var src = entry.target.getAttribute('data-bg');
-          if (src) setBg(src);
-        }
-      });
-    }, { threshold: 0.35 });
-    cards.forEach(function(c){ observer.observe(c); });
-    var lightList = [], lightIndex = 0, lightTitle = '';
-    function openLightbox(imgEl, idx) {
-      var card = imgEl.closest('.card') || imgEl.closest('.wo');
-      lightTitle = card.querySelector('h3') ? card.querySelector('h3').textContent : (card.querySelector('b') ? card.querySelector('b').textContent : 'Photo');
-      lightList = [];
-      if (card.classList.contains('wo')) { lightList = [imgEl.src]; }
-      else { card.querySelectorAll('.strip img').forEach(function(im){ lightList.push(im.src); }); }
-      if (lightList.indexOf(imgEl.src) !== -1) lightIndex = lightList.indexOf(imgEl.src); else lightIndex = 0;
-      showLight();
-      document.getElementById('lightbox').classList.add('open');
-      document.body.style.overflow = 'hidden';
-    }
-    function showLight() {
-      document.getElementById('lightImg').src = lightList[lightIndex];
-      document.getElementById('lightCap').textContent = lightTitle + ' • ' + (lightIndex+1) + ' / ' + lightList.length;
-    }
-    function lightboxNav(dir) { lightIndex = (lightIndex + dir + lightList.length) % lightList.length; showLight(); }
-    function closeLightbox() { document.getElementById('lightbox').classList.remove('open'); document.body.style.overflow = ''; }
-    document.getElementById('lightbox').addEventListener('click', function(e){ if (e.target.id === 'lightbox') closeLightbox(); });
-    document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeLightbox(); if (e.key === 'ArrowRight') lightboxNav(1); if (e.key === 'ArrowLeft') lightboxNav(-1); });
-  </script>
+  <div class="card" data-bg="mil-c1.jpg">
+    <h3>🧩 FRAMEWORK</h3>
+    <img class="main-pic" src="mil-c1.jpg" onclick="openLightbox(this, 0)">
+    <div class="strip-label">FILM STRIP — TAP TO VIEW • TAP MAIN PIC FOR FULLSCREEN</div>
+    <div class="strip">
+      <button class="active" onclick="changeMain(this, 'mil-c1.jpg')"><img src="mil-c1.jpg"></button>
+      <button onclick="changeMain(this, 'mil-c2.jpg')"><img src="mil-c2.jpg"></button>
+    </div>
+    <p><b>What knowledge or skills you gained from the activity?</b><br>We learned how to organize media concepts into a clear framework — understanding how media, information, and audiences connect with each other.</p><br>
+    <p><b>What challenges you encountered and how you addressed them?</b><br>Putting abstract ideas into a simple framework was challenging, so we discussed each part together and revised it until it made sense.</p><br>
+    <p><b>How the activity helped you develop your digital skills and creativity?</b><br>It helped us present complex ideas visually and creatively, making them easier to understand and remember.</p>
+  </div>
+
+  <!-- PERFORMANCE TASK -->
+  <div class="section-head">— <b>PERFORMANCE TASK</b> —</div>
+
+  <div class="card" data-bg="mil-a1.jpg">
+    <h3>📸 PHOTOGRAPHY</h3>
+    <img class="main-pic" src="mil-a1.jpg" onclick="openLightbox(this, 0)">
+    <div class="strip-label">FILM STRIP — TAP TO VIEW • TAP MAIN PIC FOR FULLSCREEN</div>
+    <div class="strip">
+      <button class="active" onclick="changeMain(this, 'mil-a1.jpg')"><img src="mil-a1.jpg"></button>
+      <button onclick="changeMain(this, 'mil-a2.jpg')"><img src="mil-a2.jpg"></button>
+    </div>
+    <p><b>What knowledge or skills you gained from the activity?</b><br>We learned how to tell a story through photos — looking at composition, lighting, angle, and the message behind every shot.</p><br>
+    <p><b>What challenges you encountered and how you addressed them?</b><br>Getting the right shot took patience, so we tried different angles and settings until we captured the moment we wanted.</p><br>
+    <p><b>How the activity helped you develop your digital skills and creativity?</b><br>It let us express our ideas visually, improving our eye for detail and our creativity in capturing real moments.</p>
+  </div>
+
+  <!-- WRITTEN OUTPUTS -->
+  <div class="section-head">— <b>WRITTEN OUTPUTS</b> —</div>
+  <div class="wo-grid">
+    <div class="wo"><img src="mil-wo1.jpg" onclick="openLightbox(this, 0)"><b>Diagnostic Test</b><span>WRITTEN OUTPUTS • EXAMS</span></div>
+    <div class="wo"><img src="mil-wo2.jpg" onclick="openLightbox(this, 0)"><b>First Summative Test</b><span>WRITTEN OUTPUTS • EXAMS</span></div>
+    <div class="wo"><img src="mil-wo3.jpg" onclick="openLightbox(this, 0)"><b>Second Summative Test</b><span>WRITTEN OUTPUTS • EXAMS</span></div>
+    <div class="wo"><img src="mil-wo4.jpg" onclick="openLightbox(this, 0)"><b>First Term Examination</b><span>WRITTEN OUTPUTS • EXAMS</span></div>
+  </div>
+  <div class="hint">Tap any photo to view fullscreen • Swipe / use ← → to change photo</div>
+</div>
+<footer>© 2026 Princess Sofhia M. Badillo. All Rights Reserved.</footer>
+<div class="lightbox" id="lightbox">
+  <button class="close" onclick="closeLightbox()">✕</button>
+  <button class="nav-btn prev" onclick="lightboxNav(-1)">‹</button>
+  <img id="lightImg" src="">
+  <div class="cap" id="lightCap"></div>
+  <button class="nav-btn next" onclick="lightboxNav(1)">›</button>
+</div>
+<script>
+  var bgWrap = document.getElementById('bgWrap');
+  var bgImg = document.getElementById('bgImg');
+  var bgVideo = document.getElementById('bgVideo');
+  var defaultBg = localStorage.getItem('sof_bg') || 'sof-bg.jpg';
+  var currentBg = defaultBg;
+  var bgTimer = null;
+  function setBg(src) {
+    if (src === currentBg) return;
+    currentBg = src;
+    bgWrap.classList.add('focusing');
+    clearTimeout(bgTimer);
+    bgTimer = setTimeout(function() {
+      var isVideo = src.endsWith('.mp4') || src.endsWith('.mov') || src.endsWith('.webm');
+      if (isVideo) {
+        bgImg.classList.remove('show');
+        bgVideo.src = src; bgVideo.classList.add('show');
+        bgVideo.play().catch(function(){ bgVideo.classList.remove('show'); bgImg.src = 'sof-bg.jpg'; bgImg.classList.add('show'); });
+      } else {
+        bgVideo.classList.remove('show'); bgVideo.pause();
+        bgImg.src = src; bgImg.classList.add('show'); bgImg.classList.add('panning');
+      }
+      setTimeout(function(){ bgWrap.classList.remove('focusing'); }, 250);
+    }, 300);
+  }
+  setBg(defaultBg);
+  function changeMain(btn, src) {
+    var card = btn.closest('.card');
+    card.querySelector('.main-pic').src = src;
+    card.querySelectorAll('.strip button').forEach(function(b){ b.classList.remove('active'); });
+    btn.classList.add('active');
+    setBg(src);
+  }
+  var cards = document.querySelectorAll('.card');
+  var observer = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if (entry.isIntersecting) {
+        cards.forEach(function(c){ c.classList.remove('in-view'); });
+        entry.target.classList.add('in-view');
+        var src = entry.target.getAttribute('data-bg');
+        if (src) setBg(src);
+      }
+    });
+  }, { threshold: 0.35 });
+  cards.forEach(function(c){ observer.observe(c); });
+  var lightList = [], lightIndex = 0, lightTitle = '';
+  function openLightbox(imgEl, idx) {
+    var card = imgEl.closest('.card') || imgEl.closest('.wo');
+    lightTitle = card.querySelector('h3') ? card.querySelector('h3').textContent : (card.querySelector('b') ? card.querySelector('b').textContent : 'Photo');
+    lightList = [];
+    if (card.classList.contains('wo')) { lightList = [imgEl.src]; }
+    else { card.querySelectorAll('.strip img').forEach(function(im){ lightList.push(im.src); }); }
+    if (lightList.indexOf(imgEl.src) !== -1) lightIndex = lightList.indexOf(imgEl.src);
+    else lightIndex = 0;
+    showLight();
+    document.getElementById('lightbox').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function showLight() {
+    document.getElementById('lightImg').src = lightList[lightIndex];
+    document.getElementById('lightCap').textContent = lightTitle + ' • ' + (lightIndex+1) + ' / ' + lightList.length;
+  }
+  function lightboxNav(dir) { lightIndex = (lightIndex + dir + lightList.length) % lightList.length; showLight(); }
+  function closeLightbox() { document.getElementById('lightbox').classList.remove('open'); document.body.style.overflow = ''; }
+  document.getElementById('lightbox').addEventListener('click', function(e){ if (e.target.id === 'lightbox') closeLightbox(); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeLightbox(); if (e.key === 'ArrowRight') lightboxNav(1); if (e.key === 'ArrowLeft') lightboxNav(-1); });
+</script>
 </body>
 </html>
